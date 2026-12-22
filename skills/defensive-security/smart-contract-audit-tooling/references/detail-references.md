@@ -1,0 +1,42 @@
+# Detail references
+
+## Detail references
+- `references/common-pitfalls.md` — Common Pitfalls
+- `references/simple-erc721-nft-contract-deep-audit-firm-g.md` — Simple ERC721/NFT Contract Deep Audit (firm-grade)
+- `references/custom-slither-detectors-from-6-500-findings.md` — Custom Slither Detectors (from 6,500+ findings)
+- `references/firm-level-audit-methods-sigma-prime-tob-hal.md` — Firm-Level Audit Methods (Sigma Prime / ToB / Halborn)
+- `references/source-extraction-closed-source-verified-con.md` — Source Extraction (closed-source / verified contracts)
+- `references/support-files.md` — Support Files
+- `references/udah-pake-semua-tool-run-all-tools-proactive.md` — "udah pake semua tool?" — Run ALL Tools PROACTIVELY (Never Wait to Be Asked)
+- `references/target-saturation-triage-effort-go-no-go-bef.md` — Target-Saturation Triage (effort go/no-go BEFORE deep audit)
+- `references/pipeline-order-fast-slow-cheap-expensive.md` — Pipeline Order (fast → slow, cheap → expensive)
+- `references/critical-never-present-verdict-until-all-fil.md` — CRITICAL: Never Present Verdict Until ALL Files Read (User Correction ×3)
+- `references/toolkit-calibration-via-validation-test-meas.md` — Toolkit Calibration via Validation Test (measure your own FP rate)
+- `references/documented-safe-finding-pattern-high-value.md` — "Documented ≠ Safe" Finding Pattern (HIGH-VALUE)
+- `references/aderyn-setup-and-comparison.md` — berkas pendukung skill ini
+- `references/aderyn-vs-slither.md` — berkas pendukung skill ini
+- `references/blockscout-to-foundry-build.md` — berkas pendukung skill ini
+- `references/bridge-crosschain-audit-patterns.md` — berkas pendukung skill ini
+- `references/bytecode-analysis-and-mev.md` — berkas pendukung skill ini
+- `references/cross-operation-accounting-and-blockscout.md` — berkas pendukung skill ini
+- `references/custom-detector-development.md` — berkas pendukung skill ini
+- `references/custom-detectors.md` — berkas pendukung skill ini
+- `references/dedaub-security-suite.md` — berkas pendukung skill ini
+- `references/deployed-vs-repo-verification.md` — berkas pendukung skill ini
+- `references/economic-attack-patterns.md` — berkas pendukung skill ini
+- `references/eth-staking-audit-patterns.md` — berkas pendukung skill ini
+- `references/exhaustive-vector-checklist.md` — berkas pendukung skill ini
+- `references/exploit-pattern-library.md` — berkas pendukung skill ini
+- `references/formal-verification-certora-kontrol.md` — berkas pendukung skill ini
+- `references/fuzzer-limitations.md` — berkas pendukung skill ini
+- `references/level-up-tool-driven-discovery.md` — berkas pendukung skill ini
+- `references/morpho-protocol-architecture.md` — berkas pendukung skill ini
+- `references/semgrep-defi-rules.md` — berkas pendukung skill ini
+- `references/z3-coq-codeql.md` — berkas pendukung skill ini
+- `references/z3-real-protocol-audit.md` — berkas pendukung skill ini
+- `templates/echidna-config.yaml` — config template Echidna (fuzzing properti)
+- `templates/medusa-config.json` — config template Medusa (fuzzing Go)
+- `templates/run-all-tools.md` — urutan menjalankan semua tool
+- `templates/scribble-annotated.sol` — contoh anotasi Scribble
+- `templates/setup-vps.md` — setup VPS untuk tool audit
+

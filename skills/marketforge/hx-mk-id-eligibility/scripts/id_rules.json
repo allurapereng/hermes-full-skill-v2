@@ -1,0 +1,14 @@
+{
+  "as_of": "2026-12-21",
+  "negara": "ID",
+  "rails": {
+    "stripe": {"verdict": "NO-DIRECT", "kyc": true, "note": "Indonesia bukan negara akun Stripe; pakai entitas LN atau rail lain.", "source": "https://stripe.com/global"},
+    "wise": {"verdict": "GO-KYC", "kyc": true, "note": "Terima IDR ke bank Indonesia; butuh identitas sesuai KYC Wise.", "source": "https://wise.com/us/send-money/send-money-to-indonesia"},
+    "paypal": {"verdict": "GO-KYC", "kyc": true, "note": "Akun PayPal ID bisa terima lalu tarik ke bank lokal; batas tergantung verifikasi.", "source": "https://developer.paypal.com/docs/api/payouts/"},
+    "usdc-base": {"verdict": "GO-CRYPTO", "kyc": false, "note": "Alamat EVM milik sendiri; jual USDC di Pintu/Indodax ke IDR (KYC bursa saat jual).", "source": "https://pintu.co.id/blog/tutorial/cara-jual-beli-usdc-dan-menukarnya-ke-rupiah"},
+    "crypto-other": {"verdict": "GO-CRYPTO", "kyc": false, "note": "SOL/ETH/USDT: dompet sendiri lalu jual di bursa lokal.", "source": "https://www.indodax.com/"},
+    "local": {"verdict": "GO", "kyc": false, "note": "Bank/e-wallet domestik (QRIS, transfer bank).", "source": "https://www.indodax.com/"},
+    "unknown": {"verdict": "UNKNOWN", "kyc": false, "note": "Rail belum dikenal; baca halaman payout target.", "source": ""}
+  },
+  "sources": ["https://stripe.com/global", "https://docs.stripe.com/connect/cross-border-payouts", "https://wise.com/us/send-money/send-money-to-indonesia", "https://developer.paypal.com/docs/api/payouts/", "https://pintu.co.id/blog/tutorial/cara-jual-beli-usdc-dan-menukarnya-ke-rupiah", "https://www.indodax.com/"]
+}

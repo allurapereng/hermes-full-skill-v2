@@ -1,0 +1,233 @@
+---
+name: river-client-training
+description: Latih model River via river_client, SFT dan RL.
+version: 1.1.0
+author: operator
+license: MIT
+metadata:
+  hermes:
+    tags: [river, lora, sft, grpo, rl, training]
+    related_skills: [trl-fine-tuning, unsloth, axolotl]
+---
+
+# River Client — pelatihan LoRA/SFT/RL
+
+## When to Use
+
+Gunakan saat menulis atau meninjau kode yang memakai paket `river_client`: membuat model LoRA di sesi GPU River, menyusun data latih untuk `train_step`, sampling dari bobot latih, melaporkan metrik ke River Console, atau membangun loop latih yang tahan gagal (session loss, kapasitas, timeout).
+
+## Pasang dan sambung
+
+```bash
+pip install river-client   # Python 3.12+
+```
+
+```python
+import os, river_client as river
+client = river.Client(api_key=os.environ["RIVER_API_KEY"], endpoint="api.river.ai")
+
+with client.session(project="grpo-math", run="lr4e-5-r16") as session:
+    model = session.create_model(
+        base_model="Qwen/Qwen3.6-35B-A3B-FP8",
+        lora=river.LoraConfig(rank=16, train_unembed=True),
+    )
+```
+
+- Kwarg `client.session(...)` menjadi **session tag**; `project` menaruh run di project Console, `run` adalah nama yang tampil di legenda chart.
+- `LoraConfig`: `rank` (maks 32), `train_attn`/`train_mlp` (default nyala), `train_unembed` (default mati).
+- **`train_unembed=True` untuk RL**: memberi adapter di `lm_head` sehingga update kebijakan bisa langsung menaikkan/menurunkan probabilitas token yang di-sample, bukan hanya lewat hidden state.
+
+## train_step — cara utama mengambil langkah
+
+```python
+fb, opt = model.train_step(data, lr=1e-4, loss_fn="cross_entropy", grad_clip_norm=1.0)
+print(fb.metrics["loss_mean"], opt.metrics.get("grad_norm"))
+```
+
+Semantik yang wajib diingat:
+
+1. Forward-backward **dan** optimizer dikirim berurutan tanpa round-trip klien. Jika FB gagal, optimizer tetap jalan dan `model.step` sudah maju — `train_step` melempar error FB; pakai `submit_train_step` bila kedua hasil perlu diperiksa.
+2. Setiap train step **membersihkan gradien** lebih dulu; `zero_out`/`return_logprobs` ditolak. Untuk akumulasi gradien pakai primitif: `submit_forward_backward(..., zero_out=True/False)` lalu `optim_step`.
+3. `model.step` maju **saat submit**, bukan saat sukses.
+
+Versi non-blocking untuk loop pipelined:
+
+```python
+p_fb, p_opt = model.submit_train_step(data, lr=4e-5, loss_fn="cispo", eps_max=6.0)
+# ... siapkan batch berikutnya ...
+fb = p_fb.result(); opt = p_opt.result()
+```
+
+## Format data latih
+
+List dict; setiap field selaras panjang `T` dan diindeks **posisi prediksi** (indeks `i` = prediksi dari posisi `i`):
+
+| field | arti |
+|---|---|
+| `input_ids[i]` | token ke-i |
+| `target_tokens[i]` | token yang diprediksi dari posisi i |
+| `weights[i]` | bobot prediksi (cross_entropy) |
+| `old_logprobs[i]` | logprob sampling (RL) |
+| `advantages[i]` | advantage (RL) |
+| `attention_mask[i]` | 1 token nyata, 0 padding |
+
+Dua aturan universal:
+
+1. `target_tokens` **opsional** — tanpa itu server mengisi target next-token (input_ids digeser satu, slot akhir nol).
+2. **Posisi terakhir selalu diabaikan** — `weights[T-1]` / `advantages[T-1]` dipaksa 0.
+
+Untuk chat SFT jangan menyusun template manual — pakai renderer:
+
+```python
+from river_client.renderers import get_renderer, TrainOnWhat
+renderer = get_renderer("Qwen/Qwen3.6-35B-A3B-FP8")
+datum = renderer.build_training_example(messages, train_on=TrainOnWhat.LAST_ASSISTANT).to_dict()
+```
+
+Default `to_dict()`: `normalize_weights=True` (bobot per contoh berjumlah 1,0) dan `shift_weights_for_pre_shift_loss=True` (jangan dimatikan — kalau dimatikan sinyal token completion bergeser satu posisi).
+
+## Gambar (multimodal)
+
+Semua Qwen3.5/3.6 dan Kimi K2.x vision-capable. Kirim byte PNG/JPEG; format dideteksi dari magic header. Gunakan `image_part(...)` + renderer supaya buku placeholder tervalidasi (satu gambar = satu placeholder). Mismatch hanya lolos bila memakai jalur mentah `prompt_token_ids=` + `images=`.
+
+```python
+from river_client.renderers import image_part
+messages = [{"role": "user", "content": [image_part(png, format="png", height=224, width=224),
+                                          {"type": "text", "text": "Warna lingkaran?"}]},
+            {"role": "assistant", "content": "merah"}]
+datum = renderer.build_training_example(messages).to_dict()
+```
+
+Untuk sampling banyak prompt multimodal sekaligus: `prompts=[...]` + `images=list[list[bytes]]` (list datar = gambar sama untuk semua prompt).
+
+## RL (GRPO-style) — layout pre-shift
+
+```python
+ob_len = len(prompt_tokens)
+full_ids = prompt_tokens + sample.tokens
+datum = {
+    "input_ids": full_ids,
+    "attention_mask": [1] * len(full_ids),
+    "old_logprobs": [0.0] * (ob_len - 1) + sample.logprobs + [0.0],
+    "advantages":   [0.0] * (ob_len - 1) + [adv] * len(sample.tokens) + [0.0],
+}
+fb, opt = model.train_step(data, lr=4e-5, loss_fn="importance_sampling")
+```
+
+- Sinyal respons mulai indeks `prompt_len - 1` (posisi prompt terakhir memprediksi token respons pertama) dan berakhir dengan satu `0.0`.
+- **Lewati grup dengan advantage nol** (semua reward sama) — gradiennya nol.
+- `model.sample` selalu mengembalikan `list[list[Sample]]` walau satu prompt.
+- Jangan menghitung ulang `old_logprobs` di klien — pakai `Sample.logprobs` apa adanya; bila tokenisasi dilakukan server, bangun datum dari `Sample.prompt_token_ids`.
+
+## Distilasi teacher → student
+
+Guru tidak butuh model latih: `session.sample(..., base_model=TEACHER)`. Syarat keras: guru dan murid **harus berbagi tokenizer/vocab**.
+
+- Distilasi target lunak: sample guru dengan `logprobs=K`, susun `target_tokens`/`weights` bentuk `[T, K]` (baris `p-1+j` berisi top-K guru untuk token respons ke-j).
+- Distilasi on-policy: sample dari murid, skor token yang sama di guru via `return_prompt_logprobs=True`, pakai selisih per-token sebagai advantage pada `importance_sampling`.
+
+## Loss dan learning rate
+
+Semua loss **SUM-reduced** (bukan mean) — LR harus lebih kecil dari resep mean-reduced.
+
+| loss_fn | untuk | kwarg | LR awal |
+|---|---|---|---|
+| `cross_entropy` | SFT; juga top-K target lunak `[T,K]` | — | `1e-4` |
+| `importance_sampling` | RL on-policy satu epoch (GRPO) | — | `4e-5` |
+| `ppo` | multi-epoch pada batch sama, clip dua sisi | `clip_low`, `clip_high` | `1e-5`–`4e-5` |
+| `cispo` | sampel stale/off-policy, clip satu sisi | `eps_max` (default 6,0) | `1e-5`–`4e-5` |
+
+Metrik RL di `ForwardResult.metrics`: `mean_ratio`, `kl`, `entropy`, `clip_frac`, `truncation_frac`.
+
+## Metrik ke River Console
+
+Butuh `river-client` ≥ 0.14.
+
+```python
+model.define_metric("update", hidden=True)
+model.define_metric("train/*", step_metric="update")
+model.log({"update": update, "train/loss_mean": fb.metrics["loss_mean"]})
+```
+
+- Nilai dan sumbu-x **dalam satu panggilan**; jangan bergantung pada `model.step`.
+- Evaluasi tertunda pakai sumbu sendiri (`eval_step`).
+- Nilai harus angka finite; jangan pernah `log(None)`.
+- Bandingkan run: tag `project` sama, `run` berbeda.
+
+## Checkpoint
+
+```python
+ckpt = model.save_weights("my_ckpt")                       # bobot + optimizer
+model.load_weights(ckpt.path, load_optimizer=True)
+sampler_ckpt = model.save_weights("for_infer", mode="inference")   # PEFT, tanpa optimizer
+session.create_model(..., checkpoint=ckpt)                 # pulihkan step & optimizer
+```
+
+## Auto-recovery (wajib untuk run panjang)
+
+Hanya **checkpoint** yang durable; sesi = alokasi GPU, bobot di memori worker.
+
+| exception | arti | tindakan |
+|---|---|---|
+| `RiverConnectionError` | gagal koneksi, termasuk kapasitas penuh ("Server capacity exceeded") | backoff, rebuild sesi, lanjut dari checkpoint |
+| `SessionHeartbeatError` | sesi hilang (subclass RiverConnectionError — urutkan `except` hati-hati) | rebuild sesi |
+| `RiverTimeoutError` | timeout; `.request_id` tetap, future masih bisa diambil | pegang `PendingOp` → `.result()` lagi; kalau tidak, resume checkpoint |
+| `AuthenticationError`, `ModelNotFoundError` | bug config/auth | **gagal cepat, jangan retry** |
+| `RiverError` lain | biasanya bug data | catat + lewati atau perbaiki |
+
+Pola: simpan progres (`next_batch`, path & step checkpoint) dengan tulis-lalu-rename + `fsync`; checkpoint tiap N batch (nama `step_%06d`); saat gagal, rebuild sesi dari `river.Checkpoint(path=..., step=..., checkpoint_type="training")` — string path saja memulihkan bobot tetapi **mengulang step counter dari 0**.
+
+## Jebakan (checklist)
+
+- Jangan panggil `forward_backward` + `optim_step` berurutan bila maksudnya satu langkah penuh — pakai `train_step`.
+- Ingat jalur error `train_step`: FB gagal tidak membatalkan optimizer; `model.step` sudah maju.
+- Off-by-one RL: `old_logprobs`/`advantages` mulai `prompt_len-1`, satu `0.0` di ekor.
+- LR SUM-reduced: menyalin LR resep mean akan overshoot.
+- `return_logprobs` sudah no-op (deprecated) di forward-backward.
+- Tidak ada helper bawaan untuk datum RL — susun dict manual seperti contoh.
+- Sesi tidak durable; tanpa kerangka auto-recovery, run panjang pasti kehilangan pekerjaan.
+- Gambar: selalu lewat renderer / `model_input` agar mismatch placeholder terdeteksi di klien.
+
+## Referensi
+
+- Panduan lengkap (SKILL.md asli repo, verbatim): `references/panduan-lengkap.md`
+- Alat validasi resmi repo: `scripts/validate_skills.py` (jalankan `python3 scripts/validate_skills.py` di root berisi `skills/*/SKILL.md` — cek frontmatter, nama folder, README)
+- Arsip paket repo: `README.md`, `references/repo/` (`LICENSE`, `plugin.json`, `marketplace.json`, `ci.yml`)
+- Sumber: https://github.com/riverai-org/river-skills · Paket: https://pypi.org/project/river-client/ · River: https://river.ai
+
+## Catatan penerapan di VPS ini
+
+- Deskripsi dipendekkan ke 47 karakter karena gerbang mutu Hermes menolak deskripsi >60 karakter; seluruh isi asli tetap utuh di `references/panduan-lengkap.md`.
+- River butuh `RIVER_API_KEY`; jangan pernah menaruh kunci di chat — simpan 0600 (mis. `~/.secrets/river.key`) lalu baca via env saat menjalankan skrip latih.
+
+### Verifikasi kunci TANPA membakar GPU
+
+`client.session()` = alokasi GPU **berbayar**. Jangan pernah menguji kunci dengan cara itu. Dua panggilan ini cukup,
+instan, dan gratis — jalankan sebelum menyodorkan "kunci siap":
+
+```python
+import river_client as river
+c = river.Client(api_key=open("/root/.secrets/river.key").read().strip(), endpoint="api.river.ai")
+print(c.health_check())        # True = kunci sah
+print(c.get_capabilities())    # daftar model yang boleh dipakai
+print(c.list_deployments())    # 0 = tidak ada GPU jalan = tidak ada biaya berjalan
+```
+
+Hasil pertama di box ini: `health_check True` · **20 model** · 0 deployment. Panggilan berhasil + saldo tidak
+terbakar; paket `river-client` 0.23.x jalan apa adanya di Python 3.14 (butuh torch? tidak — modul hanya memperingatkan).
+
+### Skrip siap pakai (letakkan di `/root/river/`, izin 700)
+
+| berkas | fungsi |
+|---|---|
+| `cek.py` | cek kunci + tarik daftar model ke `model-tersedia.json` — tanpa sesi GPU |
+| `sft_contoh.py` | LoRA SFT; **mode uji default**, `--jalan` baru benar-benar melatih |
+| `rl_contoh.py` | ringkasan aturan RL (layout pre-shift, LR, `train_unembed`) + kerangka sesi |
+| `env.sh` | `export RIVER_KEY_FILE=/root/.secrets/river.key` |
+
+Pola skrip contoh: **argumen `--jalan` sebagai gerbang** supaya perintah uji tidak pernah menagih tanpa sengaja, dan
+selalu `with client.session(...)` agar GPU dilepas otomatis walau skrip keluar karena galat.
+
+Pilihan model cepat: `Qwen/Qwen3.6-35B-A3B-FP8` (MoE 35B aktif 3B — paling murah untuk SFT awal) · `Qwen/Qwen3.5-9B`
+(uji asap) · `MiMo-V2.6-*-RL` (sudah disiapkan untuk RL) · `Nemotron-3.5-Super-VL` (satu-satunya multimodal) ·
+`Kimi-K2.6-262K` / `GLM-5.2-262K` (konteks panjang).

@@ -1,0 +1,12 @@
+# Reference Files
+
+## Reference Files
+
+- `references/hackenproof-platform-mechanics.md` — reputation gates per program, how reputation is earned, submission-fee economics, mandatory report rules (same email, 24h window, runnable PoC), and the MCP endpoint's read-only triage tools. Read before planning any HackenProof submission.
+- `templates/poc-erc4626-inflation.t.sol` — worked Foundry PoC for the ERC4626 first-depositor inflation attack (attack test + fix test + on-chain value verification)
+- `references/erc4626-inflation-attack.md` — the inflation/donation attack pattern, detection method (VAS check), and the donateToTranche case study
+- `references/severity-calibration-case-study.md` — Arcadia V2 case study: how a ZeroShares revert check downgrades an inflation attack from HIGH to MEDIUM. Read this before claiming severity on any donation/inflation finding.
+- `references/protocol-defense-patterns.md` — 9-protocol comparison (Morpho, Aave, EigenLayer, Pendle, Kelp, etc.): what's submittable vs not, inflation defense mechanisms, black-box audit workflow for closed-source protocols.
+- `references/closed-source-audit-workflow.md` — auditing deployed contracts with no public repo: EIP-1967 proxy→impl resolution, Blockscout keyless source extraction, Foundry fork-PoC setup, and the fork-test pitfalls (emit-in-view, NotActivated/evm_version, block pinning). Read this when a bounty targets live mainnet contracts whose source isn't on GitHub.
+- `references/flying-tulip-audit-case-study.md` — full audit of Flying Tulip #248 ($1M max): multichain source retrieval, 8-contract architecture, **MEDIUM-HIGH finding** (Spark vault withdrawal caps lock 35-48% of collateral, $7.7M affected, 8/8 fork tests PASS), multi-layer audit depth lesson (code was clean at L1-2, bug was at L3-4 integration layer).
+- `references/uacatsdivision-audit-case-study.md` — 86-line ERC721 NFT mint audit (HackenProof): 57+ tests, 10+ tools, 0 HIGH/CRITICAL. Simple contract quick-triage lesson, NFT-specific attack checklist, storage forensics, bytecode verification. **OUTCOME: NOT APPLICABLE (rejected)** — triager ruled: "the >= check is intentional, no external attacker can force a victim to overpay, this is a design choice, matches an established family of reports closed as N/A." DAMAGED reputation on HackenProof. Lesson: NEVER submit "user error" as vulnerability; check for established report families; quick-triage simple contracts in 15 min and PIVOT. First paid bounty was Basin/Beanstalk (Immunefi, HIGH), NOT UACatsDivision.

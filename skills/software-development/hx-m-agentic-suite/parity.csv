@@ -1,0 +1,638 @@
+sumber,kapabilitas,tujuan
+agentic-skills-binary-diff,**内核/驱动缺 PDB** — 有旧版 ntoskrnl.exe 的符号，新版 PDB 被微软下架，需要用旧版符号推导新版非导出函数地址,references/diff-biner.md#alur
+agentic-skills-binary-diff,**程序更新后符号迁移** — 曾经逆向过某个程序，程序更新了，不想重新逆一遍，用旧版结果批量迁移,references/diff-biner.md#alur
+agentic-skills-binary-diff,**保护机制更新** — 旧版有完整逆向结果，新版需要快速定位同一函数的新偏移,references/diff-biner.md#alur
+agentic-skills-binary-diff,"**任何""有旧版符号 + 新版无符号""的二进制对比场景**",references/diff-biner.md#alur
+agentic-skills-binary-diff,两个版本都加载到 IDA,references/diff-biner.md#alur
+agentic-skills-binary-diff,找到导出函数 PsSetCreateProcessNotifyRoutine（两个版本都有）,references/diff-biner.md#alur
+agentic-skills-binary-diff,旧版中它调用了 PspSetCreateProcessNotifyRoutine（有符号）,references/diff-biner.md#alur
+agentic-skills-binary-diff,新版中它调用了 sub_140822108（无符号）,references/diff-biner.md#alur
+agentic-skills-binary-diff,候选：sub_140822108 可能对应 PspSetCreateProcessNotifyRoutine；检查调用目标、签名、控制流和引用后才能确认,references/diff-biner.md#alur
+agentic-skills-binary-diff,从旧版导出所有已命名函数的反汇编+伪代码,references/diff-biner.md#alur
+agentic-skills-binary-diff,在新版中通过导出函数/字符串找到对应锚点,references/diff-biner.md#alur
+agentic-skills-binary-diff,A program updated and old annotations/symbols must be migrated to the new build.,references/diff-biner.md#alur
+agentic-skills-binary-diff,Recovering changed functions between two versions of a stripped binary.,references/diff-biner.md#alur
+agentic-skills-binary-diff,prompt 是固定模板，程序化填充,references/diff-biner.md#alur
+agentic-skills-binary-diff,输入输出格式确定，程序化解析,references/diff-biner.md#alur
+agentic-skills-binary-diff,"LLM 只负责""看两段代码，找出对应关系""这一步",references/diff-biner.md#alur
+agentic-skills-binary-diff,成本取决于模型、函数长度和复核量；记录实际用量,references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180777700' # Always be the instruction with displacement offset,references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180777778' # Always be the instruction with displacement offset,references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180888800',references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180888880',references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180666600' # Must load/reference the function pointer target address,references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180444400',references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x180333300',references/diff-biner.md#alur
+agentic-skills-binary-diff,insn_va: '0x1801BA12A' # Always be the instruction with displacement offset,references/diff-biner.md#alur
+agentic-skills-binary-diff,旧版二进制加载到 IDA（有 PDB/符号）,references/diff-biner.md#alur
+agentic-skills-binary-diff,新版二进制加载到 IDA（无符号）,references/diff-biner.md#alur
+agentic-skills-binary-diff,references/asli.md,references/diff-biner.md#alur
+agentic-skills-binary-diff,references/prompt-template.md,references/diff-biner.md#alur
+agentic-skills-binary-diff,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/diff-biner.md#alur
+agentic-skills-binary-diff,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/diff-biner.md#alur
+agentic-skills-binary-diff,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/diff-biner.md#alur
+agentic-skills-patch-diff-exploit,"**已知 CVE 但无公开 PoC** — 厂商公告写了""修复了 XX 组件的越界写""但没放 PoC，需要从补丁反推",references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,**SRC / 红队打 N-day** — 目标资产未及时更新，需要把刚发布的补丁差成可用的 1-day 利用,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,**Patch Tuesday 跟进** — 每月第二个周二微软放补丁，需要快速锁定高价值漏洞（Kernel / Win32k / AFD / CLFS）,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,**Linux LTS 补丁分析** — 主线 fix 已合并，但旁支或某发行版 backport 不全，找未修补面,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,**驱动 / 服务的安全补丁还原** — 显卡驱动、AV 引擎、虚拟化组件等闭源软件的补丁分析,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,"Microsoft Update Catalog 搜 ""2025-11"" + KB 号，下两个版本：",references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,两个版本都吃 PDB (微软符号服务器),references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,看报告，过滤 similarity 0.6-0.95 的函数。,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,写 PoC：用户态多线程同时调 NtClose + 触发同一对象的 IOCTL，,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,拉 patched 与 unpatched 包,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,Turning a vendor security advisory into a concrete vulnerable-function location.,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,Building a proof-of-concept for a patched vulnerability in authorized research.,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,Windows: Microsoft Update Catalog 下 MSU/MSP，用 expand.exe / dism 解包,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,Linux: 从发行版 USN/RHSA 拉 .deb/.rpm，用 dpkg-deb / rpm2cpio 解包,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,第三方软件: 官网取 N-1 和 N 版本安装包,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,有 PDB 直接吃，没 PDB 时用 binary-diff skill 把 N-1 版本的符号搬到 N 版本,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,Linux 内核取对应版本的 vmlinux + System.map / debuginfo,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,BinDiff: 直接给两个 IDB，看函数级匹配结果,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,ghidriff: pip 一键安装，CLI 输出 markdown 报告,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,Diaphora: IDA 内插件，老牌但需要 IDA Pro,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,过滤 match score 0.5-0.95 的函数（完全相同的不看，完全不同的多半是新加 / 重命名）,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,重点看：新增的 if / 新增的循环边界 / 删除的代码块（删了什么也是线索）,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,用 LLM 看 before/after 伪代码反推 bug class（见 references/root-cause-and-poc.md）,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,整数溢出：构造边界值（INT_MAX-1、0xFFFFFFFF）,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,竞争：多线程 hammer，open/close + ioctl 高频并发,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,UAF：spray → free → reuse pattern,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,OOB：精确控制 len / index 越过边界,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,验证 patched 版本不再崩，unpatched 版本稳定崩 → bug 复现成功,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,references/asli.md,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,references/diff-tools-comparison.md,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,references/patch-tuesday-workflow.md,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,references/root-cause-and-poc.md,references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/patch-exploit.md#langkah
+agentic-skills-patch-diff-exploit,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/patch-exploit.md#langkah
+agentic-skills-pwn-chain,**拿到二进制 + 已知漏洞点** — 静态/审计/fuzz 已经找到溢出/UAF/double free，需要从触发到拿 shell,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,**CTF 题已经本地通了，远程打不通** — 远端环境差异导致脚本失效，需要稳定化,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,**真实目标的二进制利用** — SRC / 红队场景下，已经识别到内存损坏漏洞，需要构造 RCE,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,**Linux 内核驱动的 ioctl bug** — 用户态触发，目标是提权到 root,references/pwn-kernel.md#urutan
+agentic-skills-pwn-chain,先 leak canary（栈/格式化字符串/部分读）,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,再 leak 一个 libc 函数地址（puts@got）,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,用 libc.address = leaked - libc.sym['puts'] 算 libc base,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,one_gadget ./libc.so.6 选一个约束能满足的 magic gadget,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,payload = padding + canary + saved_rbp + (pop_rdi + bin_sh + system) 或直接 one_gadget,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,加一个 ret gadget 修栈对齐（关键！）,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,改 init 脚本拿到 root shell（CTF）或先 leak KASLR base 再继续（真实）,references/pwn-kernel.md#urutan
+agentic-skills-pwn-chain,通过 /proc/kallsyms（可能限权）或未初始化堆喷 leak 内核基址,references/pwn-heap.md#pola
+agentic-skills-pwn-chain,A binary vulnerability is understood and needs a reliable exploit.,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,Porting a CTF-style exploit to an authorized real-world target.,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,还没看懂二进制在干什么 → `reverse-engineering/`,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,需要静态详细分析 → `ida-reverse/`,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,快速侦察确认架构/保护机制 → `radare2/`,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,整合进完整攻击链（横向、提权、持久化）→ `attack-chain/`,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,栈类利用（ret2libc / ret2csu / one_gadget / 栈对齐）→ `references/stack-pwn.md`,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,堆类利用（tcache / fastbin / unsorted / large bin / FILE struct）→ `references/heap-pwn.md`,references/pwn-heap.md#pola
+agentic-skills-pwn-chain,内核 pwn（kROP / SMEP-SMAP 绕过 / KASLR leak / modprobe_path）→ `references/kernel-pwn.md`,references/pwn-kernel.md#urutan
+agentic-skills-pwn-chain,**不要在本地跑通就交差** — 本地 libc / ASLR / 网络环境都和远程不同，仅在授权允许远程验证时按约定次数测试；只读审计无需执行利用,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,**libc 版本必须确认** — 用 leak + libc-database 反查，不要假设是 Ubuntu 22.04 默认 libc,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,"**栈对齐是 64 位的常见坑** — `movaps xmm0, [rsp]` 在 rsp 未 16 字节对齐时段错误，加一个空 `ret` gadget 解决",references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,**堆利用对 glibc 版本极敏感** — tcache 在 2.26 引入，safe-linking 在 2.32 引入，2.34 移除 hooks，每个版本利用路径不同,references/pwn-heap.md#pola
+agentic-skills-pwn-chain,**内核 pwn 必须先确认 cpu 标志** — qemu 启动参数里有没有 +smep +smap +pku 直接决定 ROP 链怎么写,references/pwn-kernel.md#urutan
+agentic-skills-pwn-chain,**KASLR leak 一次就够** — 拿到一个内核地址后所有地址都算偏移，不要反复 leak,references/pwn-kernel.md#urutan
+agentic-skills-pwn-chain,[ ] 我是否按授权范围完成所需步骤，并真实区分静态审阅与运行验证？,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,references/asli.md,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,references/heap-pwn.md,references/pwn-heap.md#pola
+agentic-skills-pwn-chain,references/kernel-pwn.md,references/pwn-kernel.md#urutan
+agentic-skills-pwn-chain,references/stack-pwn.md,references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/pwn-stack.md#urutan
+agentic-skills-pwn-chain,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/pwn-stack.md#urutan
+agentic-skills-ida-reverse,**`idb_open`（旧名 `idalib_open`）不要直接靠部分 AI 客户端 MCP 调用**,references/ida.md#jebakan
+agentic-skills-ida-reverse,**`C:\Windows\System32\` 文件无权限打开**,references/ida.md#jebakan
+agentic-skills-ida-reverse,**启动服务器命令阻塞对话**,references/ida.md#jebakan
+agentic-skills-ida-reverse,**MCP 服务器名不能用横线**,references/ida.md#kerja
+agentic-skills-ida-reverse,**Remote HTTP vs Local Stdio**,references/ida.md#kerja
+agentic-skills-ida-reverse,**PR #389 修复了部分 schema 问题**,references/ida.md#kerja
+agentic-skills-ida-reverse,**idalib 超时留下孤儿 worker 进程锁文件**,references/ida.md#jebakan
+agentic-skills-ida-reverse,**带自动分析打开看起来像卡死**,references/ida.md#kerja
+agentic-skills-ida-reverse,**HTTP MCP 会在登录后静默退出**,references/ida.md#kerja
+agentic-skills-ida-reverse,**不要手动算进制** — 任何时候需要转换数字，用 `idapro_int_convert`,references/ida.md#jebakan
+agentic-skills-ida-reverse,**先 survey 后深入** — 先看概况再针对性分析,references/ida.md#kerja
+agentic-skills-ida-reverse,**持续加注释和重命名** — 分析过程中不断更新函数名和变量名，提升后续分析的准确性,references/ida.md#kerja
+agentic-skills-ida-reverse,`<support-root>/scripts/start.ps1`,references/ida.md#kerja
+agentic-skills-ida-reverse,`<support-root>/scripts/install-autostart.ps1`,references/ida.md#kerja
+agentic-skills-ida-reverse,Deep static analysis of a compiled target where IDA is available.,references/ida.md#kerja
+agentic-skills-ida-reverse,Tracking data flow or cross-references through large binaries.,references/ida.md#kerja
+agentic-skills-ida-reverse,部分代码 AI 客户端 的 MCP 客户端对 open 类工具的 output schema 校验有 BUG,references/ida.md#jebakan
+agentic-skills-ida-reverse,报错：`Structured content does not match the tool's output schema`,references/ida.md#jebakan
+agentic-skills-ida-reverse,**解决办法**：使用 `scripts/open.ps1` 脚本通过 HTTP API 直调，绕过 MCP 校验层,references/ida.md#kerja
+agentic-skills-ida-reverse,当前 ida-pro-mcp 2.x 工具名为 `idb_open` / `idb_list` / `idb_save`（不再是 `idalib_*`）,references/ida.md#kerja
+agentic-skills-ida-reverse,文件打开后返回 `session_id`（database），后续工具调用需带该 session,references/ida.md#kerja
+agentic-skills-ida-reverse,idalib 无法直接读取 System32 目录下的文件,references/ida.md#kerja
+agentic-skills-ida-reverse,**解决办法**：`open.ps1` 自动检测并复制到 `临时目录` 目录后再打开,references/ida.md#kerja
+agentic-skills-ida-reverse,`idalib-mcp` 启动后会持续输出 INFO 日志到控制台,references/ida.md#kerja
+agentic-skills-ida-reverse,**解决办法**：使用 `scripts/start.ps1`（`-WindowStyle Hidden` 后台静默启动）,references/ida.md#kerja
+agentic-skills-ida-reverse,脚本会等待服务就绪后自动退出，不阻塞对话,references/ida.md#jebakan
+agentic-skills-ida-reverse,之前用 `ida-pro-mcp` 作为服务器名，可能引起工具注册问题,references/ida.md#kerja
+agentic-skills-ida-reverse,**当前配置**：服务器名 `idapro`，工具前缀 `idapro_*`,references/ida.md#kerja
+agentic-skills-ida-reverse,references/LOCAL-SETUP.md,references/ida.md#kerja
+agentic-skills-ida-reverse,references/asli.md,references/ida.md#kerja
+agentic-skills-ida-reverse,references/ida-mcp-cheatsheet.md,references/ida.md#kerja
+agentic-skills-ida-reverse,scripts/IdaOpenHelpers.ps1,references/ida.md#kerja
+agentic-skills-ida-reverse,scripts/open.ps1,references/ida.md#kerja
+agentic-skills-ida-reverse,scripts/start-gui.ps1,references/ida.md#kerja
+agentic-skills-ida-reverse,"Jalankan `scripts/IdaOpenHelpers.ps1` pada satu contoh, cek exit code 0 dan keluarannya nyata.",references/ida.md#kerja
+agentic-skills-ida-reverse,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/ida.md#kerja
+agentic-skills-ida-reverse,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/ida.md#kerja
+agentic-skills-ida-reverse,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/ida.md#kerja
+agentic-skills-deep-research,Set the environment variable,references/riset.md#alur
+agentic-skills-deep-research,Record the returned interaction ID immediately; duration and cost vary,references/riset.md#alur
+agentic-skills-deep-research,Monitor with `--stream` or poll with `--status`,references/riset.md#alur
+agentic-skills-deep-research,Return formatted results,references/riset.md#alur
+agentic-skills-deep-research,Use `--continue` for follow-up questions,references/riset.md#alur
+agentic-skills-deep-research,Requirements,references/riset.md#alur
+agentic-skills-deep-research,Start a research task,references/riset.md#alur
+agentic-skills-deep-research,With structured output format,references/riset.md#alur
+agentic-skills-deep-research,Stream progress in real-time,references/riset.md#alur
+agentic-skills-deep-research,Start without waiting,references/riset.md#alur
+agentic-skills-deep-research,Performing market analysis,references/riset.md#alur
+agentic-skills-deep-research,Conducting competitive landscaping,references/riset.md#alur
+agentic-skills-deep-research,Creating literature reviews,references/riset.md#alur
+agentic-skills-deep-research,Doing technical research,references/riset.md#alur
+agentic-skills-deep-research,Performing due diligence,references/riset.md#alur
+agentic-skills-deep-research,"Need detailed, cited research reports",references/riset.md#alur
+agentic-skills-deep-research,Python 3.9+ (the recovered helper uses modern Python typing),references/riset.md#alur
+agentic-skills-deep-research,Reviewed HTTP dependency: install [requirements.txt](requirements.txt) into a project-specific environment and lock its resolved versions; do not install globally by default,references/riset.md#alur
+agentic-skills-deep-research,GEMINI_API_KEY environment variable,references/riset.md#alur
+agentic-skills-deep-research,**Default**: Human-readable markdown report,references/riset.md#alur
+agentic-skills-deep-research,**Raw** (`--raw`): Provider response for a waiting non-stream `--query`. Streaming is text-only and rejects JSON/raw/continuation combinations rather than silently ignoring them.,references/riset.md#alur
+agentic-skills-deep-research,Market analysis and competitive landscaping,references/riset.md#alur
+agentic-skills-deep-research,Technical literature reviews,references/riset.md#alur
+agentic-skills-deep-research,Due diligence research,references/riset.md#alur
+agentic-skills-deep-research,Historical research and timelines,references/riset.md#alur
+agentic-skills-deep-research,"Comparative analysis (frameworks, products, technologies)",references/riset.md#alur
+agentic-skills-deep-research,references/asli.md,references/riset.md#alur
+agentic-skills-deep-research,scripts/research.py,references/riset.md#alur
+agentic-skills-deep-research,"Jalankan `scripts/research.py` pada satu contoh, cek exit code 0 dan keluarannya nyata.",references/riset.md#alur
+agentic-skills-deep-research,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/riset.md#alur
+agentic-skills-deep-research,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/riset.md#alur
+agentic-skills-deep-research,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/riset.md#alur
+agentic-skills-docs-generator,逆向任务完成，已产出核心结论（算法还原、签名破解、绕过方案等）,references/laporan.md#bentuk
+agentic-skills-docs-generator,渗透测试完成，已发现并验证漏洞,references/laporan.md#bentuk
+agentic-skills-docs-generator,CTF 题目解出，已拿到 flag,references/laporan.md#bentuk
+agentic-skills-docs-generator,"用户明确要求""写一份报告/文档/writeup""",references/laporan.md#bentuk
+agentic-skills-docs-generator,Bundled upstream support,references/laporan.md#bentuk
+agentic-skills-docs-generator,安全/逆向任务文档输出,references/laporan.md#bentuk
+agentic-skills-docs-generator,厂商报告结构（Issue #65）,references/laporan.md#bentuk
+agentic-skills-docs-generator,"A finished analysis needs a structured, shareable report.",references/laporan.md#bentuk
+agentic-skills-docs-generator,Standardizing write-ups across multiple cases.,references/laporan.md#bentuk
+agentic-skills-docs-generator,**输出位置**：用户当前项目目录（不是 skill 包目录）,references/laporan.md#bentuk
+agentic-skills-docs-generator,**文件名格式**：`YYYY-MM-DD_[类型]-[目标简称]-report.md`,references/laporan.md#bentuk
+agentic-skills-docs-generator,**如果项目有 `docs/` 目录**：优先放在 `docs/` 下,references/laporan.md#bentuk
+agentic-skills-docs-generator,**编码**：UTF-8,references/laporan.md#bentuk
+agentic-skills-docs-generator,**语言**：跟随用户对话语言（中文对话出中文报告，英文对话出英文报告）,references/laporan.md#bentuk
+agentic-skills-docs-generator,所有代码块必须可直接运行或有明确上下文,references/laporan.md#bentuk
+agentic-skills-docs-generator,不要有 placeholder/TODO,references/laporan.md#bentuk
+agentic-skills-docs-generator,关键发现必须有证据支撑,references/laporan.md#bentuk
+agentic-skills-docs-generator,复现步骤必须让第三方能独立重现,references/laporan.md#bentuk
+agentic-skills-docs-generator,敏感信息（真实 token、密码、内部 URL）用占位符替代,references/laporan.md#bentuk
+agentic-skills-docs-generator,**MUST** 包含 Evidence → Finding → Path 链（见本包 `references/security-report-templates.md` §0；上游 ops 全文未随包提供）,references/laporan.md#bentuk
+agentic-skills-docs-generator,**MUST** 读取 `references/vendor-report-rules.md`：选定 `malware` / `apt` 或 `flavor = null`（漏洞任务可叠加 thin `vuln`）；无 flavor 时只输出原任务模板和适用的 Base 元素，不强制 IOC/ATT&CK,references/laporan.md#bentuk
+agentic-skills-docs-generator,**SHOULD** 引用 case `scope.md` / `timeline.md`（`scripts/case-init.ps1`）,references/laporan.md#bentuk
+agentic-skills-docs-generator,"**Sentence case headings**: ""Getting started"" not ""Getting Started""",references/laporan.md#bentuk
+agentic-skills-docs-generator,references/asli.md,references/laporan.md#bentuk
+agentic-skills-docs-generator,references/security-report-templates.md,references/laporan.md#bentuk
+agentic-skills-docs-generator,references/templates.md,references/laporan.md#bentuk
+agentic-skills-docs-generator,references/vendor-report-rules.md,references/laporan.md#bentuk
+agentic-skills-docs-generator,scripts/case-init.ps1,references/laporan.md#bentuk
+agentic-skills-docs-generator,scripts/lib,references/laporan.md#bentuk
+agentic-skills-docs-generator,"Jalankan `scripts/case-init.ps1` pada satu contoh, cek exit code 0 dan keluarannya nyata.",references/laporan.md#bentuk
+agentic-skills-docs-generator,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/laporan.md#bentuk
+agentic-skills-docs-generator,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/laporan.md#bentuk
+agentic-skills-shadcn,Use when adding new components from shadcn/ui or community registries.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"Use when styling, composing, or debugging existing shadcn/ui components.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,Use when initializing a new project or switching design system presets.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,Use this skill only when the task clearly matches the scope described above.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Use existing components first.** Use `npx shadcn@latest search` to check registries before writing custom UI. Check community registries too.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Compose, don't reinvent.** Settings page = Tabs + Card + form controls. Dashboard = Sidebar + Card + Chart + Table.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Use built-in variants before custom styles.** `variant=""outline""`, `size=""sm""`, etc.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Use semantic colors.** `bg-primary`, `text-muted-foreground` — never raw values like `bg-blue-500`.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Get project context** — inspect the local configuration as described above. Run `npx shadcn@latest info` again if you need to refresh.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Find components** — `npx shadcn@latest search`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Switching presets** — Use the already authorized strategy; if none is established and local edits would be lost, clarify: **reinstall**, **merge**, or **skip**?",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,Run `npx shadcn@latest add <component> --dry-run` to see all files that would be affected.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"For each file, run `npx shadcn@latest add <component> --diff <file>` to see what changed upstream vs local.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,Decide per file based on the diff,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Never use `--overwrite` without the user's explicit approval.**,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,Current Project Context,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"Use to retrieve component documentation, examples, and API references.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**No `space-x-*` or `space-y-*`.** Use `flex` with `gap-*`. For vertical stacks, `flex flex-col gap-*`.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Use `size-*` when width and height are equal.** `size-10` not `w-10 h-10`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Use `truncate` shorthand.** Not `overflow-hidden text-ellipsis whitespace-nowrap`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**No manual `dark:` color overrides.** Use semantic tokens (`bg-background`, `text-muted-foreground`).",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Prefer the component overlay stacking defaults; diagnose portal/stacking contexts before overriding them.** Dialog, Sheet, Popover, etc. handle their own stacking.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Buttons inside inputs use `InputGroup` + `InputGroupAddon`.**,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Field validation uses `data-invalid` + `aria-invalid`.** `data-invalid` on `Field`, `aria-invalid` on the control. For disabled: `data-disabled` on `Field`, `disabled` on the control.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Items always inside their Group.** `SelectItem` → `SelectGroup`. `DropdownMenuItem` → `DropdownMenuGroup`. `CommandItem` → `CommandGroup`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Use `asChild` (radix) or `render` (base) for custom triggers.** Check `base` field from `npx shadcn@latest info`. → [base-vs-radix.md](./rules/base-vs-radix.md),references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Dialog, Sheet, and Drawer always need a Title.** `DialogTitle`, `SheetTitle`, `DrawerTitle` required for accessibility. Use `className=""sr-only""` if visually hidden.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Button has no `isPending`/`isLoading`.** Compose with `Spinner` + `data-icon` + `disabled`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**`Avatar` always needs `AvatarFallback`.** For when the image fails to load.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Use existing components before custom markup.** Check if a component exists before writing a styled `div`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,**Toast via `sonner`.** Use `toast()` from `sonner`.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"**Use `Separator`** instead of `<hr>` or `<div className=""border-t"">`.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/shadcn.md#aturan-tetap
+agentic-skills-shadcn,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/shadcn.md#aturan-tetap
+agentic-skills-test-driven-development,Preserve existing work,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Red-Green-Refactor,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,RED - Write Failing Test,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Verify RED - Watch It Fail,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,GREEN - Minimal Code,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Verify GREEN - Watch It Pass,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,REFACTOR - Clean Up,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Good Tests,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Why order matters,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Example: Bug Fix,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Verification Checklist,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,One behavior,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Clear name,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Real code (no mocks unless unavoidable),references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Test fails (not errors),references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Failure message is expected,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Fails because feature missing (not typos),references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Test passes,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Other tests still pass,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,"Output pristine (no errors, warnings)",references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Remove duplication,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Improve names,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,Extract helpers,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,[ ] Changed behavior and consequential failure paths have appropriate tests,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,[ ] Regression sensitivity is demonstrated; timing of the test is reported honestly,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,"[ ] Each test failed for expected reason (feature missing, not typo)",references/uji-kode.md#tdd
+agentic-skills-test-driven-development,[ ] Wrote minimal code to pass each test,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,references/asli.md,references/uji-kode.md#tdd
+agentic-skills-test-driven-development,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/uji-kode.md#tdd
+agentic-skills-test-driven-development,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/uji-kode.md#tdd
+agentic-skills-test-driven-development,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/uji-kode.md#tdd
+agentic-skills-webapp-testing,Use this skill only when the task clearly matches the scope described above.,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Navigate and wait for a specific visible application-ready condition,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Take screenshot or inspect DOM,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Identify selectors from rendered state,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Execute actions with discovered selectors,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,**Inspect rendered DOM**,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,**Identify selectors** from inspection results,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,**Execute actions** using discovered selectors,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Decision Tree: Choosing Your Approach,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Example: Using with_server.py,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Reconnaissance-Then-Action Pattern,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Common Pitfall,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Best Practices,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,`scripts/with_server.py` - Manages server lifecycle (supports multiple servers),references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Use `sync_playwright()` for synchronous scripts,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Always close the browser when done,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs",references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,**examples/** - Examples showing common patterns,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"`element_discovery.py` - Discovering buttons, links, and inputs on a page",references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,`static_html_automation.py` - Using file:// URLs for local HTML,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,`console_logging.py` - Capturing console logs during automation,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"Do not treat the output as a substitute for environment-specific validation, testing, or expert review.",references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,references/asli.md,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,scripts/with_server.py,references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"Jalankan `scripts/with_server.py` pada satu contoh, cek exit code 0 dan keluarannya nyata.",references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/uji-kode.md#uji-webapp
+agentic-skills-webapp-testing,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/uji-kode.md#uji-webapp
+agentic-skills-writing-skills,"If your host defines `/write-skill`, it may provide guided creation; that command is not bundled here",references/tulis-skill.md#alur
+agentic-skills-writing-skills,Use this skill only when the task clearly matches the scope described above.,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Create a NEW skill:**,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Improve an EXISTING skill:**,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Verify Compliance:**,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Identify goal** → Use decision tree above,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Select template** → From `references/templates/`,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Apply CSO** → Optimize description for discovery,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Add anti-rationalization** → For discipline skills,references/tulis-skill.md#alur
+agentic-skills-writing-skills,**Test** → RED-GREEN-REFACTOR cycle,references/tulis-skill.md#alur
+agentic-skills-writing-skills,⚡ Quick Decision Tree,references/tulis-skill.md#alur
+agentic-skills-writing-skills,What do you need to do?,references/tulis-skill.md#alur
+agentic-skills-writing-skills,📚 Component Index,references/tulis-skill.md#alur
+agentic-skills-writing-skills,🛠️ Templates,references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Is it simple (single file, <200 lines)? → [Tier 1 Architecture](references/tier-1-simple/README.md)",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Is it complex (multi-concept, 200-1000 lines)? → [Tier 2 Architecture](references/tier-2-expanded/README.md)",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Is it a massive platform (10+ products, AWS, Convex)? → [Tier 3 Architecture](references/tier-3-platform/README.md)",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Fix ""it's too long"" -> [Modularize (Tier 3)](references/templates/tier-3-platform.md)",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Fix ""AI ignores rules"" -> [Anti-Rationalization](references/anti-rationalization/README.md)",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Fix ""users can't find it"" -> [CSO (Search Optimization)](references/cso/README.md)",references/tulis-skill.md#alur
+agentic-skills-writing-skills,Check metadata/naming -> [Standards](references/standards/README.md),references/tulis-skill.md#alur
+agentic-skills-writing-skills,Add tests -> [Testing Guide](references/testing/README.md),references/tulis-skill.md#alur
+agentic-skills-writing-skills,[Technique Skill](references/templates/technique.md) (How-to),references/tulis-skill.md#alur
+agentic-skills-writing-skills,[Reference Skill](references/templates/reference.md) (Docs),references/tulis-skill.md#alur
+agentic-skills-writing-skills,[Discipline Skill](references/templates/discipline.md) (Rules),references/tulis-skill.md#alur
+agentic-skills-writing-skills,[Pattern Skill](references/templates/pattern.md) (Design Patterns),references/tulis-skill.md#alur
+agentic-skills-writing-skills,Creating a NEW skill from scratch,references/tulis-skill.md#alur
+agentic-skills-writing-skills,Improving an EXISTING skill that agents ignore,references/tulis-skill.md#alur
+agentic-skills-writing-skills,Debugging why a skill isn't being triggered,references/tulis-skill.md#alur
+agentic-skills-writing-skills,Standardizing skills across a team,references/tulis-skill.md#alur
+agentic-skills-writing-skills,[Symptom A],references/tulis-skill.md#alur
+agentic-skills-writing-skills,[Error message],references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/anti-rationalization,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/asli.md,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/cso,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/standards,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/templates,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/testing,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/tier-1-simple,references/tulis-skill.md#alur
+agentic-skills-writing-skills,references/tier-2-expanded,references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/tulis-skill.md#alur
+agentic-skills-writing-skills,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/tulis-skill.md#alur
+security/binary-diff,`references/bagian-4.md`,references/diff-biner.md#alur
+security/binary-diff,prompt 是固定模板，程序化填充,references/diff-biner.md#alur
+security/binary-diff,输入输出格式确定，程序化解析,references/diff-biner.md#alur
+security/binary-diff,"LLM 只负责""看两段代码，找出对应关系""这一步",references/diff-biner.md#alur
+security/binary-diff,时间成本和 token 成本极低,references/diff-biner.md#alur
+security/binary-diff,`references/bagian-6.md`,references/diff-biner.md#alur
+security/binary-diff,`references/bagian-7.md`,references/diff-biner.md#alur
+security/binary-diff,`references/bagian-8.md`,references/diff-biner.md#alur
+security/binary-diff,模型 | 适合场景 | 成本 | 速度 |,references/diff-biner.md#alur
+security/binary-diff,DeepSeek V3 | 中小函数（<200 行），批量处理 | 极低 | 快 |,references/diff-biner.md#alur
+security/binary-diff,GPT-4o | 超大函数，复杂控制流 | 中 | 快 |,references/diff-biner.md#alur
+security/binary-diff,Claude Sonnet | 中大函数，需要推理 | 中 | 快 |,references/diff-biner.md#alur
+security/binary-diff,Claude Opus | 极复杂函数，需要深度理解 | 高 | 慢 |,references/diff-biner.md#alur
+security/binary-diff,**不要把整个二进制丢给 LLM** — 一次只比对一个函数,references/diff-biner.md#alur
+security/binary-diff,**锚点必须可靠** — 如果锚点本身就对错了，后续全部白费,references/diff-biner.md#alur
+security/binary-diff,**结果需要人工抽检** — LLM 不是 100% 准确，关键符号要验证,references/diff-biner.md#alur
+security/binary-diff,**缓存中间结果** — 避免重复调用浪费 token,references/diff-biner.md#alur
+security/binary-diff,**注意 context 限制** — 超大函数（>1000 行反汇编）需要拆分或用大 context 模型,references/diff-biner.md#alur
+security/binary-diff,工具 | 用途 | 可自动安装 |,references/diff-biner.md#alur
+security/binary-diff,IDA Pro | 导出反汇编/伪代码 | ✗（商业软件） |,references/diff-biner.md#alur
+security/binary-diff,Python | 脚本执行、API 调用 | ✓ |,references/diff-biner.md#alur
+security/binary-diff,PyYAML | 解析 LLM 返回的 YAML | ✓（pip install pyyaml） |,references/diff-biner.md#alur
+security/binary-diff,LLM API | 执行比对 | 需要 API key |,references/diff-biner.md#alur
+security/binary-diff,IDA Pro 已有（用 `ida-reverse/` skill 管理）,references/diff-biner.md#alur
+security/binary-diff,Python + requests/httpx（调 API）,references/diff-biner.md#alur
+security/binary-diff,一个 LLM API endpoint,references/diff-biner.md#alur
+security/binary-diff,需要先打开二进制 → `ida-reverse/`,references/diff-biner.md#alur
+security/binary-diff,需要快速侦察确认版本差异 → `radare2/`,references/diff-biner.md#alur
+security/binary-diff,[ ] 我是否执行了工作流中的每一步（而不是只阅读）？,references/diff-biner.md#alur
+security/binary-diff,[ ] 我是否基于 `tool-index` 使用了真实工具路径？,references/diff-biner.md#alur
+security/binary-diff,[ ] 我是否产出了可复现证据（命令/脚本/截图/报告）？,references/diff-biner.md#alur
+security/binary-diff,[ ] 我是否完成并回写了 RULES 要求的 Checklist 项？,references/diff-biner.md#alur
+security/binary-diff,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/diff-biner.md#alur
+security/binary-diff,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/diff-biner.md#alur
+security/binary-diff,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/diff-biner.md#alur
+security/binary-diff,`references/prompt.md` — Prompt 模板,references/diff-biner.md#alur
+security/ida-reverse,需 Frida 动态验证 → `reverse-engineering/tools-dynamic.md`,references/ida.md#kerja
+security/ida-reverse,需符号执行/angr → `reverse-engineering/tools-dynamic.md`,references/ida.md#kerja
+security/ida-reverse,需通用逆向方法论 → `reverse-engineering/SKILL.md`,references/ida.md#kerja
+security/ida-reverse,工具 | 可自动安装 | 安装方式 | 说明 |,references/ida.md#kerja
+security/ida-reverse,idalib-mcp | ✓ | pip install (from GitHub) | `start.ps1` 缺失时自动安装 |,references/ida.md#kerja
+security/ida-reverse,IDA Pro 本体 | ✗ | 商业软件，需手动安装 | 设置 `IDADIR` 环境变量指向安装目录 |,references/ida.md#kerja
+security/ida-reverse,`scripts/start.ps1`：缺 `idalib-mcp` 时自动调用 `bootstrap-reverse.ps1`,references/ida.md#kerja
+security/ida-reverse,MCP 注册：bootstrap 会自动把 `idapro` 写入 Claude MCP 配置,references/ida.md#kerja
+security/ida-reverse,IDA Pro 已安装且 `IDADIR` 环境变量已设置（或脚本内默认路径正确）,references/ida.md#kerja
+security/ida-reverse,推荐使用 IDA 自带 Python314 中的 `ida-pro-mcp`（便携版已内置）,references/ida.md#kerja
+security/ida-reverse,User env `IDADIR` → IDA 安装目录（含 `ida.exe`）,references/ida.md#kerja
+security/ida-reverse,可选 `~\Tools\bin\idalib-mcp.cmd` / `ida-pro-mcp.cmd` 包装器,references/ida.md#kerja
+security/ida-reverse,客户端 MCP 服务器名只留 `idapro` → `http://127.0.0.1:13337/mcp`,references/ida.md#kerja
+security/ida-reverse,[ ] 我是否执行了工作流中的每一步（而不是只阅读）？,references/ida.md#kerja
+security/ida-reverse,[ ] survey/imports 是否已写入 Evidence（E-imports 或等价）？DLL/SYS 是否含 E-exports？IAT 失败是否记 E-iat-repair-fail？,references/ida.md#kerja
+security/ida-reverse,[ ] 用户若要求重做导入表/IAT，是否重做了同一步？,references/ida.md#kerja
+security/ida-reverse,[ ] 我是否基于 `tool-index` 使用了真实工具路径？,references/ida.md#kerja
+security/ida-reverse,[ ] 我是否产出了可复现证据（命令/脚本/截图/报告）？,references/ida.md#kerja
+security/ida-reverse,[ ] 我是否完成并回写了 RULES 要求的 Checklist 项？,references/ida.md#kerja
+security/ida-reverse,"Jalankan `scripts/IdaOpenHelpers.ps1` pada satu contoh, cek exit code 0 dan keluarannya nyata.",references/ida.md#kerja
+security/ida-reverse,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/ida.md#kerja
+security/ida-reverse,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/ida.md#kerja
+security/ida-reverse,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/ida.md#kerja
+security/ida-reverse,`references/bagian-6.md` — 核心工具列表,references/ida.md#kerja
+security/ida-reverse,`references/bagian-4.md` — 已知问题与反思（必读）,references/ida.md#kerja
+security/ida-reverse,`references/bagian-7.md` — 逆向分析完整工作流,references/ida.md#kerja
+security/ida-reverse,`references/bagian-4-2.md` — 脚本资源,references/ida.md#kerja
+security/pwn-chain,`references/bagian-3.md`,references/pwn-stack.md#urutan
+security/pwn-chain,`references/bagian-4.md`,references/pwn-stack.md#urutan
+security/pwn-chain,`references/bagian-5.md`,references/pwn-stack.md#urutan
+security/pwn-chain,`references/on-demand-bootstrap.md`,references/pwn-stack.md#urutan
+security/pwn-chain,还没看懂二进制在干什么 → `reverse-engineering/`,references/pwn-stack.md#urutan
+security/pwn-chain,需要静态详细分析 → `ida-reverse/`,references/pwn-stack.md#urutan
+security/pwn-chain,快速侦察确认架构/保护机制 → `radare2/`,references/pwn-stack.md#urutan
+security/pwn-chain,整合进完整攻击链（横向、提权、持久化）→ `attack-chain/`,references/pwn-stack.md#urutan
+security/pwn-chain,栈类利用（ret2libc / ret2csu / one_gadget / 栈对齐）→ `references/stack-pwn.md`,references/pwn-stack.md#urutan
+security/pwn-chain,堆类利用（tcache / fastbin / unsorted / large bin / FILE struct）→ `references/heap-pwn.md`,references/pwn-heap.md#pola
+security/pwn-chain,内核 pwn（kROP / SMEP-SMAP 绕过 / KASLR leak / modprobe_path）→ `references/kernel-pwn.md`,references/pwn-kernel.md#urutan
+security/pwn-chain,**不要在本地跑通就交差** — 本地 libc / ASLR / 网络环境都和远程不同，必须在 remote 模式下连续跑 20 次以上验证稳定性,references/pwn-stack.md#urutan
+security/pwn-chain,**libc 版本必须确认** — 用 leak + libc-database 反查，不要假设是 Ubuntu 22.04 默认 libc,references/pwn-stack.md#urutan
+security/pwn-chain,"**栈对齐是 64 位的常见坑** — `movaps xmm0, [rsp]` 在 rsp 未 16 字节对齐时段错误，加一个空 `ret` gadget 解决",references/pwn-stack.md#urutan
+security/pwn-chain,**堆利用对 glibc 版本极敏感** — tcache 在 2.27 引入，safe-linking 在 2.32 引入，2.34 移除 hooks，每个版本利用路径不同,references/pwn-heap.md#pola
+security/pwn-chain,**内核 pwn 必须先确认 cpu 标志** — qemu 启动参数里有没有 +smep +smap +pku 直接决定 ROP 链怎么写,references/pwn-kernel.md#urutan
+security/pwn-chain,**KASLR leak 一次就够** — 拿到一个内核地址后所有地址都算偏移，不要反复 leak,references/pwn-kernel.md#urutan
+security/pwn-chain,[ ] 我是否执行了工作流中的每一步（而不是只阅读）？,references/pwn-stack.md#urutan
+security/pwn-chain,[ ] 我是否基于 `tool-index` 使用了真实工具路径？,references/pwn-stack.md#urutan
+security/pwn-chain,[ ] 我是否产出了可复现证据（命令/脚本/截图/报告）？,references/pwn-stack.md#urutan
+security/pwn-chain,[ ] 我是否完成并回写了 RULES 要求的 Checklist 项？,references/pwn-stack.md#urutan
+security/pwn-chain,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/pwn-stack.md#urutan
+security/pwn-chain,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/pwn-stack.md#urutan
+security/pwn-chain,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/pwn-stack.md#urutan
+security/patch-diff-exploit,`references/bagian-3.md`,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`references/bagian-4.md`,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`references/bagian-5.md`,references/patch-exploit.md#langkah
+security/patch-diff-exploit,**法律边界** — 武器化 N-day 必须在授权范围内（SRC / Bug Bounty / 自有靶机 / CTF）。对生产环境直接打 1-day 等同入侵,references/patch-exploit.md#langkah
+security/patch-diff-exploit,"**补丁可能只是""减小爆炸半径""** — 看到 patch 不一定就是完整修复，有可能只是补一个利用路径，原始 bug 仍可从别的路径触发（一鱼多吃）",references/patch-exploit.md#langkah
+security/patch-diff-exploit,**变量名/类型不要被欺骗** — Windows 补丁经常顺手做 cleanup / rename，看似变更很大但实际无关。要看控制流和数据流，不要看 token 级 diff,references/patch-exploit.md#langkah
+security/patch-diff-exploit,**微软的补丁可能加了 mitigation 而不是 fix** — 看到 `_guard_xfg_dispatch_icall_fptr` 这种 CFG 强化不要当成 fix，那是 mitigation,references/patch-exploit.md#langkah
+security/patch-diff-exploit,**匿名化** — writeup / PoC 公开时脱敏目标机器名、内网 IP、用户名（写 `{target_ip}` `{username}` 占位）,references/patch-exploit.md#langkah
+security/patch-diff-exploit,**patched 版本上要能跑通无害化测试** — 别只在 unpatched 上跑，否则可能是环境因素导致的崩溃，不是漏洞,references/patch-exploit.md#langkah
+security/patch-diff-exploit,**二进制 diff 不万能** — 编译器升级 / 优化等级变化也会让函数 layout 大变，先用 N 版本和 N-1 版本（同一编译器）对比，不要跨大版本,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`references/on-demand-bootstrap.md`,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`reverse-engineering/` — 在做 diff 之前可能要先理解目标二进制的整体结构,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`binary-diff/` — 如果补丁后版本无符号、补丁前有符号，先用 binary-diff 搬符号过来,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`pwn-chain/` — 反推出 bug class 后，需要写完整利用（堆喷、ROP、SMEP/SMAP 绕过、提权 payload）,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`pentest-tools/network-attack-defense/` — 把 N-day 武器化部署到目标网络（包装成可投递载荷、对接 C2）,references/patch-exploit.md#langkah
+security/patch-diff-exploit,`attack-chain/` — 把这一个 N-day 串到完整攻击链里（初始访问 → 提权 → 横向）,references/patch-exploit.md#langkah
+security/patch-diff-exploit,[ ] 我是否执行了工作流中的每一步（而不是只阅读）？,references/patch-exploit.md#langkah
+security/patch-diff-exploit,[ ] 我是否基于 `tool-index` 使用了真实工具路径？,references/patch-exploit.md#langkah
+security/patch-diff-exploit,[ ] 我是否产出了可复现证据（命令/脚本/截图/报告）？,references/patch-exploit.md#langkah
+security/patch-diff-exploit,[ ] 我是否完成并回写了 RULES 要求的 Checklist 项？,references/patch-exploit.md#langkah
+security/patch-diff-exploit,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/patch-exploit.md#langkah
+security/patch-diff-exploit,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/patch-exploit.md#langkah
+security/patch-diff-exploit,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/patch-exploit.md#langkah
+security/patch-diff-exploit,`references/bagian-7.md` — 典型场景示例,references/patch-exploit.md#langkah
+security/docs-generator,Layer | Content | User Question |,references/laporan.md#bentuk
+security/docs-generator,1 | One-sentence description | What is it? |,references/laporan.md#bentuk
+security/docs-generator,2 | Quick start code block | How do I use it? |,references/laporan.md#bentuk
+security/docs-generator,3 | Full API reference | What are my options? |,references/laporan.md#bentuk
+security/docs-generator,4 | Architecture deep dive | How does it work? |,references/laporan.md#bentuk
+security/docs-generator,"**Sentence case headings**: ""Getting started"" not ""Getting Started""",references/laporan.md#bentuk
+security/docs-generator,**Max 3 heading levels**: Deeper means split the doc,references/laporan.md#bentuk
+security/docs-generator,**Always specify language** in code blocks,references/laporan.md#bentuk
+security/docs-generator,**Relative paths** for internal links,references/laporan.md#bentuk
+security/docs-generator,**Tables** for structured data with 3+ attributes,references/laporan.md#bentuk
+security/docs-generator,[ ] Code examples tested and runnable,references/laporan.md#bentuk
+security/docs-generator,[ ] No placeholder text or TODOs,references/laporan.md#bentuk
+security/docs-generator,[ ] Matches actual code behavior,references/laporan.md#bentuk
+security/docs-generator,[ ] Scannable without reading everything,references/laporan.md#bentuk
+security/docs-generator,[ ] Reader knows what to do next,references/laporan.md#bentuk
+security/docs-generator,Problem | Fix |,references/laporan.md#bentuk
+security/docs-generator,"Wall of text | Break up with headings, bullets, code, tables |",references/laporan.md#bentuk
+security/docs-generator,Buried critical info | Warnings/breaking changes at TOP |,references/laporan.md#bentuk
+security/docs-generator,Missing error docs | Always document what can go wrong |,references/laporan.md#bentuk
+security/docs-generator,"`Skill(ce:writer)` - Writing style, tone, and voice (load The Engineer persona)",references/laporan.md#bentuk
+security/docs-generator,`Skill(ce:visualizing-with-mermaid)` - Architecture and flow diagrams,references/laporan.md#bentuk
+security/docs-generator,自动：任务完成后作为行为链第 9 步执行,references/laporan.md#bentuk
+security/docs-generator,"手动：用户说""写报告""、""出文档""、""writeup""",references/laporan.md#bentuk
+security/docs-generator,`apk-reverse/` — APK 逆向完成后生成逆向报告,references/laporan.md#bentuk
+security/docs-generator,`ida-reverse/` — 二进制分析完成后生成逆向报告,references/laporan.md#bentuk
+security/docs-generator,`radare2/` — CLI 分析完成后生成逆向报告,references/laporan.md#bentuk
+security/docs-generator,`js-reverse/` — JS 签名逆向完成后生成签名报告,references/laporan.md#bentuk
+security/docs-generator,`reverse-engineering/` — 通用逆向完成后生成逆向报告,references/laporan.md#bentuk
+security/docs-generator,`field-journal/` — 报告内容同时作为进化日志的数据来源,references/laporan.md#bentuk
+security/docs-generator,[ ] 我是否执行了工作流中的每一步（而不是只阅读）？,references/laporan.md#bentuk
+security/docs-generator,[ ] 我是否基于 `tool-index` 使用了真实工具路径？,references/laporan.md#bentuk
+security/docs-generator,[ ] 我是否产出了可复现证据（命令/脚本/截图/报告）？,references/laporan.md#bentuk
+security/docs-generator,[ ] 报告是否含 Evidence / Finding / Path（ops 契约）？,references/laporan.md#bentuk
+security/docs-generator,[ ] 是否完成并回写了 RULES 要求的 Checklist 项？,references/laporan.md#bentuk
+security/docs-generator,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/laporan.md#bentuk
+security/docs-generator,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/laporan.md#bentuk
+security/docs-generator,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/laporan.md#bentuk
+security/docs-generator,`references/bagian-4.md` — 安全/逆向任务文档输出,references/laporan.md#bentuk
+software-development/tdd,"**Implementation-coupled**: mocks internal collaborators, tests private methods, or verifies through a side channel (querying the database instead of using the interface). The tell: the test breaks when you refactor but behavior hasn't changed.",references/uji-kode.md#tdd
+software-development/tdd,"**Tautological**: the assertion recomputes the expected value the way the code does (`expect(add(a, b)).toBe(a + b)`, a snapshot derived by hand the same way, a constant asserted equal to itself), so it passes by construction and can never disagree with the code. Expected values must come from an independent source of truth: a known-good literal, a worked example, the spec.",references/uji-kode.md#tdd
+software-development/tdd,"**Horizontal slicing**: writing all tests first, then all implementation. Bulk tests verify _imagined_ behavior: you test the _shape_ of things rather than user-facing behavior, the tests go insensitive to real changes, and you commit to test structure before understanding the implementation. Work in **vertical slices** instead: one test → one implementation → repeat, each test a **tracer bullet** that responds to what the last cycle taught you.",references/uji-kode.md#tdd
+software-development/tdd,"**Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.",references/uji-kode.md#tdd
+software-development/tdd,"**One slice at a time.** One seam, one test, one minimal implementation per cycle.",references/uji-kode.md#tdd
+software-development/tdd,"**Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.",references/uji-kode.md#tdd
+software-development/tdd,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/uji-kode.md#tdd
+software-development/tdd,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/uji-kode.md#tdd
+software-development/test-driven-development,New features,references/uji-kode.md#tdd
+software-development/test-driven-development,Behavior changes,references/uji-kode.md#tdd
+software-development/test-driven-development,Throwaway prototypes,references/uji-kode.md#tdd
+software-development/test-driven-development,Generated code,references/uji-kode.md#tdd
+software-development/test-driven-development,Configuration files,references/uji-kode.md#tdd
+software-development/test-driven-development,"Don't keep it as ""reference""",references/uji-kode.md#tdd
+software-development/test-driven-development,"Don't ""adapt"" it while writing tests",references/uji-kode.md#tdd
+software-development/test-driven-development,Don't look at it,references/uji-kode.md#tdd
+software-development/test-driven-development,Delete means delete,references/uji-kode.md#tdd
+software-development/test-driven-development,Excuse | Reality |,references/uji-kode.md#tdd
+software-development/test-driven-development,"""Too simple to test"" | Simple code breaks. Test takes 30 seconds. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""I'll test after"" | Tests passing immediately prove nothing. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Tests after achieve same goals"" | Tests-after = ""what does this do?"" Tests-first = ""what should this do?"" |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Already manually tested"" | Ad-hoc ≠ systematic. No record, can't re-run. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Deleting X hours is wasteful"" | Sunk cost fallacy. Keeping unverified code is technical debt. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Keep as reference, write tests first"" | You'll adapt it. That's testing after. Delete means delete. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Need to explore first"" | Fine. Throw away exploration, start with TDD. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Test hard = design unclear"" | Listen to the test. Hard to test = hard to use. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""TDD will slow me down"" | TDD faster than debugging. Pragmatic = test-first. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Manual test faster"" | Manual doesn't prove edge cases. You'll re-test every change. |",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Existing code has no tests"" | You're improving it. Add tests for the code you touch. |",references/uji-kode.md#tdd
+software-development/test-driven-development,Code before test,references/uji-kode.md#tdd
+software-development/test-driven-development,Test after implementation,references/uji-kode.md#tdd
+software-development/test-driven-development,Test passes immediately on first run,references/uji-kode.md#tdd
+software-development/test-driven-development,Can't explain why test failed,references/uji-kode.md#tdd
+software-development/test-driven-development,"Tests added ""later""",references/uji-kode.md#tdd
+software-development/test-driven-development,"Rationalizing ""just this once""",references/uji-kode.md#tdd
+software-development/test-driven-development,"""I already manually tested it""",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Tests after achieve the same purpose""",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Keep as reference"" or ""adapt existing code""",references/uji-kode.md#tdd
+software-development/test-driven-development,"""Already spent X hours, deleting is wasteful""",references/uji-kode.md#tdd
+software-development/test-driven-development,"""TDD is dogmatic, I'm being pragmatic""",references/uji-kode.md#tdd
+software-development/test-driven-development,"""This is different because...""",references/uji-kode.md#tdd
+software-development/test-driven-development,[ ] Every new function/method has a test,references/uji-kode.md#tdd
+software-development/test-driven-development,[ ] Watched each test fail before implementing,references/uji-kode.md#tdd
+software-development/test-driven-development,"[ ] Each test failed for expected reason (feature missing, not typo)",references/uji-kode.md#tdd
+software-development/test-driven-development,[ ] Wrote minimal code to pass each test,references/uji-kode.md#tdd
+software-development/test-driven-development,[ ] All tests pass,references/uji-kode.md#tdd
+software-development/test-driven-development,"[ ] Output pristine (no errors, warnings)",references/uji-kode.md#tdd
+software-development/test-driven-development,[ ] Tests use real code (mocks only if unavoidable),references/uji-kode.md#tdd
+software-development/test-driven-development,[ ] Edge cases and errors covered,references/uji-kode.md#tdd
+software-development/test-driven-development,Problem | Solution |,references/uji-kode.md#tdd
+software-development/test-driven-development,Don't know how to test | Write the wished-for API. Write the assertion first. Ask the user. |,references/uji-kode.md#tdd
+software-development/test-driven-development,Test too complicated | Design too complicated. Simplify the interface. |,references/uji-kode.md#tdd
+software-development/test-driven-development,Must mock everything | Code too coupled. Use dependency injection. |,references/uji-kode.md#tdd
+software-development/test-driven-development,Test setup huge | Extract helpers. Still complex? Simplify the design. |,references/uji-kode.md#tdd
+software-development/test-driven-development,"**Testing mock behavior instead of real behavior** — mocks should verify interactions, not replace the system under test",references/uji-kode.md#tdd
+software-development/test-driven-development,"**Testing implementation details** — test behavior/results, not internal method calls",references/uji-kode.md#tdd
+software-development/test-driven-development,"**Happy path only** — always test edge cases, errors, and boundaries",references/uji-kode.md#tdd
+software-development/test-driven-development,"**Brittle tests** — tests should verify behavior, not structure; refactoring shouldn't break them",references/uji-kode.md#tdd
+software-development/test-driven-development,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/uji-kode.md#tdd
+software-development/test-driven-development,Uji satu kasus sah dan satu kasus salah; keduanya harus memberi status berbeda.,references/uji-kode.md#tdd
+software-development/test-driven-development,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/uji-kode.md#tdd
+software-development/test-driven-development,`references/red-green-refactor-cycle.md` — Red-Green-Refactor Cycle,references/uji-kode.md#tdd
+software-development/test-driven-development,`references/why-order-matters.md` — Why Order Matters,references/uji-kode.md#tdd
+design/shadcn,"Visual style: minimal, clean",references/shadcn.md#aturan-tetap
+design/shadcn,"Typography scale: 12/14/16/20/24/32 | Fonts: primary=Geist, display=Geist, mono=Fira Code | weights=100, 200, 300, 400, 500, 600, 700, 800, 900",references/shadcn.md#aturan-tetap
+design/shadcn,"Color palette: primary, secondary | Tokens: primary=#000000, secondary=#111111, success=#16A34A, warning=#D97706, danger=#DC2626, surface=#FFFFFF, text=#111827",references/shadcn.md#aturan-tetap
+design/shadcn,Spacing scale: 4/8/12/16/24/32,references/shadcn.md#aturan-tetap
+design/shadcn,prefer semantic tokens over raw values,references/shadcn.md#aturan-tetap
+design/shadcn,preserve visual hierarchy,references/shadcn.md#aturan-tetap
+design/shadcn,keep interaction states explicit,references/shadcn.md#aturan-tetap
+design/shadcn,avoid low contrast text,references/shadcn.md#aturan-tetap
+design/shadcn,avoid inconsistent spacing rhythm,references/shadcn.md#aturan-tetap
+design/shadcn,avoid ambiguous labels,references/shadcn.md#aturan-tetap
+design/shadcn,"Follow the foundations first, then component consistency.",references/shadcn.md#aturan-tetap
+design/shadcn,"When uncertain, prioritize accessibility and clarity over novelty.",references/shadcn.md#aturan-tetap
+design/shadcn,Provide concrete defaults and explain trade-offs when alternatives are possible.,references/shadcn.md#aturan-tetap
+design/shadcn,"Keep guidance opinionated, concise, and implementation-focused.",references/shadcn.md#aturan-tetap
+design/shadcn,Context and goals,references/shadcn.md#aturan-tetap
+design/shadcn,Design tokens and foundations,references/shadcn.md#aturan-tetap
+design/shadcn,"Component-level rules (anatomy, variants, states, responsive behavior)",references/shadcn.md#aturan-tetap
+design/shadcn,Accessibility requirements and testable acceptance criteria,references/shadcn.md#aturan-tetap
+design/shadcn,Content and tone standards with examples,references/shadcn.md#aturan-tetap
+design/shadcn,Anti-patterns and prohibited implementations,references/shadcn.md#aturan-tetap
+design/shadcn,QA checklist,references/shadcn.md#aturan-tetap
+design/shadcn,"Define required states: default, hover, focus-visible, active, disabled, loading, error (as relevant).",references/shadcn.md#aturan-tetap
+design/shadcn,"Describe interaction behavior for keyboard, pointer, and touch.",references/shadcn.md#aturan-tetap
+design/shadcn,"State spacing, typography, and color-token usage explicitly.",references/shadcn.md#aturan-tetap
+design/shadcn,"Include responsive behavior and edge cases (long labels, empty states, overflow).",references/shadcn.md#aturan-tetap
+design/shadcn,"No rule should depend on ambiguous adjectives alone; anchor each rule to a token, threshold, or example.",references/shadcn.md#aturan-tetap
+design/shadcn,Every accessibility statement must be testable in implementation.,references/shadcn.md#aturan-tetap
+design/shadcn,Prefer system consistency over one-off local optimizations.,references/shadcn.md#aturan-tetap
+design/shadcn,"Flag conflicts between aesthetics and accessibility, then prioritize accessibility.",references/shadcn.md#aturan-tetap
+design/shadcn,"Use ""must"" for non-negotiable rules and ""should"" for recommendations.",references/shadcn.md#aturan-tetap
+design/shadcn,Pair every do-rule with at least one concrete don't-example.,references/shadcn.md#aturan-tetap
+design/shadcn,"If introducing a new pattern, include migration guidance for existing components.",references/shadcn.md#aturan-tetap
+design/shadcn,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/shadcn.md#aturan-tetap
+design/shadcn,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/shadcn.md#aturan-tetap
+productivity/webapp-testing,Kerjakan tugas setara webapp testing.,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Navigate and wait for networkidle,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Take screenshot or inspect DOM,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Identify selectors from rendered state,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Execute actions with discovered selectors,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,**Inspect rendered DOM**,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,**Identify selectors** from inspection results,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,**Execute actions** using discovered selectors,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Decision Tree: Choosing Your Approach,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Example: Using with_server.py,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Reconnaissance-Then-Action Pattern,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Common Pitfall,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Best Practices,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,`scripts/with_server.py` - Manages server lifecycle (supports multiple servers),references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Use `sync_playwright()` for synchronous scripts,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Always close the browser when done,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,"Use descriptive selectors: `text=`, `role=`, CSS selectors, or IDs",references/uji-kode.md#uji-webapp
+productivity/webapp-testing,Add appropriate waits: `page.wait_for_selector()` or `page.wait_for_timeout()`,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,**examples/** - Examples showing common patterns,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,"`element_discovery.py` - Discovering buttons, links, and inputs on a page",references/uji-kode.md#uji-webapp
+productivity/webapp-testing,`static_html_automation.py` - Using file:// URLs for local HTML,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,`console_logging.py` - Capturing console logs during automation,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,references/asli.md,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,scripts/with_server.py,references/uji-kode.md#uji-webapp
+productivity/webapp-testing,"Jalankan `scripts/with_server.py` pada satu contoh, cek exit code 0 dan keluarannya nyata.",references/uji-kode.md#uji-webapp
+productivity/webapp-testing,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan.",references/uji-kode.md#uji-webapp
+productivity/webapp-testing,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/uji-kode.md#uji-webapp
+research/deep-research,The question needs 10+ sources and a written deliverable.,references/riset.md#alur
+research/deep-research,"Comparisons, landscape scans, state-of-the-art reviews, due diligence, ""riset lengkap"".",references/riset.md#alur
+research/deep-research,"The user names an output path or asks for a report, briefing, or dossier.",references/riset.md#alur
+research/deep-research,One-fact lookups answered by 2 searches. Answer directly.,references/riset.md#alur
+research/deep-research,"Debugging, code questions, arithmetic.",references/riset.md#alur
+research/deep-research,Requests where the user wants an answer inside two minutes.,references/riset.md#alur
+research/deep-research,"Web toolset enabled (`web_search`, `web_extract`).",references/riset.md#alur
+research/deep-research,"`delegate_task` for parallel retrieval. If unavailable, run the lanes serially and record that in Limitations.",references/riset.md#alur
+research/deep-research,Output directory `./research/<topic-slug>/` under the workspace unless the user names one.,references/riset.md#alur
+research/deep-research,Mode | Min sources | Lanes | Review loops | Use when |,references/riset.md#alur
+research/deep-research,"quick | 6 | 3 | 0 | orientation, early exploration |",references/riset.md#alur
+research/deep-research,standard | 12 | 5 | 1 | default for most questions |,references/riset.md#alur
+research/deep-research,"deep | 20 | 8 | 2 | decisions, contested topics, publication |",references/riset.md#alur
+research/deep-research,"**Aggregator echo.** Three blogs quoting one press release is one source, not three. Check for shared origin before counting.",references/riset.md#alur
+research/deep-research,**Dead and redirected URLs.** Re-fetch before citing; a 200 on a redirect is not the cited page. Log the final URL.,references/riset.md#alur
+research/deep-research,**Abstract-as-source.** Citing a paper's abstract for a result that lives in the body; extract the body or label it as abstract-only.,references/riset.md#alur
+research/deep-research,**Date drift.** Fast-moving topics need a stated cutoff in Scope; undated sources cap a claim at `stale`.,references/riset.md#alur
+research/deep-research,**Invented citations.** Never write a URL you did not fetch in this session.,references/riset.md#alur
+research/deep-research,"**Length inflation.** Cut padding, not evidence. A tight 1,500-word report beats a padded 6,000-word one.",references/riset.md#alur
+research/deep-research,"**Silent mode inflation.** If you fall short of the mode's minimum sources, say so in Limitations instead of quietly downgrading.",references/riset.md#alur
+research/deep-research,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis.",references/riset.md#alur
+research/deep-research,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar.",references/riset.md#alur

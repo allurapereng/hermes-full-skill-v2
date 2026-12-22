@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/root/.hermes/logs/curator/20261216-051237",
+  "last_run_at": "2026-12-16T05:12:37.742639+00:00",
+  "last_run_duration_seconds": 2.324756,
+  "last_run_summary": "auto: 6 marked stale, 3 archived, 1 reactivated; llm: skipped (consolidation off)",
+  "last_run_summary_shown_at": "2026-12-16T05:12:37.742639+00:00",
+  "paused": false,
+  "run_count": 9
+}

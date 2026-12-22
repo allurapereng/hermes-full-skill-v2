@@ -1,0 +1,198 @@
+---
+name: crypto-airdrop-bot-architecture
+description: Class-level patterns for crypto airdrop bots on VPS".
+category: crypto-airdrop
+tags: [crypto, airdrop, bot, pm2, telethon, userbot, automation, vps]
+version: 3.0.0
+author: Hermes Agent
+license: private
+metadata:
+  hermes:
+    tags: []
+    related_skills: []---
+# Crypto Airdrop Bot Architecture Patterns
+
+## When to Use
+Class-level patterns for crypto airdrop bots on VPS
+
+
+## Trigger
+Use when building, debugging, or maintaining crypto airdrop bots on VPS (Ubuntu, PM2, systemd).
+Also when the operator drops a registration URL and asks for research ("riset ini, kabarin ke gue").
+
+## Core Architecture Principles
+
+### 1. PM2 Ecosystem + Systemd Persistence
+- All bots in single `ecosystem.config.js` at `/root/ecosystem.config.js`
+- PM2 as systemd service (`pm2-root.service`) - survives Hermes gateway restart
+- Daemon mode (internal `setInterval` loop) > one-shot + wrapper restart
+- `pm2 save` after every config change - persists to `/root/.pm2/dump.pm2`
+
+### 2. Process Types
+| Type | `autorestart` | Use Case |
+|------|---------------|----------|
+| Daemon | `true` | Continuous loops (GXT, InterLink, Orbition, Yessah monitor/claimer) |
+| One-shot | `false` | Registration, setup scripts (Rocky, CADE) |
+
+### 3. Session Isolation (Critical)
+Never share Telegram session files between processes.
+- Each PM2 process = separate `.session` file
+- Example: `yessah_session.session` (monitor) + `yessah_claim_session.session` (claimer)
+- SQLite lock error (`database is locked`) = session conflict
+
+### 4. Telegram Userbot Patterns (Telethon)
+- Modern API: `@client.on(events.NewMessage(chats=chat_id))` - NOT deprecated `client.dispatcher.build_handler`
+- Login once - session file persists - no OTP on restart
+- Notify target = your user ID (auto-detect via `me.id` after login)
+
+---
+
+## Rewards-Program Viability Gate (run BEFORE building anything)
+
+When the operator drops a new airdrop/points URL ("riset ini mendalam"), the FIRST deliverable is
+a go/no-go verdict, not a bot. Two cheap checks decide it:
+
+1. **Is the rewards program IMPLEMENTED, or just a landing-page tagline?** Grep the JS bundle for
+   reward/point/epoch endpoints + app routes. A hero-section string like "Liquidity Rewards" with
+   ZERO `/rewards` route and ZERO reward endpoints = marketing promise, **skip**. (Trade.Fast /
+   canton.exchange failed exactly this way — its only `reward` hits were a BIP39 wordlist.)
+2. **Probe PUBLIC endpoints before assuming you need an account** — many platforms leave
+   `/airdrop/tasks` and `/airdrop/leaderboard` unauthenticated, handing you the whole economy
+   (task keys, points, repeat intervals) + proof of real participation for free. (Sweep Finance:
+   both 200 unauth → 31 tasks, 31,685 participants, `chat_message` 20pts/0.5h as the best
+   automatable drip.)
+
+Also classify the SIGNAL SHAPE before promising to adapt a sniper: a complete code in a message is
+just a listener swap, but a fill-in-the-blank riddle (`SELAY-____-7B9F` + a clue) needs SOLVING
+plus an unknown submit endpoint — say that plainly instead of implying a quick port.
+
+Full method, verdict matrix, and the three worked examples: `references/rewards-program-viability-recon.md`.
+
+**Worked example — Lattice (app.lattice.cash, Canton mainnet wallet, Aug 2026):** WebAuthn passkey-only auth (same as Edel), invite-code registration gate (validate endpoint + per-user invite codes with maxUses — same gate class as Nuxaris/Interstice), rewards points system live but `/rewards/tasks` still "coming soon", faucet disabled on mainnet (`faucetsEnabled:false`), SvelteKit recon technique (route→node map in entry_app.js, `Bo=` API prefix constant, node-chunk extraction, `grep -ohE '"/api/v1/..."'` endpoint map). Full endpoint table + point-event keys + 3-blocker verdict: `references/lattice-cash-canton-wallet-recon.md`.
+
+### 3. If points come from an in-app GAME, classify the protocol before promising a bot
+A "play-to-earn points" game is only botable if the CLIENT owns progress. Two questions decide it:
+- **Who owns progress?** If the server simulates the world and streams state, you'd have to actually
+  play. If the client REPORTS progress events (Sweep's flappy emits `pipe` when it passes one), a
+  headless bot can emit the same events on a plausible schedule.
+- **Is there a handshake/crypto envelope?** Look for `emit("start") → secure_key` plus per-event
+  `{iv, data, tag}` — that's AES-GCM with a seq counter, reproducible in Node via
+  `crypto.createCipheriv('aes-256-gcm', key, iv)` (`update+final` = data, `getAuthTag()` = tag).
+Pace the emits off the game's own physics constants (they sit in the page chunk), not a flat
+interval. Worked example + full protocol: `references/sweep-finance-points-and-socketio-game.md`.
+
+Also: derive the bot's loop interval from the SHORTEST repeatable task cooldown in the task table
+(Sweep: 30 min chat task → `cycle_interval_min: 31`), not from a round number you picked.
+
+---
+
+## Debugging Checklist (RECON FIRST)
+
+1. Load ALL skills (bundled + custom) from `~/.hermes/skills/`
+2. Read Memory + User Profile - infra: VPS NAT, PM2 systemd, Lubu.biz NAT panel
+3. Check PM2 status: `pm2 list`, `pm2 logs <name> --lines 30`
+4. Verify ports: `ss -tlnp | grep -E '300[1-9]|310[0-9]'` - match NAT panel internal ports
+5. Session conflicts: `sqlite3.OperationalError: database is locked` - separate session files
+6. Telethon API: use `events.NewMessage`, not `dispatcher.build_handler`
+7. Python interpreter: `/usr/bin/python3.10` (not `python3` - Hermes venv)
+
+---
+
+## Detail references
+- `references/swap-bot-smart-upgrade-pattern-additive-non-.md` — Swap Bot Smart Upgrade Pattern (Additive, Non-Destructive)
+- `references/bot-specific-patterns.md` — Bot-Specific Patterns
+
+## Detail references
+- `references/signal-source-adapters-multi-source-monitori.md` — Signal Source Adapters (Multi-Source Monitoring)
+- `references/mulai-dari-sini.md` — Mulai dari sini
+
+## Detail references
+- `references/9chain-community-platform-analysis.md` — berkas pendukung skill ini
+- `references/README-ext-research.md` — berkas pendukung skill ini
+- `references/airdrop-platform-recon-playbook.md` — berkas pendukung skill ini
+- `references/api-error-responses-as-schema-source.md` — berkas pendukung skill ini
+- `references/askardex-claim-api.md` — berkas pendukung skill ini
+- `references/bot-auth-and-port-diagnostics.md` — berkas pendukung skill ini
+- `references/cantex-smart-swap-port.md` — berkas pendukung skill ini
+- `references/chrome-mv3-activity-pinger-and-supabase-waf.md` — berkas pendukung skill ini
+- `references/clockin-sniper-runtime.md` — berkas pendukung skill ini
+- `references/conso-crx-research-and-console-capture.md` — berkas pendukung skill ini
+- `references/conso-pinger-v2-prompt-system.md` — berkas pendukung skill ini
+- `references/conso-pinger-v2-release-blockers.md` — berkas pendukung skill ini
+- `references/conso-v014-zap-formula-final.md` — berkas pendukung skill ini
+- `references/cookie-farming-and-nextjs-recon.md` — berkas pendukung skill ini
+- `references/discord-gateway-sniper.md` — berkas pendukung skill ini
+- `references/evm-testnet-faucet-bot.md` — berkas pendukung skill ini
+- `references/full-agent-backup.md` — berkas pendukung skill ini
+- `references/hybrid-api-onchain-airdrop-bots.md` — berkas pendukung skill ini
+- `references/interlink-group-mining-and-adaptive-schedule.md` — berkas pendukung skill ini
+- `references/interlink-manual-otp-relay.md` — berkas pendukung skill ini
+- `references/interlink-relogin.md` — berkas pendukung skill ini
+- `references/interstice-digital-signup-recon.md` — berkas pendukung skill ini
+- `references/interstice-digital-turnstile-signup.md` — berkas pendukung skill ini
+- `references/interstice-gmail-register-and-auth-migration.md` — berkas pendukung skill ini
+- `references/kora-so-canton-dex-recon.md` — berkas pendukung skill ini
+- `references/launchpad-recon.md` — berkas pendukung skill ini
+- `references/nat-port-mapping.md` — berkas pendukung skill ini
+- `references/new-points-platform-recon-playbook.md` — berkas pendukung skill ini
+- `references/nextjs-pm2-deployment.md` — berkas pendukung skill ini
+- `references/nuxaris-architecture.md` — berkas pendukung skill ini
+- `references/nuxaris-dashboard-data-safety.md` — berkas pendukung skill ini
+- `references/nuxaris-execution-lessons.md` — berkas pendukung skill ini
+- `references/nuxaris-folder-tidy-and-share.md` — berkas pendukung skill ini
+- `references/nuxaris-full-flow.md` — berkas pendukung skill ini
+- `references/nuxaris-live-feature-verification.md` — berkas pendukung skill ini
+- `references/nuxaris-manual-import-and-quest.md` — berkas pendukung skill ini
+- `references/nuxaris-rotation-scheduler.md` — berkas pendukung skill ini
+- `references/nuxaris-solana-erc20-flow.md` — berkas pendukung skill ini
+- `references/nuxaris-solana-wallet-and-pm2.md` — berkas pendukung skill ini
+- `references/nuxaris-swap-api-audit.md` — berkas pendukung skill ini
+- `references/onchain-points-farming-bots.md` — berkas pendukung skill ini
+- `references/orbition-network-bot-pattern.md` — berkas pendukung skill ini
+- `references/otp-login-walls-and-generic-responses.md` — berkas pendukung skill ini
+- `references/pm2-folder-protection.md` — berkas pendukung skill ini
+- `references/pm2-systemd-persistence.md` — berkas pendukung skill ini
+- `references/pools-trade-recon.md` — berkas pendukung skill ini
+- `references/post-token-session-handoff-and-mission-verification.md` — berkas pendukung skill ini
+- `references/pow-faucet-mining-and-per-ip-limits.md` — berkas pendukung skill ini
+- `references/pow-faucet-session-and-proxy-rotation.md` — berkas pendukung skill ini
+- `references/pow-mining-faucet.md` — berkas pendukung skill ini
+- `references/provider-rule-change-cost-audit-and-endpoint-watcher.md` — berkas pendukung skill ini
+- `references/rialo-playground-faucet-agp.md` — berkas pendukung skill ini
+- `references/rialo-playground-faucet-farming.md` — berkas pendukung skill ini
+- `references/rocky-data-recovery.md` — berkas pendukung skill ini
+- `references/silvana-s12-swap-upgrade.md` — berkas pendukung skill ini
+- `references/software-webauthn-authenticator-node.md` — berkas pendukung skill ini
+- `references/spa-js-bundle-api-recon.md` — berkas pendukung skill ini
+- `references/spa-jsbundle-reverse-engineering.md` — berkas pendukung skill ini
+- `references/supabase-baas-airdrop-reverse.md` — berkas pendukung skill ini
+- `references/supabase-baas-console-capture.md` — berkas pendukung skill ini
+- `references/supabase-baas-signup-otp-and-auto-complete-tasks.md` — berkas pendukung skill ini
+- `references/telegram-html-parse-safety.md` — berkas pendukung skill ini
+- `references/telegram-miniapp-math-challenge.md` — berkas pendukung skill ini
+- `references/telethon-session-isolation.md` — berkas pendukung skill ini
+- `references/thor-savethelife-google-oauth.md` — berkas pendukung skill ini
+- `references/thor-savethelife-recon.md` — berkas pendukung skill ini
+- `references/thor-savethelife-worker-endpoints.md` — berkas pendukung skill ini
+- `references/titanx-daml-perp-signing.md` — berkas pendukung skill ini
+- `references/titanx-dual-signing-waitlist.md` — berkas pendukung skill ini
+- `references/titanx-multi-account.md` — berkas pendukung skill ini
+- `references/titanx-perp-signing-and-auth.md` — berkas pendukung skill ini
+- `references/titanx-proxy-pattern.md` — berkas pendukung skill ini
+- `references/titanx-server-side-tpsl-triggers.md` — berkas pendukung skill ini
+- `references/titanx-social-endpoint-and-signing.md` — berkas pendukung skill ini
+- `references/titanx-social-endpoint.md` — berkas pendukung skill ini
+- `references/titanx-v5-referral-patterns.md` — berkas pendukung skill ini
+- `references/titanx-waitlist-dual-sign-and-proxy-farming.md` — berkas pendukung skill ini
+- `references/tmail-exty-tempmail-api.md` — berkas pendukung skill ini
+- `references/ton-connect-wallet-and-math-challenge.md` — berkas pendukung skill ini
+- `references/tools-for-airdrop-automation.md` — berkas pendukung skill ini
+- `references/turnstile-camoufox-inbrowser-register.md` — berkas pendukung skill ini
+- `references/turnstile-camoufox-solve.md` — berkas pendukung skill ini
+- `references/turnstile-gmail-two-stage-operator-otp.md` — berkas pendukung skill ini
+- `references/waitlist-referral-site-recon.md` — berkas pendukung skill ini
+- `references/wallet-app-recon.md` — berkas pendukung skill ini
+- `references/web3-waitlist-bot-js-bundle-reverse-engineering.md` — berkas pendukung skill ini
+- `references/webauthn-software-authenticator-canton-wallet.md` — berkas pendukung skill ini
+- `references/x-twitter-free-scraping.md` — berkas pendukung skill ini
+- `scripts/uji_aman_html.py` — berkas pendukung skill ini

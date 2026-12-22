@@ -1,0 +1,703 @@
+sumber,kapabilitas,tujuan
+reverse-skill-adapter,When to Use,references/05-buktikan.md#bentuk-evidence
+reverse-skill-adapter,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-adapter,Baca RULES.md di akar repo sebelum bertindak,references/05-buktikan.md#template-kasus
+reverse-skill-adapter,Jalankan router platform (master-route.sh) untuk memilih PRIMARY,references/05-buktikan.md#serah-terima
+reverse-skill-adapter,Buat dan validasi scope.md lewat case-init/case-guard sebelum aksi target,references/05-buktikan.md#bentuk-evidence
+reverse-skill-adapter,"Resolusi alat hanya lewat tool-index.md, tanpa memasang MCP baru",references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-adapter,"Repo tidak ada di workspace → minta buka/clone, adapter tidak membawa salinan kedua",references/05-buktikan.md#serah-terima
+reverse-skill-apk-reverse,When to use,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,Alur,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,Aturan kerja,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,Perintah kunci,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,Rujukan,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-apk-reverse,Native SO 逆向,references/02-decompile.md#native-elfpemach-o
+reverse-skill-apk-reverse,Frida 高级用法,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,SSL Pinning 绕过,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,Root 检测绕过,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,加固/壳识别与脱壳,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,React Native / Flutter 逆向,references/02-decompile.md#native-elfpemach-o
+reverse-skill-apk-reverse,工具速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-apk-reverse,参考资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-apk-reverse,静态分析检查清单,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,动态分析检查清单,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-apk-reverse,网络通信安全,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,数据存储安全,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,认证与授权,references/05-buktikan.md#bentuk-evidence
+reverse-skill-apk-reverse,代码保护评估,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,快速测试流程（30 分钟）,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-apk-reverse,适用范围,references/05-buktikan.md#bentuk-evidence
+reverse-skill-apk-reverse,当前机器已验证可用的 CLI 工具,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-apk-reverse,优先使用脚本的场景,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,自带脚本,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,工具分工,references/05-buktikan.md#serah-terima
+reverse-skill-apk-reverse,推荐工作流,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,输出要求,references/05-buktikan.md#template-kasus
+reverse-skill-apk-reverse,禁止事项,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,快速命令备忘,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-apk-reverse,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-apk-reverse,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-apk-reverse,概述,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,四大绕过能力,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,使用方法,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,其他推荐 Frida 绕过脚本,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,与本包的集成,references/03-analisa-statis.md#apk--mobile
+reverse-skill-apk-reverse,通用 Hook 模板,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,加密/签名 Hook,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,网络请求 Hook,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,绕过类 Hook,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,数据存储 Hook,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,脱壳 Hook,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-apk-reverse,实用工具函数,references/03-analisa-statis.md#apk--mobile
+reverse-skill-browser-automation,When to use,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,Alur,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,Aturan kerja,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,Perintah kunci,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,Rujukan,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-browser-automation,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-browser-automation,适用范围,references/05-buktikan.md#bentuk-evidence
+reverse-skill-browser-automation,Part 1: 浏览器自动化（Playwright / agent-browser）,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,Part 2: 桌面应用自动化（OpenReverse）,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-browser-automation,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-browser-automation,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-browser-automation,Playwright / agent-browser 命令速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-browser-automation,渗透测试常用模式,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-browser-automation,Playwright Node.js API 速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-browser-automation,OpenReverse 桌面自动化速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-browser-automation,逆向工具自动化组合,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,常见问题与解决,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-browser-automation,安装与依赖,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-browser-automation,相关资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-case-review,When to use,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Alur,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Aturan kerja,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Perintah kunci,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Rujukan,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-case-review,Scope,references/05-buktikan.md#bentuk-evidence
+reverse-skill-case-review,ACTION REQUIRED,references/05-buktikan.md#bentuk-evidence
+reverse-skill-case-review,Tool dependencies,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Workflow,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Language behavior contract,references/05-buktikan.md#review-traceability
+reverse-skill-case-review,Bootstrap boundary,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-case-review,Routing context,references/05-buktikan.md#serah-terima
+reverse-skill-case-review,References,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-case-review,任务完成自检,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-diagram-generator,When to use,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Alur,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Aturan kerja,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Perintah kunci,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Jebakan,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Rujukan,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-diagram-generator,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-diagram-generator,Purpose,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Default workflow,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Diagram language decision table,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Output policy,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid generation rules,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Graphviz DOT generation rules,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,PlantUML generation rules,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,SVG generation rules,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Rendering files,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Validation checklist,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Common response template,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-diagram-generator,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-diagram-generator,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-diagram-generator,Mermaid flowchart,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid swimlane-style flowchart,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid architecture,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid sequence diagram,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid ER diagram,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid state diagram,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid class diagram,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-diagram-generator,Mermaid gantt,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid mindmap,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Mermaid user journey,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Graphviz dependency graph,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,Graphviz clustered architecture,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,PlantUML sequence,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,PlantUML component architecture,references/05-buktikan.md#visual
+reverse-skill-diagram-generator,SVG fallback,references/05-buktikan.md#visual
+reverse-skill-edr-bypass-re,When to use,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,Alur,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,Aturan kerja,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,Perintah kunci,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,Rujukan,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-edr-bypass-re,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-edr-bypass-re,适用范围,references/05-buktikan.md#bentuk-evidence
+reverse-skill-edr-bypass-re,核心原理,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,工作流,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,典型场景,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-edr-bypass-re,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-edr-bypass-re,法律边界声明,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,参考资料,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-edr-bypass-re,1. 主流 EDR 指纹与 hook 模式速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-edr-bypass-re,2. 用户态 ntdll hook 重点函数,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-edr-bypass-re,3. 内核 callback 监控点,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,4. 静态 dump hook 表（IDA + windbg 流程）,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-edr-bypass-re,5. pe-sieve 自动检测,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,6. API Monitor v2 动态观察,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-edr-bypass-re,7. 常见 EDR DLL（用户态）速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-edr-bypass-re,参考链接,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,路由回调,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,1. ETW 内部结构,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,2. ETW Patch 三种方法,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,3. AMSI Bypass,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,4. 反取证：清除痕迹,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,5. Sysmon 监控规避,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,6. Call Stack Spoof + 时间戳让事件像合法软件,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,7. 实战 OPSEC：操作顺序,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,1. Peruns Fart / Fresh Ntdll from disk,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-edr-bypass-re,2. 直接 syscall (Direct Syscall),references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,3. 间接 syscall (Indirect Syscall),references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,4. Hell's Gate / Halo's Gate / Tartarus Gate,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,5. Hardware Breakpoint Blindside,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,6. Call Stack Spoofing,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-edr-bypass-re,7. 技术选型对照表,references/03-analisa-statis.md#edr--telemetri-windows
+reverse-skill-firmware-pentest,When to use,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,Alur,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,Aturan kerja,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,Perintah kunci,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,Rujukan,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-firmware-pentest,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-firmware-pentest,适用范围,references/05-buktikan.md#bentuk-evidence
+reverse-skill-firmware-pentest,核心原理,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,OWASP FSTM 九阶段工作流,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,典型场景示例,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,注意事项,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-firmware-pentest,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-firmware-pentest,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-firmware-pentest,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-firmware-pentest,它能做什么,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,安装,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-firmware-pentest,一行命令跑全套,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,集成的子工具,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,输出报告解读,references/05-buktikan.md#template-kasus
+reverse-skill-firmware-pentest,何时用 EMBA，何时手工,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,二次开发 / 自定义规则,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,常见坑,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,配套阅读,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,仿真三档,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,用户态仿真（QEMU User Mode）,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,全系统仿真（Firmadyne）,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,FAT（Firmware Analysis Toolkit）,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,仿真态做 AFL++ Fuzz,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,网络服务 fuzz：boofuzz,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,ARM / MIPS payload 速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-firmware-pentest,调试器接入,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,一键 fuzz 工作流,references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-firmware-pentest,引用,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,工具对比,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,标准流程,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,加密固件兜底,references/01-unpack.md#firmware
+reverse-skill-firmware-pentest,失败兜底套路,references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-firmware-pentest,提取后立即做的事,references/01-unpack.md#firmware
+reverse-skill-go-rust-reverse,When to use,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,Alur,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,Aturan kerja,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,Perintah kunci,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,Rujukan,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-go-rust-reverse,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-go-rust-reverse,适用场景,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,工作流,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,工具链,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-go-rust-reverse,无 GoReSym 的 pclntab 恢复（已验证）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-go-rust-reverse,参考,references/02-decompile.md#go--rust
+reverse-skill-go-rust-reverse,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-go-rust-reverse,任务完成自检,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-pentest-tools,When to use,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Alur,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Aturan kerja,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Perintah kunci,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Rujukan,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-pentest-tools,已确认漏洞,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,潜在漏洞（待验证）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-pentest-tools,信息泄露,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,有趣的线索,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,已排除（测试过但不存在）,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,时间线,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,当前状态,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,备注,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,允许的操作,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,禁止的操作,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,速率限制,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,时间窗口,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,报告要求,references/05-buktikan.md#bahasa
+reverse-skill-pentest-tools,目标,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,授权账号,references/05-buktikan.md#bentuk-evidence
+reverse-skill-pentest-tools,明确禁止,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,授权证明,references/05-buktikan.md#bentuk-evidence
+reverse-skill-pentest-tools,阶段概览,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,当前阶段详情,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,下一步,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,建议的文件组织,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,使用规则,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,自动补充,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,AI 渗透 Agent 框架,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,逆向工程 MCP Server,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,红队工具资源库,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,Frida 脚本资源库,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,方法论与知识库,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,MCP 安全生态,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,学习路径建议,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,行业现状（2026）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,开源 AI 渗透工具对比,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,商业 AI 渗透工具（参考）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与本包的关系,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,推荐组合,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,趋势观察,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-pentest-tools,适用范围,references/05-buktikan.md#bentuk-evidence
+reverse-skill-pentest-tools,工具矩阵,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,MCP 后端选择,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,工作流,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,注意事项,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-pentest-tools,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-pentest-tools,参考资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-pentest-tools,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-pentest-tools,核心思路,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,循环架构,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,实现方式,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,自动化测试循环,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,关键经验,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,配合 BurpSuite MCP,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与我们系统的集成,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,信息收集,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,漏洞扫描,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Web 渗透,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,密码破解,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,利用框架,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,权限提升,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,社会工程,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,无线网络,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,必备字典/Payload,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,漏洞数据库,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,学习资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,靶场练习,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,概述,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,安装,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-pentest-tools,使用场景与工作流,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,完整工具列表（78 个）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,AI 渗透测试最佳实践 Prompt,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与技能路由的集成,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,实战案例集（12 个场景）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与其他 Skill 的联动场景,references/05-buktikan.md#serah-terima
+reverse-skill-pentest-tools,用户未安装 BurpSuite 时的引导,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,常见问题,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,0. 何时读本文件,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,1. Windows curl 坑（`[]` 被当范围）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,2. 三阶段：Surface → Sink → Chain,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,3. DOM XSS：库存类 `innerHTML = fetchBody` 模式,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,4. 原型污染（快检）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,5. 公共 demo 不稳时,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,6. Evidence 写法（防误报）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-pentest-tools,7. 与其他 skill,references/05-buktikan.md#serah-terima
+reverse-skill-pentest-tools,8. 诚实完成标准,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Kali 官方收录的 MCP 工具,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,社区 MCP Server（非官方但高质量）,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,MCP 使用优先级建议,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,MCP 配置示例（Claude Code / Kiro）,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,参考资料,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,6 大常见错误,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,三种正确模式,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,detach 参数选择,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,实战诊断命令,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,在 Skills router 里如何让 AI 用上,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,输出最小化技巧,references/05-buktikan.md#template-kasus
+reverse-skill-pentest-tools,与 OOB 攻击的配合,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,反模式实例,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与 field-journal 的协作,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,MSF 调用模式,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,网络侦察,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,内网渗透,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,凭证获取,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,持久化,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,C2 通信与检测,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,防御体系建设,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,MITRE ATT&CK 映射,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,工具速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-pentest-tools,快速使用,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,自定义模板编写,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与 AI 结合使用,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,常用命令速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-pentest-tools,安装方式（外部可选）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-pentest-tools,Agent 覆盖矩阵,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,关键设计模式（可复用）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,与我们的包的互补关系,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,必需文件,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,核心循环,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,硬性安全规则,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,用户协助,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,每次迭代的输出格式,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,上下文压缩,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,Loop Context Summary,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,0. 门闩,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,0.1 Cloudflare / CDN 边缘：浏览器客户端头（MUST 先试）,references/04-analisa-dinamis.md#desktop--web-gui
+reverse-skill-pentest-tools,0.2 Windows curl：`[]` 被当成范围（原型污染 URL）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,0.3 Windows nmap 坑（本机）,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-pentest-tools,1. 推荐阶段（可裁剪）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,2. Evidence 门（降误报 — 本包特色）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-pentest-tools,3. 与 src-hunter / api-security,references/03-analisa-statis.md#mulai-dari-import-bukan-dari-awal-berkas
+reverse-skill-pentest-tools,4. 明确禁止,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,SQL 注入,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,XSS（跨站脚本）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,SSRF（服务端请求伪造）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,文件上传漏洞,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,IDOR（不安全的直接对象引用）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,认证绕过,references/03-analisa-statis.md#apk--mobile
+reverse-skill-pentest-tools,命令注入,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,目录遍历,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,CSRF（跨站请求伪造）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-pentest-tools,防御建议速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,When to use,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,Alur,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,Aturan kerja,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,Perintah kunci,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,Rujukan,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-radare2,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-radare2,适用范围,references/05-buktikan.md#bentuk-evidence
+reverse-skill-radare2,先做环境确认,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-radare2,内置资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-radare2,已知现象,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,基本原则,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,常用工作流,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,工作流 1：快速侦察,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-radare2,工作流 2：交互式分析函数,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,工作流 3：定位 main / 关键逻辑,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,工作流 4：十六进制与内存查看,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,工作流 5：二进制 patch,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,工作流 6：非交互自动化,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,常用子工具,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,推荐分析顺序,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,Windows 注意事项,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-radare2,输出风格,references/05-buktikan.md#template-kasus
+reverse-skill-radare2,典型请求示例,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,避免的做法,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,参考资料,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,radare2-skills 生态,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-radare2,按需自举（On-Demand Bootstrap）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-radare2,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-radare2,基础侦察,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-radare2,进入交互,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,字符串和引用,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,常用查看,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,patch,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,非交互模式,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,其他工具,references/02-decompile.md#native-elfpemach-o
+reverse-skill-radare2,radare2-skills 生态命令,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,When to Use,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,ACTION REQUIRED（读完后立刻执行）,references/05-buktikan.md#bentuk-evidence
+reverse-skill-reverse-engineering,When to Pivot,references/05-buktikan.md#serah-terima
+reverse-skill-reverse-engineering,Quick Wins (Try First!),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Initial Analysis,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Memory Dumping Strategy,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Decoy Flag Detection,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,GDB PIE Debugging,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Comparison Direction (Critical!),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Common Encryption Patterns,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Quick Tool Reference,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Deep-Dive Notes,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,路由上下文,references/05-buktikan.md#serah-terima
+reverse-skill-reverse-engineering,任务完成自检（声称完成前 MUST 通过）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-reverse-engineering,Verifikasi,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-reverse-engineering,Detail references,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,Rujukan lanjutan,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,Linux Anti-Debug (Advanced),references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Windows Anti-Debug (Advanced),references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Anti-VM / Anti-Sandbox,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Anti-DBI (Dynamic Binary Instrumentation),references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Code Integrity / Self-Hashing,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,Anti-Disassembly Techniques,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,SIGILL Handler for Execution Mode Switching (Hack.lu 2015),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,SIGFPE Signal Handler Side-Channel via strace Counting (PlaidCTF 2017),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Instruction Trace Inversion with Keystone and Unicorn (MeePwn CTF 2017),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Comprehensive Bypass Strategies,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Agent 响应菜谱 A–T（Issue #65）,references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,综合资源库,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,ELF / Linux 逆向专项,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,ARM / AArch64 专项,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,恶意软件分析,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,动态分析 / 沙箱,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,反混淆 / 脱壳,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-reverse-engineering,在线分析平台,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,学习路径,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,速查表,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,自动识别 + 解密（不知道用了什么加密时）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,哈希识别与破解,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,RSA 攻击,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,XOR 分析,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,古典密码,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-reverse-engineering,编码识别与转换,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,逆向中的加密识别,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,自动化密码分析,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-reverse-engineering,快速决策树,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-reverse-engineering,在线资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,ELF 结构速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,反分析手法识别,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,ARM64 (AArch64) 逆向速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,常见压缩/打包算法识别,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,Linux 进程注入技术,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-reverse-engineering,分析大型 ELF 的策略,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,工具命令速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Binary Types,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,Anti-Debugging Bypass,references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Specialized Patterns,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,CTF Case Notes,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Web/CTF Auth Bypass Case Notes,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-reverse-engineering,Web Phishing Infrastructure,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-reverse-engineering,分析前预判：文件伪装与名字欺骗,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,Go 二进制的特征识别,references/02-decompile.md#go--rust
+reverse-skill-reverse-engineering,核心工具链,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,Go 二进制的关键结构,references/02-decompile.md#go--rust
+reverse-skill-reverse-engineering,实战工作流,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-reverse-engineering,常用命令速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,IDA 中的 Go 分析流程,references/02-decompile.md#go--rust
+reverse-skill-reverse-engineering,常见陷阱,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-reverse-engineering,与其他 skill 的配合,references/05-buktikan.md#serah-terima
+reverse-skill-reverse-engineering,Windows 驱动逆向,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Linux 内核模块逆向,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,C/C++ 逆向模式识别,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,常见编译器特征,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,内核调试环境,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,Agent 动作锚点（Issue #65 U–AV）,references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,参考资源,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,Go Binary Reversing,references/02-decompile.md#go--rust
+reverse-skill-reverse-engineering,Rust Binary Reversing,references/02-decompile.md#go--rust
+reverse-skill-reverse-engineering,Swift Binary Reversing,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Kotlin / JVM Binary Reversing,references/02-decompile.md#android--java--kotlin--net
+reverse-skill-reverse-engineering,D Language Binary Reversing (CSAW CTF 2016),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,.NET / C# Binary Reversing,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,C++ Binary Reversing (Quick Reference),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Rust serde_json Schema Recovery,references/02-decompile.md#go--rust
+reverse-skill-reverse-engineering,Android JNI RegisterNatives Obfuscation (HTB WonderSMS),references/02-decompile.md#android--java--kotlin--net
+reverse-skill-reverse-engineering,Android DEX Runtime Bytecode Patching via /proc/self/maps (Google CTF 2017),references/02-decompile.md#android--java--kotlin--net
+reverse-skill-reverse-engineering,Frida Firebase Cloud Functions Bypass (BSidesSF 2026),references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-reverse-engineering,Verilog/Hardware Reverse Engineering (srdnlenCTF 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Prefix-by-Prefix Hash Reversal (Nullcon 2026),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Ruby/Perl Polyglot Constraint Satisfaction (BearCatCTF 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Electron App + Native Binary Reversing (RootAccess2026),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Node.js npm Package Runtime Introspection (RootAccess2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Frida Android Certificate Pinning Bypass (h1702ctf 2017),references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-reverse-engineering,"Android Anti-Debug: TracerPid, su Binary, System Properties (h1702ctf 2017)",references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Android Log-Based Key Extraction (HackIT 2017),references/01-unpack.md#firmware
+reverse-skill-reverse-engineering,Native JNI Key Extraction via Memory Dump and Smali Patching (HackIT 2017),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,IBM AS/400 SAVF File EBCDIC Decoding (EKOPARTY 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Intel SGX Enclave Reverse Engineering (Pwn2Win 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Python Bytecode Reversing (dis.dis output),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Python Opcode Remapping,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Pyarmor 8/9 Static Unpack (1shot),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,DOS Stub Analysis,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,HarmonyOS HAP/ABC Reverse (abc-decompiler),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Brainfuck/Esolangs,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,UEFI Binary Analysis,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Transpilation to C,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Code Coverage Side-Channel Attack,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Functional Language Reversing (OPAL),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Python Version-Specific Bytecode (VuwCTF 2025),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Non-Bijective Substitution Cipher Reversing,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,FRACTRAN Program Inversion (Boston Key Party 2016),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Multi-Layer Self-Decrypting Binary (DiceCTF 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Embedded ZIP + XOR License Decryption (MetaCTF 2026),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Stack String Deobfuscation from .rodata XOR Blob (Nullcon 2026),references/04-analisa-dinamis.md#windows--edr
+reverse-skill-reverse-engineering,Prefix Hash Brute-Force (Nullcon 2026),references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,CVP/LLL Lattice for Constrained Integer Validation (HTB ShadowLabyrinth),references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-reverse-engineering,Decision Tree Function Obfuscation (HTB WonderSMS),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,GF(2^8) Gaussian Elimination for Flag Recovery (ApoorvCTF 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,ROP Chain Obfuscation in Modified Binary (PlaidCTF 2016),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Z3 for Single-Line Python Boolean Circuit (BearCatCTF 2026),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Sliding Window Popcount Differential Propagation (BearCatCTF 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Morse Code from Keyboard LEDs via ioctl (PlaidCTF 2013),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,C++ Destructor-Hidden Validation (Defcamp 2015),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Syscall Side-Effect Memory Corruption (Hack.lu 2015),references/04-analisa-dinamis.md#windows--edr
+reverse-skill-reverse-engineering,MFC Dialog Event Handler Location (WhiteHat 2015),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,VM Sequential Key-Chain Brute-Force (Midnight Flag 2026),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Burrows-Wheeler Transform Inversion without Terminator (ASIS CTF Finals 2016),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,OpenType Font Ligature Exploitation for Hidden Messages (Hack The Vote 2016),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,GLSL Shader VM with Self-Modifying Code (ApoorvCTF 2026),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Instruction Counter as Cryptographic State (MetaCTF Flash 2026),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Thread Race Condition with Signed Integer Overflow (Codegate 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,ESP32/Xtensa Firmware Reversing with ROM Symbol Map (Insomni'hack 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Batch Crackme Automation via objdump Pattern Extraction (DEF CON 2017),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Fork + Pipe + Dead Branch Anti-Analysis (RCTF 2017),references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Time-Locked Binary with Date-Based Key (Hack.lu 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,ARM Code in Image Pixels via UnicornJS (Hack.lu 2017),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,x86 16-bit MBR psadbw Constraint Solving (CSAW 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,TensorFlow DNN Inversion by Inverting Sigmoid Layers (N1CTF 2018),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,BPF Filter Analysis via JIT Compilation to x64 Assembly (Midnight Sun CTF 2018),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Hidden Emulator Opcodes + LD_PRELOAD Key Extraction (0xFun 2026),references/01-unpack.md#firmware
+reverse-skill-reverse-engineering,Spectre-RSB SPN Cipher — Static Parameter Extraction (0xFun 2026),references/01-unpack.md#firmware
+reverse-skill-reverse-engineering,Image XOR Mask Recovery via Smoothness (VuwCTF 2025),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Shellcode in Data Section via mmap RWX (VuwCTF 2025),references/04-analisa-dinamis.md#windows--edr
+reverse-skill-reverse-engineering,Recursive execve Subtraction (VuwCTF 2025),references/03-analisa-statis.md#firmware-analisa-rootfs
+reverse-skill-reverse-engineering,Byte-at-a-Time Block Cipher Attack (UTCTF 2024),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Mathematical Convergence Bitmap (EHAX 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Windows PE XOR Bitmap Extraction + OCR (srdnlenCTF 2026),references/01-unpack.md#firmware
+reverse-skill-reverse-engineering,Two-Stage Loader: RC4 Gate + VM Constraints (srdnlenCTF 2026),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Kernel Module Maze Solving (DiceCTF 2026),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Multi-Threaded VM with Channel Synchronization (DiceCTF 2026),references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Backdoored Shared Library Detection via String Diffing (Hack.lu CTF 2012),references/03-analisa-statis.md#mulai-dari-import-bukan-dari-awal-berkas
+reverse-skill-reverse-engineering,Custom binfmt Kernel Module with RC4 Flat Binaries (BSidesSF 2026),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Hash-Resolved Imports / No-Import Ransomware (BSidesSF 2026),references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,ELF Section Header Corruption for Anti-Analysis (BSidesSF 2026),references/01-unpack.md#firmware
+reverse-skill-reverse-engineering,Custom VM Reversing,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Anti-Debugging Techniques,references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,Nanomites,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Self-Modifying Code,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Known-Plaintext XOR (Flag Prefix),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Mixed-Mode (x86-64 / x86) Stagers,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,LLVM (Low Level Virtual Machine) Obfuscation (Control Flow Flattening),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,S-Box / Keystream Generation,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,SECCOMP/BPF Filter Analysis,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Exception Handler Obfuscation,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Memory Dump Analysis,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Byte-Wise Uniform Transforms,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,x86-64 Gotchas,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Custom Mangle Function Reversing,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Position-Based Transformation Reversing,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,Hex-Encoded String Comparison,references/03-analisa-statis.md#mulai-dari-import-bukan-dari-awal-berkas
+reverse-skill-reverse-engineering,Signal-Based Binary Exploration,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Malware Anti-Analysis Bypass via Patching,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Multi-Stage Shellcode Loaders,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-reverse-engineering,Timing Side-Channel Attack,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Multi-Thread Anti-Debug with Decoy + Signal Handler Mixed Boolean-Arithmetic (ApoorvCTF 2026),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,INT3 Patch + Coredump Brute-Force Oracle (Pwn2Win 2016),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Signal Handler Chain + LD_PRELOAD Oracle (Nuit du Hack 2016),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,HD44780 LCD Controller GPIO Reconstruction (32C3 2015),references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,RISC-V (Advanced),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,ARM64/AArch64 Reversing and Exploitation,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,MIPS64 Cavium OCTEON Coprocessor 2 Crypto (SEC-T CTF 2017),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,EFM32 ARM Microcontroller MMIO AES (SEC-T CTF 2017),references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,MBR/Bootloader Reversing with QEMU + GDB (Square CTF 2017),references/04-analisa-dinamis.md#emulasi--firmware
+reverse-skill-reverse-engineering,macOS / iOS Reversing,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Embedded / IoT Firmware RE,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Kernel Driver Reversing,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Automotive / CAN Bus RE,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,VMProtect Analysis,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Themida / WinLicense Analysis,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Binary Diffing,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Deobfuscation Frameworks,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,Qiling Framework (Emulation),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Triton (Dynamic Symbolic Execution),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Manticore (Symbolic Execution),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Rizin / Cutter,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,RetDec (Retargetable Decompiler),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Custom VM Bytecode Lifting to LLVM IR (Google CTF 2017),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Advanced GDB Techniques,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Advanced Ghidra Scripting,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Patching Strategies,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,GDB Constraint Extraction with ILP/LP Solver (BackdoorCTF 2017),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,GDB Position-Encoded Input with Zero Flag Monitoring (EKOPARTY 2017),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,LD_PRELOAD to Dump Execute-Only Binary (BackdoorCTF 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Frida (Dynamic Instrumentation),references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-reverse-engineering,angr (Symbolic Execution),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,lldb (LLVM Debugger),references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,x64dbg (Windows Debugger),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Qiling Framework (Cross-Platform Emulation),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Intel Pin Instruction-Counting Side Channel (Hackover CTF 2015),references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Opcode-Only Trace Reconstruction (0CTF 2016),references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,LD_PRELOAD time() Freeze for Deterministic Analysis (EKOPARTY 2017),references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,GDB,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Radare2,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Ghidra,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Unicorn Emulation,references/04-analisa-dinamis.md#dasar-linux
+reverse-skill-reverse-engineering,Python Bytecode,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,WASM Analysis,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,Android APK,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,.NET Analysis,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Packed Binaries,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,LLVM IR,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,RISC-V Binary Analysis (EHAX 2026),references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Binary Ninja,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Decompiler Comparison with dogbolt.org,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,Useful Commands,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Additional Resources,references/04-analisa-dinamis.md#instrumentasi-lanjutan
+reverse-skill-reverse-engineering,核心工具与模型,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,工作流：AI 增强二进制分析,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,LLM Prompt 模板,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,工具选型,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,局限性,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Decision-framework entry hook,references/04-analisa-dinamis.md#frida-android--native
+reverse-skill-reverse-engineering,默认沙盒上下文（Default Sandbox Context）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,0. 路由速查,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,1. BAT/CMD（U V W）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,2. PowerShell（X Z）,references/04-analisa-dinamis.md#windows--edr
+reverse-skill-reverse-engineering,3. VBA 宏 / XLM（AA AB AC DD DJ）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,4. JavaScript（AD AE AF）→ 主路径 js-reverse,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,5. SYS 内核驱动（AG AH AI）,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,6. DLL（AJ–AQ）— 与 A–T / #72 去重,references/03-analisa-statis.md#anti-analisis-statis
+reverse-skill-reverse-engineering,7. Android 格机 / 持久化（AR AS AT）→ apk-reverse,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,8. Android 透明/隐藏图标（AU AV）→ apk-reverse,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,9. PDF 恶意文档（AW AX AY AZ）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,10. Office OOXML / DDE / RTF（BA BB DK）→ 与 §3 VBA 互补,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,11. WebAssembly（BC BD BE）,references/03-analisa-statis.md#web--api-pada-aset
+reverse-skill-reverse-engineering,12. Java JAR/Class（BF BG BH BI）,references/02-decompile.md#android--java--kotlin--net
+reverse-skill-reverse-engineering,13. AutoIt（BJ BK BL DM）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,14. HTA / HTML Application（BM BN BO）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,15. WSF / JSE / VBE（BP BQ BR BS）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,16. MSI 安装包（BT BU BV）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,17. REG 注册表脚本（BW BX BY）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,18. VBScript（BZ CA CB CC DN）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,19. BAT/CMD 高级混淆（CD–CI）→ 与 §1 U–W 互补,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,"20. PowerShell 高级绕过（CJ–CO, DL）→ 与 §2 X–Z 互补",references/04-analisa-dinamis.md#windows--edr
+reverse-skill-reverse-engineering,21. JavaScript 高级混淆（CP CQ DE DF）→ 与 §4 AD–AF 互补,references/03-analisa-statis.md#obfuscation--anti-disassembly
+reverse-skill-reverse-engineering,22. Xposed/LSPosed 模块分析（CR–CX）→ apk-reverse,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,"23. Magisk 模块深度分析（CY–DC, DG–DI）→ 与 §7 AR–AT 互补",references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,24. 约束（全局）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,25. P0 最小勾选（类型命中时）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,0. 快速决策：我该用哪个工具？,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,1. 现代 OLLVM 变种生态（2026 社区调研）,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,2. OLLVM 混淆类型检测,references/02-decompile.md#python--wasm--jvm--lain
+reverse-skill-reverse-engineering,3. 主流工具详解（社区活跃项目）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,4. 完整脱密工作流（按场景）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,5. MBA 表达式简化,references/03-analisa-statis.md#kriptografi
+reverse-skill-reverse-engineering,6. 完整脱密案例脚本,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,7. 常见陷坑（社区实战总结）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,8. 工具速查表（2026 社区活跃度）,references/02-decompile.md#native-elfpemach-o
+reverse-skill-reverse-engineering,9. 参考链接,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Prerequisites,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,Problem-Solving Workflow,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,0. 启动,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,0.1 Transition handoff（decision delta）,references/05-buktikan.md#bahasa
+reverse-skill-reverse-engineering,0.5 用户指令可行性门闩（Issue #65）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,1. Triage（5–15 分钟 · 强制起点）,references/01-unpack.md#identifikasi-wajib-5-menit
+reverse-skill-reverse-engineering,2. Static（基础静态锚点 → 深挖）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,3. Dynamic（交叉验证循环区）,references/05-buktikan.md#gerbang-akhir-semua-wajib
+reverse-skill-reverse-engineering,4. Synthesis（IOC / 攻击链 / 报告）,references/05-buktikan.md#bahasa
+reverse-skill-reverse-engineering,5. 六阶段实战映射（Issue #65 思维导图 → 本文件）,references/03-analisa-statis.md#lain-lain
+reverse-skill-reverse-engineering,6. 与「堆 RE skill 插件」的差异,references/03-analisa-statis.md#lain-lain
+reverse-skill-apk-reverse,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-apk-reverse,参考资源,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-browser-automation,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-case-review,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-diagram-generator,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-edr-bypass-re,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-edr-bypass-re,参考资料,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-edr-bypass-re,路由回调,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-edr-bypass-re,参考资料,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-edr-bypass-re,路由回调,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-firmware-pentest,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-firmware-pentest,引用,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-go-rust-reverse,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-pentest-tools,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-pentest-tools,概述,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-pentest-tools,权限提升,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-pentest-tools,概述,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-pentest-tools,信息泄露,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-radare2,When to use,DROPPED: duplikat judul di sumber yang sama
+reverse-skill-reverse-engineering,Triton (Dynamic Symbolic Execution),DROPPED: duplikat judul di sumber yang sama

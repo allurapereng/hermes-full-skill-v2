@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>BTC Settlement Radar</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12171f;--bd:#1f2833;--tx:#e6edf5;--mut:#7d8b9c;--up:#2fd18b;--dn:#ff5d6c;--ac:#4cc9f0;--wn:#f4b740}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.45 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{width:700px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.2px}
+.badge{background:var(--ac);color:#04121a;font-weight:700;border-radius:6px;padding:2px 8px;font-size:12px}
+.age{color:var(--mut);font-size:12px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.m{background:#0e131a;border:1px solid var(--bd);border-radius:8px;padding:8px}
+.m .k{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.m .v{font-size:16px;font-variant-numeric:tabular-nums;font-weight:600}
+.v.up{color:var(--up)}.v.dn{color:var(--dn)}
+svg{display:block;width:100%;height:190px}
+.rowlbl{display:flex;justify-content:space-between;color:var(--mut);font-size:12px}
+.gauge{position:relative;height:26px;background:#0e131a;border:1px solid var(--bd);border-radius:13px;overflow:hidden}
+.gauge .half{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--bd)}
+.gauge .needle{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ac);border-radius:2px}
+.bar{height:8px;background:#0e131a;border:1px solid var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{background:#0e131a;border:1px solid var(--bd);border-radius:8px;padding:8px;text-align:center}
+.chip .s{color:var(--mut);font-size:11px}.chip .p{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.chip .c{font-size:11px}.c.up{color:var(--up)}.c.dn{color:var(--dn)}.c.ne{color:var(--wn)}
+.ft{color:var(--mut);font-size:11px;text-align:center;padding:4px 0 0}
+</style></head>
+<body><div class="wrap">
+
+<div class="card">
+  <div class="hd">
+    <h1 id="win">—</h1><span class="badge" id="slot">—</span>
+    <span class="age" id="ts">—</span>
+  </div>
+  <div class="strip">
+    <div class="m"><div class="k">Strike terkunci</div><div class="v" id="mk">—</div></div>
+    <div class="m"><div class="k">Spot</div><div class="v" id="ms">—</div></div>
+    <div class="m"><div class="k">Delta</div><div class="v" id="md">—</div></div>
+    <div class="m"><div class="k">Sisa</div><div class="v" id="mm">—</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rowlbl"><span>Jalur harga vs strike</span><span id="legend">—</span></div>
+  <svg id="chart" viewBox="0 0 680 190" preserveAspectRatio="none" role="img" aria-label="jalur harga terhadap strike">
+    <rect x="0" y="0" width="680" height="190" fill="#0e131a"/>
+    <rect id="tintUp" x="0" y="0" width="680" height="0" fill="#2fd18b" opacity=".07"/>
+    <rect id="tintDn" x="0" y="0" width="680" height="0" fill="#ff5d6c" opacity=".07"/>
+    <line id="strike" x1="0" y1="95" x2="680" y2="95" stroke="#7d8b9c" stroke-width="1" stroke-dasharray="6 5"/>
+    <polyline id="pathDone" fill="none" stroke="#4cc9f0" stroke-width="2"/>
+    <polyline id="pathRest" fill="none" stroke="#4cc9f0" stroke-width="1.5" stroke-dasharray="4 5" opacity=".45"/>
+    <g id="dots"></g>
+  </svg>
+</div>
+
+<div class="card">
+  <div class="rowlbl"><span>P(UP)</span><span id="pup">—</span></div>
+  <div class="gauge"><div class="half"></div><div class="needle" id="needle" style="left:50%"></div></div>
+  <div class="bar"><i id="fill" style="width:0%"></i></div>
+  <div class="rowlbl" style="margin-top:4px"><span id="verdict">—</span><span id="tier">—</span></div>
+</div>
+
+<div class="card"><div class="chips" id="chips"></div></div>
+<div class="ft">strike never re-anchored</div>
+</div>
+
+<script>
+/* GANTI OBJEK INI dengan angka run. Semua elemen di atas dihitung dari sini. */
+const DATA = {
+  window: "2026-12-14 14:00-15:00 UTC",
+  slot: "T+30",
+  ts: "14:30:00Z",
+  data_age_s: 4,
+  strike: 96412.50,
+  spot: 96489.20,
+  minutes_left: 30,
+  series: [96502.00, 96498.40, 96491.00, 96489.20],
+  p_up: 0.667,
+  verdict: "UP",
+  tier: "MEDIUM",
+  slots: ["T+15", "T+30", "T+45", "T+55"],
+  chips: { "T+15": 0.649, "T+30": 0.667, "T+45": null, "T+55": null }
+};
+
+const $ = (id) => document.getElementById(id);
+const money = (x) => "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+$("win").textContent = DATA.window;
+$("slot").textContent = DATA.slot;
+$("ts").textContent = DATA.ts + " (umur " + DATA.data_age_s + "s)";
+$("mk").textContent = money(DATA.strike);
+$("ms").textContent = money(DATA.spot);
+const d = DATA.spot - DATA.strike, bps = d / DATA.strike * 1e4;
+$("md").textContent = (d >= 0 ? "+" : "") + money(d) + " (" + bps.toFixed(1) + " bps)";
+$("md").className = "v " + (d >= 0 ? "up" : "dn");
+$("mm").textContent = DATA.minutes_left + " mnt";
+
+const lo = Math.min(DATA.strike, ...DATA.series), hi = Math.max(DATA.strike, ...DATA.series);
+const pad = Math.max((hi - lo) * 0.25, DATA.strike * 0.00004), y0 = lo - pad, y1 = hi + pad;
+const Y = (v) => 178 - ((v - y0) / (y1 - y0)) * 170 + 6;
+const N = DATA.series.length, X = (i) => (N === 1 ? 340 : 10 + i * (660 / (N - 1)));
+let pts = DATA.series.map((v, i) => X(i) + "," + Y(v).toFixed(1));
+$("pathDone").setAttribute("points", pts.join(" "));
+$("pathRest").setAttribute("points", pts[N - 1].replace(",", " "));
+const sy = Y(DATA.strike);
+$("strike").setAttribute("y1", sy); $("strike").setAttribute("y2", sy);
+$("tintUp").setAttribute("y", 0); $("tintUp").setAttribute("height", Math.max(0, sy));
+$("tintDn").setAttribute("y", sy); $("tintDn").setAttribute("height", Math.max(0, 190 - sy));
+$("legend").textContent = "strike " + money(DATA.strike);
+
+const g = $("dots"); g.innerHTML = "";
+DATA.slots.forEach((s, i) => {
+  const v = DATA.chips[s]; if (v == null || i >= N) return;
+  const cx = X(i), cy = Y(DATA.series[i]);
+  g.insertAdjacentHTML("beforeend",
+    '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#4cc9f0"/>' +
+    '<text x="' + (cx + 6) + '" y="' + (cy - 6) + '" fill="#e6edf5" font-size="11">' + s + " " + (v * 100).toFixed(1) + "%</text>");
+});
+
+const pct = DATA.p_up * 100;
+$("pup").textContent = pct.toFixed(1) + "%  (P_DN " + (100 - pct).toFixed(1) + "%)";
+$("needle").style.left = "calc(" + pct + "% - 1.5px)";
+$("fill").style.width = ((60 - DATA.minutes_left) / 60 * 100).toFixed(1) + "%";
+$("verdict").textContent = "Verdict: " + DATA.verdict;
+$("verdict").className = DATA.verdict === "UP" ? "c up" : DATA.verdict === "DOWN" ? "c dn" : "c ne";
+$("tier").textContent = "Keyakinan: " + DATA.tier;
+
+$("chips").innerHTML = DATA.slots.map((s) => {
+  const v = DATA.chips[s];
+  const txt = v == null ? "—" : (v * 100).toFixed(1) + "%";
+  const call = v == null ? "" : (s === DATA.slot ? DATA.verdict : (v > 0.5 ? "UP" : "DOWN"));
+  const cls = v == null ? "" : (v > 0.5 ? "c up" : "c dn");
+  return '<div class="chip"><div class="s">' + s + '</div><div class="p">' + txt + '</div><div class="' + cls + '">' + call + '</div></div>';
+}).join("");
+</script>
+</body></html>

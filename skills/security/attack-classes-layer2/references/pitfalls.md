@@ -1,0 +1,29 @@
+# Pitfalls
+
+## Pitfalls
+- **Encode ERC-1271 harus ABI lengkap**: `selector + hash(32B) + offset 0x40(32B PENUH) + panjang 0(32B)`. Menulis offset sebagai satu byte `"40"` membuat kelas palsu tidak terdeteksi (terjadi nyata di detektor sendiri).
+- **Batch JSON-RPC balas SEBAGIAN → jangan dipercaya**: satu batch bisa mengembalikan sebagian hasil dan sisanya `null` (rate-limit/429 tersembunyi); null yang dianggap "tidak ada temuan" = false NEGATIF senyap. Aturan: (a) anggap batch gagal bila TIDAK semua field terisi, (b) isi-ulang hanya field `null` per-permintaan bergilir antar RPC, (c) kalau tetap kosong tandai `rpc_gagal` (bukan "bersih"), (d) batasi laju **per host** + pensiunkan endpoint yang gagal beruntun, jangan menghajar satu gateway dengan banyak worker.
+- **Daftar permintaan posisional = sumber salah-indeks**: membaca `initialize()` dari indeks slot baru gara-gara menyisipkan probe di tengah daftar pernah menghasilkan "initialize() DAPAT dipanggil" padahal `cast call` membalas `execution reverted`. Wajib penomoran bernama + `assert` pengunci (mis. assert data permintaan indeks 8 == `0xdeadbeef`) supaya perubahan urutan gagal KERAS, bukan diam-diam salah.
+- **Alat probe bilang "bisa" tapi analisis bilang tidak → putuskan dengan alat INDEPENDEN**: `cast call <addr> <selector> --rpc-url <rpc>` di ≥2 RPC. Yang menang selalu `cast`/tx nyata, bukan hasil batch ber-indeks.
+- **Pengecekan ad-hoc via RPC yang rate-limit menghasilkan `code=0 byte` palsu** → sebelum menyimpulkan kontrak itu EOA, konfirmasi dengan alat INDEPENDEN (`cast code` + `cast call owner()`); pernah membuat 3 temuan nyata hampir dibuang.
+- **Alamat di Solidity wajib checksum PERSIS** (solc 0.8.38 menolak lowercase dan checksum tebakan); ambil string koreksi dari pesan error solc. Untuk gerbang checksum massal, **uji dulu fungsi keccak-nya** terhadap vektor dikenal (`keccak256("") = c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470`, `keccak256("abc") = 4e03657aea45a94f…`) — implementasi keccak yang salah membuat SELURUH gerbang checksum lolos/tertutup palsu tanpa galat. Alat siap pakai + uji-diri: `scripts/eip55_cek.py`.
+- **`owner()==0x0` bukan otomatis celah, dan renounce ≠ takeover**: pra-gerbang murah sebelum uji fork — panggil `initialize()` (`0x8129fc1c`) pada kandidat; kalau **revert** di ≥2 RPC maka ownership-nya renounced/terkunci (bukan jalur klaim), dan kandidat itu berhenti di situ. Wajib juga buktikan tidak ada selector `initialize*` di bytecode; baru naikkan ke uji fork.
+- **Memanggil `validateUserOp` ke alamat akun yang belum di-deploy = call sukses palsu**; jalankan `createAccount` lebih dulu. Tuple `UserOperation` harus di-ABI-encode sebagai **struct (offset 0x60)**, bukan concat (0x20).
+- **Tukar `eth_call` jadi "bukti"** dilarang: proxy hidup balas `InvalidInitialization` (0xf92ee8a9) lewat `eth_call`, tapi `eth_call` bisa juga balas sukses palsu pada akun kosong.
+- **Vault balanceOf-based TAPI share dibulatkan KE ATAS** → korban dapat ≥1 share, laba penyerang negatif (kasus Avantis USDC hidup: laba −1.000.001).
+- **Yearn V3 / vault ber-`total_idle`+`total_debt`** tidak terpengaruh donasi (`totalAssets` tak bergerak) → kelas inflation mati.
+- **Cap `maxExchangeRate`/`minSharesOut` adalah input governance**: penyalahannya = salah konfigurasi pihak berwenang, DITOLAK program (kasus spark: `test/mainnet-fork/ERC4626DonationAttack.t.sol` ada di repo sendiri).
+- **Nilai balik `deposit()` yang dipercaya** (ERC4626Lib vs delta saldo) = hardening note, bukan finding, bila alamat vault datang dari relayer/allocator terpercaya.
+- **Korpus jebakan**: sebagian PoC menulis `createSelectFork("https://eth.drpc.org")` hard-code (429) dan ada berkas gagal kompilasi (em-dash non-ASCII + checksum salah) — perbaiki RPC/berkas, jangan simpulkan korpusnya rusak.
+- **Alamat 39 heksa = tidak valid** (mis. `0x40019aeb0ed55914aa25429160a40691507434a0` yang pernah tertulis di brief); jangan dipakai apa adanya.
+- **`eth_call` lolos ≠ bisa dieksekusi**: `initialize`/`upgradeToAndCall` wajib diuji TX nyata + baca slot sesudahnya.
+- **Selector field Sourcify tidak bebas**: `?fields=match` dibalas **HTTP 400 `Field selector match is not a valid field`**; kalau galat itu diabaikan, SEMUA kontrak terbaca `verified=false` (nol palsu yang tampak seperti "mayoritas tidak terverifikasi"). Pakai endpoint tanpa `fields` lalu baca `match`/`runtimeMatch` + `matchId`, atau `?fields=all`. Uji endpoint ke satu alamat yang PASTI terverifikasi sebelum menyimpulkan apa pun dari kolom `verified`.
+- **Catch-all fallback = false positive view**: kontrak yang `fallback`-nya membalas data untuk selector apa pun (mis. `return(0,32)`) membuat `owner()`/`admin()`/`confirmAt()` selalu “menjawab” 0x0/0. Detektor menguji selector acak `0xdeadbeef` lebih dulu dan men-down-grade; kalau versi lama masih menandai, cek selector ada di bytecode.
+- **RPC publik di-throttle**: 429 dibaca sebagai “revert” → false NEGATIF massal (sapuan panjang tampak “bersih”). Pakai header Tatum (`ETH_RPC_HEADERS`) untuk sapuan besar.
+- **Alamat nol**: saldo di `0x0` bukan CREATE2 pre-fund (bug detektor sendiri — sudah ditambal: alamat nol dilewati).
+- **Daftar API likuidasi sering BASI** (Morpho API klaim HF 0,81 sementara on-chain 1,28 → `liquidate` revert). Selalu hitung ulang HF on-chain.
+- **`absorb` Compound III tidak membayar pemanggil** (hanya liquidator points); `buyCollateral` revert `InsufficientReserves` bila kelebihan jaminan ≈ 0.
+- **ERC-1271 palsu**: uji `isValidSignature(0x0,0x)` — balas `0x1626ba7e` tanpa `ECDSA.recover` = signature apa pun diterima.
+- **Chainlink**: yang sering hilang di produksi = cek `updatedAt`, `minAnswer/maxAnswer` (pembekuan di batas → LUNA/stETH), `answeredInRound`, dan uptime feed sequencer di L2.
+- **Scope ISILAH**: hanya aset in-scope; kalau target ber-program, PoC → laporan, bukan pengambilan dana (dana pihak lain = pencurian, dan laporan hangus).
+

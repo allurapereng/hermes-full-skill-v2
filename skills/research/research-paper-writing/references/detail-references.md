@@ -1,0 +1,32 @@
+# Detail references
+
+## Detail references
+- `references/hermes-agent-integration.md` — Hermes Agent Integration
+- `references/phase-6-self-review-revision.md` — Phase 6: Self-Review & Revision
+- `references/phase-0-project-setup.md` — Phase 0: Project Setup
+- `references/phase-4-result-analysis.md` — Phase 4: Result Analysis
+- `references/iterative-refinement-strategy-selection.md` — Iterative Refinement: Strategy Selection
+- `references/phase-1-literature-review.md` — Phase 1: Literature Review
+- `references/phase-3-experiment-execution-monitoring.md` — Phase 3: Experiment Execution & Monitoring
+- `references/reference-documents.md` — Reference Documents
+- `references/paper-types-beyond-empirical-ml.md` — Paper Types Beyond Empirical ML
+- `references/phase-7-submission-preparation.md` — Phase 7: Submission Preparation
+- `references/phase-2-experiment-design.md` — Phase 2: Experiment Design
+- `references/phase-8-post-acceptance-deliverables.md` — Phase 8: Post-Acceptance Deliverables
+- `references/core-philosophy.md` — Core Philosophy
+- `references/bagian-1.md` — detail
+- `references/common-issues-and-solutions.md` — Common Issues and Solutions
+- `references/workshop-short-papers.md` — Workshop & Short Papers
+- `references/autoreason-methodology.md` — berkas pendukung skill ini
+- `references/checklists.md` — berkas pendukung skill ini
+- `references/citation-workflow.md` — berkas pendukung skill ini
+- `references/experiment-patterns.md` — berkas pendukung skill ini
+- `references/human-evaluation.md` — berkas pendukung skill ini
+- `references/paper-types.md` — berkas pendukung skill ini
+- `references/sources.md` — berkas pendukung skill ini
+- `templates/aaai2026` — template LaTeX AAAI 2026
+- `templates/acl` — template LaTeX ACL
+- `templates/colm2025` — template LaTeX COLM 2025
+- `templates/iclr2026` — template LaTeX ICLR 2026
+- `templates/icml2026` — template LaTeX ICML 2026
+- `templates/neurips2025` — template LaTeX NeurIPS 2025

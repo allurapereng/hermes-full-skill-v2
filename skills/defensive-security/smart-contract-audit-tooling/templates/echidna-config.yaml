@@ -1,0 +1,17 @@
+# Echidna config — same echidna_ test prefix as Medusa, so test files are portable.
+# Run: echidna src/Contract.sol --contract ContractName --config echidna-config.yaml
+
+testMode: property        # or "assertion" for assert() checks
+testLimit: 100000
+shrinkLimit: 2000
+corpusDir: "corpus"
+prefix: "echidna_"
+
+# For assertion mode (checks assert() + Scribble-instrumented assertions):
+# testMode: assertion
+# testLimit: 50000
+# shrinkLimit: 1000
+
+# Multi-sender (for access-control / multi-actor testing):
+# sender: ["0x10000", "0x20000", "0x30000"]
+# deployer: "0x30000"

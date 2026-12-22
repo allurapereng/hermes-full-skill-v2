@@ -1,0 +1,5 @@
+[
+  {"type": "function", "function": {"name": "muse_signup_run", "description": "Daftarkan akun Muse dengan kode referal (dry-run opsional).", "parameters": {"type": "object", "properties": {"code": {"type": "string"}, "count": {"type": "integer"}, "dry_run": {"type": "boolean"}}, "required": ["code"]}}},
+  {"type": "function", "function": {"name": "muse_signup_status", "description": "Ledger akun Muse + sisa tenggat 48 jam.", "parameters": {"type": "object", "properties": {}}}},
+  {"type": "function", "function": {"name": "muse_redeem", "description": "Tukar kode referal di Settings untuk akun berstatus created.", "parameters": {"type": "object", "properties": {}}}}
+]

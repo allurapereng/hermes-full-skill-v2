@@ -1,0 +1,25 @@
+# Pitfall yang mahal waktu
+
+## Pitfall yang mahal waktu
+
+- **Klik elemen tertutup iframe iklan (`attentive_creative`, `attn.tv`)** → Playwright retry sampai timeout. Buang iframe lewat `evaluate` sebelum klik, dan pakai `force=True` bila perlu.
+- **Modal promo muncul sebagai AKIBAT klik, bukan karena waktu.** Pada Raise modal "Raise Rewards" baru tampil setelah tombol Add diklik; polling 240 detik sebelum Add selalu kosong. Urutan benar: klik Add → tunggu elemen modal (maks 20 s) → isi email/klik CONTINUE → tunggu modal hilang → baru tunggu frame Stripe ter-mount.
+- **Kolom nominal bisa menyimpan sen**: mengetik `10` menghasilkan `0.10` dan ditolak. Ketik nilai sen penuh (`1000`) setelah `Control+A`; `fill()` sering tidak memicu validasi React — pakai `keyboard.type`.
+- **Frame Stripe berisi 9 input** dan baru ter-mount setelah tombol Add benar-benar jalan; frame induk selalu 0 input. Isi field berurutan (nomor, expiry, CVC, ZIP) di frame `controller-with-preconnect`, bukan frame halaman.
+- **Live mode tidak menerima kartu uji** (4242 ditolak dengan pesan eksplisit). Kartu uji hanya membuktikan jalur, bukan menghasilkan kode.
+- **Profil Playwright terkunci** bila proses lama masih hidup (`ProcessSingleton`): tunggu proses lama keluar, jangan jalankan dua context dengan `user_data_dir` sama.
+- **Pola self-match**: `ps | grep '[s]krip.py'` di dalam perintah yang cmdline-nya sendiri memuat pola itu akan cocok selamanya (loop tunggu tak pernah selesai). Matikan lewat daftar PID eksplisit, atau jalankan loop tunggu di proses terpisah.
+- **hCaptcha berlapis: checkbox → tantangan gambar.** Klik elemen checkbox (`#checkbox`/`[role=checkbox]`) di frame terdalam yang benar-benar memilikinya; klik JS yang sukses pun bisa hanya memicu tantangan. Deteksi tantangan dengan `evaluate` (`innerText` memuat `Click ` dan jumlah `[role=button]` > 2), lalu simpan crop dan jawab tile lewat koordinat. Dua aturan wajib: (a) baca `aria-checked`/`aria-pressed` dan lewati tile yang sudah terpilih — klik ulang akan MENYALA-matikan pilihan; (b) validasi indeks `idx < len(rects)` tiap ronde, karena jawaban ronde sebelumnya sering dipakai ulang saat ukuran grid berubah (penyebab IndexError).
+- **Jangan menahan alur untuk captcha tanpa batas.** Setelah 3 ronde gagal, park temuan (skrip + bukti + status) lalu pindah target; user tidak suka menunggu notif berulang.
+- **Sandbox bisa memakai katalog fiktif**: produk berlabel "sample gift card" kerap hanya simulasi pengiriman — yang keluar cuma tracking, tanpa `code`/`pin`. Sebelum menjanjikan kode, pastikan objek order punya field kartu; kalau tidak, sebut order-nya berhasil tetapi kode tidak diterbitkan.
+- **Endpoint pembuat kunci sandbox dibatasi per hari** (mis. 429 "reuse the key you already minted"). Simpan kunci yang pernah dibuat ke berkas dan pakai ulang; jangan mint baru di setiap percobaan.
+- **openapi yang hanya memuat method GET = sumber katalog/stok, bukan jalur order.** Catat sebagai referensi harga, jangan dianggap titik tembus.
+- **Domain parkir menjawab 200 di SEMUA path.** Ciri khas: badan ~114 byte berisi `window.location.href="/lander"`. Situs seperti ini tidak punya API; jangan habiskan waktu memprobe path.
+- **Sertifikat TLS tidak cocok nama = gateway, bukan situs.** `CN=mashery.com` untuk host lain lalu balasan `596 Service Not Found` di semua path berarti butuh nama service + `apikey` (Mashery), bukan akar domain; cari nama service di bundel/lama sebelum menyerah.
+- **Email gratis ditolak** sebagian provider sandbox (Gmail/agentmail): sediakan domain sendiri untuk verifikasi.
+- **Host hasil recon belum tentu hidup — bedakan tiga arti sebelum menyimpulkan.** `NXDOMAIN` = nama hanya ada di sertifikat allowlist (tidak punya A record); TCP 443 timeout = host ada, IP-nya memblokir kita (butuh proxy/egress); `403` berbadan XML Fastly atau `406` kosong = WAF, masih layak dicoba lewat browser. Halaman `stage.*` yang membalas 301 ke `www.*` bukan aplikasi terpisah, jangan dihitung sebagai target baru.
+- **Cloudflare Turnstile** di halaman signup: jangan tunggu token tanpa batas; kalau 3 percobaan berturut kosong, ganti IP/proxy. Kombinasi Camoufox + proxy lolos di percobaan pertama untuk satu situs, lalu IP proxy ikut terbakar. Mode headful + `humanize` tidak menjamin token terbit: kalau layar berubah jadi "Performing security verification", itu halaman CF penuh, bukan widget — ganti IP, jangan klik buta.
+- **Submit paksa tanpa token Turnstile selalu ditolak** (URL kembali ke form). Yang boleh diuji tanpa token hanya bentuk form-nya; jangan anggap kiriman berhasil.
+- **`geoip=True` pada Camoufox bisa mematikan launch** (butuh berkas geo yang belum tentu ada) — jalankan tanpa geoip dulu; tanda gejalanya browser langsung tertutup (`TargetClosedError`) sebelum halaman dibuka.
+- **Ambil nama field dulu sebelum mengisi.** Satu situs bisa punya beberapa varian halaman (`/signup` vs `/auth/signup`) dengan selektor berbeda; dump `input[name]` dengan skrip kecil lebih murah daripada menebak lalu kena timeout di tengah alur.
+

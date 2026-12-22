@@ -1,0 +1,100 @@
+# Detail references
+
+## Detail references
+- `arsip-recon/swap-bot-smart-upgrade-pattern-additive-non-.md` — Swap Bot Smart Upgrade Pattern (Additive, Non-Destructive)
+- `arsip-recon/bot-specific-patterns.md` — Bot-Specific Patterns
+- `arsip-recon/signal-source-adapters-multi-source-monitori.md` — Signal Source Adapters (Multi-Source Monitoring)
+- `arsip-recon/mulai-dari-sini.md` — Mulai dari sini
+- `arsip-recon/9chain-community-platform-analysis.md` — berkas pendukung skill ini
+- `arsip-recon/README-ext-research.md` — berkas pendukung skill ini
+- `arsip-recon/airdrop-platform-recon-playbook.md` — berkas pendukung skill ini
+- `arsip-recon/api-error-responses-as-schema-source.md` — berkas pendukung skill ini
+- `arsip-recon/askardex-claim-api.md` — berkas pendukung skill ini
+- `arsip-recon/bot-auth-and-port-diagnostics.md` — berkas pendukung skill ini
+- `arsip-recon/cantex-smart-swap-port.md` — berkas pendukung skill ini
+- `arsip-recon/chrome-mv3-activity-pinger-and-supabase-waf.md` — berkas pendukung skill ini
+- `arsip-recon/clockin-sniper-runtime.md` — berkas pendukung skill ini
+- `arsip-recon/conso-crx-research-and-console-capture.md` — berkas pendukung skill ini
+- `arsip-recon/conso-pinger-v2-prompt-system.md` — berkas pendukung skill ini
+- `arsip-recon/conso-pinger-v2-release-blockers.md` — berkas pendukung skill ini
+- `arsip-recon/conso-v014-zap-formula-final.md` — berkas pendukung skill ini
+- `arsip-recon/cookie-farming-and-nextjs-recon.md` — berkas pendukung skill ini
+- `arsip-recon/discord-gateway-sniper.md` — berkas pendukung skill ini
+- `arsip-recon/evm-testnet-faucet-bot.md` — berkas pendukung skill ini
+- `arsip-recon/full-agent-backup.md` — berkas pendukung skill ini
+- `arsip-recon/hybrid-api-onchain-airdrop-bots.md` — berkas pendukung skill ini
+- `arsip-recon/interlink-group-mining-and-adaptive-schedule.md` — berkas pendukung skill ini
+- `arsip-recon/interlink-manual-otp-relay.md` — berkas pendukung skill ini
+- `arsip-recon/interlink-relogin.md` — berkas pendukung skill ini
+- `arsip-recon/interstice-digital-signup-recon.md` — berkas pendukung skill ini
+- `arsip-recon/interstice-digital-turnstile-signup.md` — berkas pendukung skill ini
+- `arsip-recon/interstice-gmail-register-and-auth-migration.md` — berkas pendukung skill ini
+- `arsip-recon/kora-so-canton-dex-recon.md` — berkas pendukung skill ini
+- `arsip-recon/launchpad-recon.md` — berkas pendukung skill ini
+- `arsip-recon/nat-port-mapping.md` — berkas pendukung skill ini
+- `arsip-recon/new-points-platform-recon-playbook.md` — berkas pendukung skill ini
+- `arsip-recon/nextjs-pm2-deployment.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-architecture.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-dashboard-data-safety.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-execution-lessons.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-folder-tidy-and-share.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-full-flow.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-live-feature-verification.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-manual-import-and-quest.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-rotation-scheduler.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-solana-erc20-flow.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-solana-wallet-and-pm2.md` — berkas pendukung skill ini
+- `arsip-recon/nuxaris-swap-api-audit.md` — berkas pendukung skill ini
+- `arsip-recon/onchain-points-farming-bots.md` — berkas pendukung skill ini
+- `arsip-recon/orbition-network-bot-pattern.md` — berkas pendukung skill ini
+- `arsip-recon/otp-login-walls-and-generic-responses.md` — berkas pendukung skill ini
+- `arsip-recon/pm2-folder-protection.md` — berkas pendukung skill ini
+- `arsip-recon/pm2-systemd-persistence.md` — berkas pendukung skill ini
+- `arsip-recon/pools-trade-recon.md` — berkas pendukung skill ini
+- `arsip-recon/post-token-session-handoff-and-mission-verification.md` — berkas pendukung skill ini
+- `arsip-recon/pow-faucet-mining-and-per-ip-limits.md` — berkas pendukung skill ini
+- `arsip-recon/pow-faucet-session-and-proxy-rotation.md` — berkas pendukung skill ini
+- `arsip-recon/pow-mining-faucet.md` — berkas pendukung skill ini
+- `arsip-recon/provider-rule-change-cost-audit-and-endpoint-watcher.md` — berkas pendukung skill ini
+- `arsip-recon/rialo-playground-faucet-agp.md` — berkas pendukung skill ini
+- `arsip-recon/rialo-playground-faucet-farming.md` — berkas pendukung skill ini
+- `arsip-recon/rocky-data-recovery.md` — berkas pendukung skill ini
+- `arsip-recon/silvana-s12-swap-upgrade.md` — berkas pendukung skill ini
+- `arsip-recon/software-webauthn-authenticator-node.md` — berkas pendukung skill ini
+- `arsip-recon/spa-js-bundle-api-recon.md` — berkas pendukung skill ini
+- `arsip-recon/spa-jsbundle-reverse-engineering.md` — berkas pendukung skill ini
+- `arsip-recon/supabase-baas-airdrop-reverse.md` — berkas pendukung skill ini
+- `arsip-recon/supabase-baas-console-capture.md` — berkas pendukung skill ini
+- `arsip-recon/supabase-baas-signup-otp-and-auto-complete-tasks.md` — berkas pendukung skill ini
+- `arsip-recon/telegram-html-parse-safety.md` — berkas pendukung skill ini
+- `arsip-recon/telegram-miniapp-math-challenge.md` — berkas pendukung skill ini
+- `arsip-recon/telethon-session-isolation.md` — berkas pendukung skill ini
+- `arsip-recon/thor-savethelife-google-oauth.md` — berkas pendukung skill ini
+- `arsip-recon/thor-savethelife-recon.md` — berkas pendukung skill ini
+- `arsip-recon/thor-savethelife-worker-endpoints.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-daml-perp-signing.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-dual-signing-waitlist.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-multi-account.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-perp-signing-and-auth.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-proxy-pattern.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-server-side-tpsl-triggers.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-social-endpoint-and-signing.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-social-endpoint.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-v5-referral-patterns.md` — berkas pendukung skill ini
+- `arsip-recon/titanx-waitlist-dual-sign-and-proxy-farming.md` — berkas pendukung skill ini
+- `arsip-recon/tmail-exty-tempmail-api.md` — berkas pendukung skill ini
+- `arsip-recon/ton-connect-wallet-and-math-challenge.md` — berkas pendukung skill ini
+- `arsip-recon/tools-for-airdrop-automation.md` — berkas pendukung skill ini
+- `arsip-recon/turnstile-camoufox-inbrowser-register.md` — berkas pendukung skill ini
+- `arsip-recon/turnstile-camoufox-solve.md` — berkas pendukung skill ini
+- `arsip-recon/turnstile-gmail-two-stage-operator-otp.md` — berkas pendukung skill ini
+- `arsip-recon/waitlist-referral-site-recon.md` — berkas pendukung skill ini
+- `arsip-recon/wallet-app-recon.md` — berkas pendukung skill ini
+- `arsip-recon/web3-waitlist-bot-js-bundle-reverse-engineering.md` — berkas pendukung skill ini
+- `arsip-recon/webauthn-software-authenticator-canton-wallet.md` — berkas pendukung skill ini
+- `arsip-recon/x-twitter-free-scraping.md` — berkas pendukung skill ini
+- `scripts/uji_aman_html.py` — berkas pendukung skill ini
+- `templates/console-network-recorder.js` — perekam request jaringan console
+
+> Indeks seluruh berkas recon (94 berkas) ada di `references/indeks-recon.md`; isinya disimpan di `arsip-recon/`.
+

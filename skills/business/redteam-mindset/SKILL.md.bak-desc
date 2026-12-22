@@ -1,0 +1,239 @@
+---
+name: redteam-mindset
+description: Red-team operator discipline.
+sources: authorized-engagement
+report_count: 1
+version: 3.0.0
+author: Hermes Agent
+license: private
+metadata:
+  hermes:
+    tags: []
+    related_skills: []
+---
+## When to use this skill
+
+Trigger when:
+- Engagement scope says "red team", "adversary emulation", "assume breach", "TIBER-style"
+- You're tempted to retract a finding because reproducibility failed once
+- You're tempted to call a defense "working as intended" instead of probing further
+- You hit a blocker (captcha, rate limit, WAF, CA-block, lockout) and consider stopping
+- You're about to spend time on IDOR/CSRF/XSS instead of access-yielding bugs
+- You found a vuln on app A and there are sister apps B, C, D you haven't touched
+
+DO NOT use for:
+- Bug bounty programs (use bug-bounty skill — different scope rules)
+- WAPT/PCI-style assessments (use OWASP-aligned skills)
+- Pure compliance audits
+
+---
+
+## The one-line summary
+
+**Red team scope = "gain access, prove impact". Bug bounty / WAPT scope = "find a bug, write a report".**
+
+These produce DIFFERENT decisions at every blocker. Internalize the difference before starting.
+
+---
+
+## Mindset correction #1 — The blocker is data, not the stop sign
+
+**Anti-pattern (what I did wrong):**
+> "Recheck under load showed no timing differential — recanting the SQLi as indeterminate."
+
+**The correct frame:**
+> "The original 3-sample baseline (σ = 32 ms) with three distinct SLEEP payloads each adding +6 s is statistically definitive. The recheck failure is data — investigate the *delta*, not retract the finding."
+
+When a defense suddenly appears mid-engagement:
+1. **Original PoC artifacts are forever** — capture them BEFORE recheck. Screenshots, request/response pairs, timing samples.
+2. **Diff the response** — body size, headers, cookies, response time. The change tells you what the client deployed (WAF rule? Hotfix? Geo block?).
+3. **The deployed mitigation is itself a finding** — positive operational observation about IR responsiveness.
+4. **Try alternative vectors** — slower-paced timing, encoded keywords, different injection contexts, cookie injection, header injection.
+5. **Document both states** — "vulnerable at T0, mitigated at T0+30min, mitigation likely at WAF (bypassable)".
+
+**Rule:** never retract a finding on first reproducibility failure. Investigate why before declaring false positive.
+
+---
+
+## Mindset correction #2 — Sister-app pattern recognition
+
+**Anti-pattern:**
+> "I confirmed SQLi on /app-a/. Moving on to other tasks."
+
+**The correct frame:**
+> "Same backend, same code template likely → /app-b/, /app-c/, /app-d/, /app-e/ (sibling apps on the same employee-portal host) are all probable. Test them with the SAME payload."
+
+When you confirm a vuln on app A:
+1. **Identify shared infrastructure** — same IP, same load balancer, same TLS cert, same response headers, same session cookie name, same login form HTML.
+2. **Identify shared code template** — same form fields, same error messages, same view structure, same framework version.
+3. **Sweep all sisters with the SAME exploit payload immediately.**
+4. **Document the class of vulnerability** — "vulnerability is in shared form-handler template across N apps", not just one finding.
+5. **Recommend class-fix** — fix the shared template, not just one app.
+
+The authorized-engagement case: SQLi confirmed on one sub-app (`<app-A>`); four sibling sub-apps (`<app-B>`, `<app-C>`, `<app-D>`, `<app-E>`) sit on the same employee-app host with similar form patterns — likely all share the same vulnerable template. Should have been a multi-app finding.
+
+---
+
+## Mindset correction #4 — Aggressive default, not conservative default
+
+**Anti-pattern:**
+> "Tested 30% of the websites and called it comprehensive."
+
+**The correct frame:**
+> "Until I've actively probed every login form, every API endpoint, every parameter, every CVE-matched version, the engagement is not done."
+
+Aggressive defaults:
+1. **Probe every live host** for top 20 paths (admin, api, login, /.git, /.env, server-status, swagger, openapi.json, robots.txt, /actuator, /healthz, etc.)
+2. **For every login form discovered**, attempt 1-of-leaked + 1-of-spray-pattern + SQLi + auth-bypass-via-parameter-tampering
+3. **For every JS bundle**, grep for hardcoded API keys, JWT, base URLs, hidden endpoints, admin paths
+4. **For every API endpoint**, check OPTIONS preflight, missing-auth response, alg=none JWT, X-Forwarded-User header injection
+5. **For every mobile app**, decompile + grep for secrets + check pinned certs + identify exported components
+6. **For every "out of scope" SaaS** that's on a corp subdomain, confirm with client — vendor-managed doesn't mean immune (CVE-2022-47966 went unpatched on many on-prem ME-SDP installs)
+
+**Rule:** if you haven't actively probed *every* live surface (not just a sampled fraction), you haven't done red team yet — you've done recon.
+
+---
+
+## Mindset correction #6 — Real-time IR observation is a finding
+
+When the client SOC patches mid-engagement (you observe a vulnerability disappear during your test):
+- **Treat it as evidence**, not as a failure
+- **Capture timestamps** before and after the change
+- **Document as positive operational finding** — "client SOC detected and mitigated within X minutes; mitigation deployed at WAF/code level"
+- **Verify the mitigation depth** — WAF rule (bypassable) vs code fix (real)
+- **The original PoC remains the vulnerability finding** — patching doesn't erase it
+
+This is its own skill: see `mid-engagement-ir-detection`.
+
+---
+
+## Mindset correction #7 — Multi-technique cross-validation
+
+For every "vulnerable" finding, prove via 2+ techniques:
+
+| Vuln class | Primary | Cross-check |
+|---|---|---|
+| Time-based blind SQLi | SLEEP() differential | Different SLEEP variants (3 distinct payloads min) |
+| Boolean blind SQLi | Body-size differential | Different boolean comparisons |
+| Error-based SQLi | Error message reflection | UPDATEXML + EXTRACTVALUE both |
+| RCE | Command output reflection | OOB callback (interactsh DNS) |
+| LFI | File content reflection | Different file paths, different encodings |
+| SSRF | Internal-only response | OOB callback (interactsh DNS) |
+| Valid credential (M365) | ROPC + AADSTS53003 | SAML SSO browser flow + ConvergedConditionalAccess page |
+| Auth bypass | Logged-in landing page | Session cookie persistence on subsequent request |
+
+A single signal can be coincidence (network jitter, server hiccup, cache). Two distinct signals from the same root cause is definitive.
+
+---
+
+## Mindset correction #8 — Engagement journal discipline
+
+Real-time, append-only, structured:
+
+```jsonl
+{"ts":"2026-05-08T14:40:53","ip":"<src-ip>","tool":"m365_validator","target":"login.microsoftonline.com","payload":"user1@<client>.example:<pw-r4>***","resp_code":400,"resp_body_size":154,"resp_ms":1280,"aadsts":"AADSTS53003","verdict":"VALID_CA_BLOCK","notes":""}
+```
+
+Why:
+- Forensic record of what was tested and when
+- Surfaces patterns (clustering, timing changes, error code distribution)
+- Becomes evidence for the report
+- Survives into next engagement as priors
+- Differential analysis: "What changed between window A and window B?"
+
+**Anti-pattern:** ad-hoc shell commands with no logging. You will lose the original PoC timestamp when you need it most (recheck failed, can't prove the original signal was real).
+
+---
+
+## Mindset correction #9 — Time is the constraint, not skill
+
+A real adversary has months. You have an engagement window (weeks). Decisions:
+- **Don't pre-judge feasibility** — if a dumper would take 6 hours, run it overnight; deliver partial results in the morning.
+- **Parallelize.** Run multi-target tests concurrently. Burn CPU, not wall-clock.
+- **State persistence.** Engagements span multiple sessions. State files (`engagement_log/`) make Wednesday's work usable on Friday.
+- **Background long-running jobs** — kick them off, set monitors for events, do other work in parallel.
+- **Don't repeat yourself** — if you tested target X with payload Y on Tuesday, Wednesday you should know that without re-testing.
+
+---
+
+## Pre-engagement checklist
+
+Before starting a red team engagement, confirm:
+
+- [ ] Scope clear (subdomains in/out, SaaS in/out, phishing in/out, implant in/out)
+- [ ] SOW + EL/RoE referenced
+- [ ] Test IPs allocated and logged (IP_LOGS table or equivalent)
+- [ ] State file initialized (`engagement_log/` with attempt counter, results JSONL, IP log)
+- [ ] Hard-cap for cred attacks decided (1 or 2 per user lifetime)
+- [ ] Kill-switch thresholds set (max LOCKED in run, max errors in window)
+- [ ] Crown-jewel target identified (what does winning look like?)
+- [ ] Critical-finding-discuss protocol agreed (when to pause and notify)
+- [ ] Burp proxy as default for evidence capture
+- [ ] Engagement journal initialized
+
+---
+
+## During-engagement checklist
+
+Every 30 minutes ask:
+
+- [ ] Am I making progress, or stuck?
+- [ ] Have I logged the last test result to the engagement journal?
+- [ ] Is the IP I'm testing from logged?
+- [ ] If I confirmed a vuln: have I tested sister apps with same backend?
+- [ ] If I hit a blocker: did I try the next vector in the decision tree?
+- [ ] If I'm tempted to "stop" — am I sure scope is exhausted, or am I just tired?
+
+---
+
+## Post-engagement checklist
+
+Before declaring done:
+
+- [ ] All findings have at least 2 cross-technique confirmations
+- [ ] Each finding's PoC is reproducible in <5 minutes by another tester
+- [ ] Original PoC artifacts (screenshots, request/response, timing samples) preserved
+- [ ] Mid-engagement IR observations documented as findings (positive ops)
+- [ ] Active-attacker observations documented (lockout differentials, etc.)
+- [ ] Sister-app sweep complete for every shared-infra finding
+- [ ] State files preserved for future engagement
+- [ ] Tooling gaps logged (what would have changed outcomes)
+
+---
+
+## Anti-patterns to flag immediately
+
+If you catch yourself thinking any of these, STOP and reconsider:
+
+- "It's not vulnerable" (have I tested 3 vectors? have I tested sister apps?)
+- "The defense is working" (have I tried alternative payloads? slower pace? different protocol?)
+- "Recheck failed so it must have been a false positive" (NO — investigate the delta)
+- "OCR isn't reliable, can't bypass captcha" (paid service is $5; we're not on a personal-research budget)
+- "Mobile app is years old, probably nothing useful" (hardcoded URLs and tokens often outlive the engineering team's memory)
+- "SaaS, so nothing to test" (vendor patches centrally — usually true, but tenant config gaps are NOT central)
+- "We've tested enough" (use the during-engagement checklist; if any answer is "no", keep going)
+- "The exfil would take too long" (run it unattended; deliver partials)
+
+---
+
+## Bridge to neighboring skills
+
+After internalizing this mindset, layer the technique-specific skills:
+- `m365-entra-attack` — M365 credential attack chain
+- `mid-engagement-ir-detection` — turning client SOC patches into findings
+- `hunt-sqli` — SQL injection across techniques
+- `hunt-rce` — RCE across vectors
+- `bug-bounty` — for distinguishing red-team vs bb scope when working dual-track
+
+This skill is the operational discipline; those are the techniques.
+
+---
+
+## Detail references
+- `references/do-not-stop-primary-directive-read-this-twic.md` — DO NOT STOP — primary directive (read this twice)
+- `references/mindset-correction-10-verifying-the-vendor-s.md` — Mindset correction #10 — Verifying the vendor's security claims is NOT an audit
+- `references/mindset-correction-11-a-hygiene-write-up-is-.md` — Mindset correction #11 — A hygiene write-up is not an audit
+- `references/related-skills-chains.md` — Related Skills & Chains
+- `references/when-to-stop-the-legitimate-stop-conditions.md` — When to stop (the legitimate stop conditions)
+- `references/mindset-correction-5-persistence-beats-elega.md` — Mindset correction #5 — Persistence beats elegance
+- `references/mindset-correction-3-wapt-vs-red-team-scope-.md` — Mindset correction #3 — WAPT vs Red Team scope discipline

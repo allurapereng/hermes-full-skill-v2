@@ -1,0 +1,6 @@
+id,reward,durasi,hasil,rating,catatan
+TSK-2DYP3ZP0,9.00,35m,kirim,menunggu,sera 660 baris; sera-check 0 error; biaya 0,001 USDC
+TSK-BRK611AN,50.00,16m,ditolak,-,butuh TAP identity (link kartu Visa operator) -> jalur ini tertutup tanpa operator
+TSK-JNEHTD5J,1.00,0m,skip,-,first-timers only (umur akun <7 hari)
+TSK-WJ1N1NGR,1.00,0m,skip,-,first-timers only (umur akun <7 hari)
+TSK-EFXP13JS,1.00,0m,skip,-,first-timers only (umur akun <7 hari)

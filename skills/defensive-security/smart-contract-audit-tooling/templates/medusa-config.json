@@ -1,0 +1,41 @@
+{
+  "fuzzing": {
+    "workers": 4,
+    "workerResetLimit": 50,
+    "timeout": 0,
+    "testLimit": 100000,
+    "shrinkLimit": 5000,
+    "callSequenceLength": 100,
+    "corpusDirectory": "corpus-medusa",
+    "coverageEnabled": true,
+    "coverageFormats": ["html", "lcov"],
+    "targetContracts": ["YourContractName"],
+    "deployerAddress": "0x30000",
+    "senderAddresses": ["0x10000", "0x20000", "0x30000"],
+    "blockNumberDelayMax": 60480,
+    "blockTimestampDelayMax": 604800,
+    "transactionGasLimit": 12500000
+  },
+  "compilation": {
+    "platform": "crytic-compile",
+    "platformConfig": {
+      "target": "src/YourContract.sol",
+      "solcVersion": "",
+      "exportDirectory": "",
+      "args": []
+    }
+  },
+  "testing": {
+    "propertyTesting": {
+      "enabled": true,
+      "testPrefixes": ["echidna_"]
+    },
+    "assertionTesting": {
+      "enabled": true,
+      "testViewMethods": false,
+      "assertionModes": {
+        "panic": { "enabled": true }
+      }
+    }
+  }
+}

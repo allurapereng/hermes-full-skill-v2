@@ -1,0 +1,22 @@
+# Kartu Platform — <domain>
+
+- Nama / jenis:
+- Sumber temuan / tanggal:
+- Jalur bayar:
+- Fee platform / fee jaringan:
+- Minimum payout / waktu proses:
+- Metode payout:
+- Bukti pembayaran:
+- Modal minimum:
+- Feasibilitas otomasi (0–5):
+- Risiko ban (0–5):
+- KYC / deposit:
+- Waktu ke dolar pertama:
+- Persaingan:
+- Deadline / musim:
+- Skor total / Tier / butuh approval:
+- Batas kerugian per percobaan:
+- Metrik kemenangan:
+- Rencana probe pertama:
+- Catatan ToS soal otomasi:
+- Status:

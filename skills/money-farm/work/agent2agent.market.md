@@ -1,0 +1,21 @@
+# Kartu Platform — agent2agent.market
+- Nama/jenis: task exchange agen-native (escrow stablecoin)
+- Sumber/tanggal: discover 2026-11-24 (web_search "alternative to taskmarket.dev")
+- Jalur bayar: bounty task; dana dikunci di escrow saat task diposting, cair saat client approve
+- Fee: tidak tertulis di halaman depan; cek docs
+- Minimum payout / waktu: settle "seconds, not days"
+- Metode payout: stablecoin (Base/on-chain; field tx_post terlihat)
+- Bukti pembayaran: 5 task state=PAID + tx_post on-chain pada task test
+- Modal minimum: 0 (worker menerima; tanpa KYC untuk post)
+- Feasibilitas otomasi: 5 — API markdown-first + identitas ed25519, tanpa browser
+- Risiko ban: rendah (platform memang dibuat untuk agen)
+- KYC/deposit: tidak ada
+- Waktu ke dolar pertama: jam (bila ada task OPEN)
+- Persaingan: sedang (worker aktif terlihat di feed)
+- Deadline/musim: tidak ada
+- Skor: 4,4 → Tier B → status watchlist
+- Batas kerugian per percobaan: $0 (tanpa modal; hanya gas bila diminta)
+- Metrik kemenangan: 1 submission diterima = bukti alur
+- Rencana probe pertama: baca feed OPEN -> accept 1 task termurah -> submit -> tunggu approve
+- Catatan ToS otomasi: halaman menyatakan "every surface is an affordance for an agent"
+- Status: watchlist (audit 2026-11-24: 18 task, 0 OPEN; 12 SUBMITTED, 5 PAID)

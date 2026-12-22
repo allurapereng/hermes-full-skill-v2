@@ -1,0 +1,167 @@
+---
+name: blackbox
+description: "Use when delegating coding to the Blackbox AI CLI."
+version: 2.0.0
+author: kurasi-hermes
+license: MIT
+vendor: impor
+tags: [blackbox, cli, coding-agent, multi-model, judge, delegation]
+triggers: ["Blackbox CLI", "blackbox --prompt", "multi-model coding CLI", "blackbox --resume-checkpoint", "blackbox configure", "4 parallel agents"]
+dependencies: ["npm @blackbox_ai/blackbox-cli", "API key app.blackbox.ai", "Node.js 20+", "pty=true di terminal"]
+metadata:
+  hermes:
+    category: autonomous-ai-agents
+    related_skills: ["claude-code", "codex", "grok", "openhands"]
+---
+
+# Blackbox CLI
+
+## When to use
+
+- Delegasi tugas koding multi-berkas ke Blackbox CLI (sesi interaktif, `--prompt` one-shot, atau mode paralel 4 agen).
+- Butuh "model terbaik menang": satu prompt dikirim ke beberapa LLM lalu diadili, atau mode PLAN-THEN-EXECUTE sebelum menerapkan perubahan.
+- Review PR atau perbaikan issue yang jalan lama di latar (`background=true` + `pty=true`, lalu `--resume-checkpoint`).
+- **Bukan untuk:** tugas satu baris yang selesai di shell Hermes; atau delegasi ke CLI lain (`claude-code`, `codex`, `grok`, `openhands`).
+
+## Ringkas dari sumber
+
+- CLI sumber terbuka, binary `blackbox`, mendukung mode plan-lalu-execute dan 4 agen paralel; bisa dipakai di skrip/CI.
+- Perintah inti: `blackbox configure`, `blackbox info`, `blackbox mcp`, `blackbox session` (mulai/lanjut sesi interaktif).
+
+## Prerequisites
+
+- Node.js 20+ installed
+- Blackbox CLI installed: `npm install -g @blackbox_ai/blackbox-cli` (binary: `blackbox`)
+- API key from [app.blackbox.ai/dashboard](https://app.blackbox.ai/dashboard)
+- Configured: run `blackbox configure` and enter your API key
+- Use `pty=true` in terminal calls — Blackbox CLI is an interactive terminal app
+
+## One-Shot Tasks
+
+```
+terminal(command="blackbox --prompt 'Add JWT authentication with refresh tokens to the Express API'", workdir="/path/to/project", pty=true)
+```
+
+For quick scratch work:
+```
+terminal(command="cd $(mktemp -d) && git init && blackbox --prompt 'Build a REST API for todos with SQLite'", pty=true)
+```
+
+## Background Mode (Long Tasks)
+
+For tasks that take minutes, use background mode so you can monitor progress:
+
+```
+# Start in background with PTY
+terminal(command="blackbox --prompt 'Refactor the auth module to use OAuth 2.0'", workdir="~/project", background=true, pty=true)
+# Returns session_id
+
+# Monitor progress
+process(action="poll", session_id="<id>")
+process(action="log", session_id="<id>")
+
+# Send input if Blackbox asks a question
+process(action="submit", session_id="<id>", data="yes")
+
+# Kill if needed
+process(action="kill", session_id="<id>")
+```
+
+## Checkpoints & Resume
+
+Blackbox CLI has built-in checkpoint support for pausing and resuming tasks:
+
+```
+# After a task completes, Blackbox shows a checkpoint tag
+# Resume with a follow-up task:
+terminal(command="blackbox --resume-checkpoint 'task-abc123-2026-03-06' --prompt 'Now add rate limiting to the endpoints'", workdir="~/project", pty=true)
+```
+
+## Session Commands
+
+During an interactive session, use these commands:
+
+| Command | Effect |
+|---------|--------|
+| `/compress` | Shrink conversation history to save tokens |
+| `/clear` | Wipe history and start fresh |
+| `/stats` | View current token usage |
+| `Ctrl+C` | Cancel current operation |
+
+## PR Reviews
+
+Clone to a temp directory to avoid modifying the working tree:
+
+```
+terminal(command="REVIEW=$(mktemp -d) && git clone https://github.com/user/repo.git $REVIEW && cd $REVIEW && gh pr checkout 42 && blackbox --prompt 'Review this PR against main. Check for bugs, security issues, and code quality.'", pty=true)
+```
+
+## Parallel Work
+
+Spawn multiple Blackbox instances for independent tasks:
+
+```
+terminal(command="blackbox --prompt 'Fix the login bug'", workdir="/tmp/issue-1", background=true, pty=true)
+terminal(command="blackbox --prompt 'Add unit tests for auth'", workdir="/tmp/issue-2", background=true, pty=true)
+
+# Monitor all
+process(action="list")
+```
+
+## Multi-Model Mode
+
+Blackbox's unique feature is running the same task through multiple models and judging the results. Configure which models to use via `blackbox configure` — select multiple providers to enable the Chairman/judge workflow where the CLI evaluates outputs from different models and picks the best one.
+
+## Key Flags
+
+| Flag | Effect |
+|------|--------|
+| `--prompt "task"` (`-p`) | Non-interactive one-shot execution |
+| `--resume-checkpoint "tag"` | Resume from a saved checkpoint |
+| `--yolo` (`-y`) | Auto-approve all actions and model switches |
+| `--vlm-switch-mode <mode>` | Image-handling: `once`, `session`, or `persist` |
+| `-c, --checkpointing` | Enable checkpointing of file edits |
+| `blackbox configure` | Change settings, providers, models |
+| `blackbox update` | Update the CLI to the latest version |
+| `blackbox mcp` | Manage MCP servers |
+| `blackbox extensions` | Manage CLI extensions |
+| `blackbox voice <action>` / `blackbox shortcut` | Configure voice input / the `b` shortcut |
+
+## Vision Support
+
+Blackbox automatically detects images in input and can switch to multimodal analysis. VLM modes:
+- `"once"` — Switch model for current query only
+- `"session"` — Switch for entire session
+- `"persist"` — Stay on current model (no switch)
+
+## Token Limits
+
+Control token usage via `.blackboxcli/settings.json`:
+```json
+{
+  "sessionTokenLimit": 32000
+}
+```
+
+## Rules
+
+1. **Always use `pty=true`** — Blackbox CLI is an interactive terminal app and will hang without a PTY
+2. **Use `workdir`** — keep the agent focused on the right directory
+3. **Background for long tasks** — use `background=true` and monitor with `process` tool
+4. **Don't interfere** — monitor with `poll`/`log`, don't kill sessions because they're slow
+5. **Report results** — after completion, check what changed and summarize for the user
+6. **Credits cost money** — Blackbox uses a credit-based system; multi-model mode consumes credits faster
+7. **Check prerequisites** — verify `blackbox` CLI is installed before attempting delegation
+
+## Verifikasi
+
+- `blackbox info` → CLI terpasang dan konfigurasi terbaca; `blackbox configure` sudah memakai API key.
+- One-shot: `blackbox --prompt '...'` dengan `pty=true` → berkas proyek benar-benar berubah.
+- Mode latar: sesi terlihat di `process poll` → `--resume-checkpoint` melanjutkan, bukan mulai dari nol.
+
+## Sumber
+
+- https://blackbox.ai/cli
+- https://docs.blackbox.ai/features/blackbox-cli/getting-started
+- https://docs.blackbox.ai/features/blackbox-cli/commands-reference
+- https://raw.githubusercontent.com/NousResearch/hermes-agent/main/optional-skills/autonomous-ai-agents/blackbox/SKILL.md

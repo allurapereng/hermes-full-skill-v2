@@ -1,0 +1,10 @@
+[1] authorization + link reset        200
+[2] halaman reset (form username)     200
+[3] POST tryAnotherWay=on (tulis note) 200 | selector: True
+[4] POST username saja                200 | mail terkirim: True
+[5] re-entry reset (note basi)        200 | selector email: True
+[6] POST body KOSONG                  200 | halaman: word. New Password Confirm password Sign out from other devices Submit
+    field password: ['password-new', 'password-confirm']
+[7] POST password baru                200 | Location: JavaScript is required to use the Account Console.
+[8] login password BARU               200 (ambil token sukses)
+[9] login password LAMA               400 invalid_grant (terkunci)

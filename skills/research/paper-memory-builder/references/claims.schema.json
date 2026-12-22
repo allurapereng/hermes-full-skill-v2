@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WenyuChiou/research-hub/blob/master/skills/paper-memory-builder/references/claims.schema.json",
+  "title": ".paper/claims.yml schema",
+  "description": "JSON Schema (Draft 2020-12) for paper-memory-builder's .paper/claims.yml output. Enforces the anti-leakage rule: an active claim without file evidence (or typed manuscript anchors) MUST have status: gap and a non-empty gap_reason; editorially removed (rejected) claims may omit evidence without gap_reason. Validated by scripts/check_claims_schema.py in CI.",
+  "type": "object",
+  "required": ["claims"],
+  "additionalProperties": true,
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/claim"}
+    }
+  },
+  "$defs": {
+    "nonPlaceholderString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![\\s\\S]*[\\r\\n\\x00])\\S(?:.*\\S)?$",
+      "not": {
+        "pattern": "^\\s*(?:[Tt][Oo][Dd][Oo]|[Tt][Bb][Dd]|[Ff][Ii][Xx][Mm][Ee]|[Nn]/?[Aa]|[Nn][Oo][Nn][Ee]|[Nn][Uu][Ll][Ll]|[Pp][Ll][Aa][Cc][Ee][Hh][Oo][Ll][Dd][Ee][Rr]|[Mm][Ii][Ss][Ss][Ii][Nn][Gg](?:[-_ :].*)?|\\[[Tt][Oo][Dd][Oo].*\\]|<[^>]+>)\\s*$"
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "text", "status"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(?![\\s\\S]*[\\r\\n])C[0-9]+$",
+          "description": "C followed by digits; preserve existing IDs across regenerations, including noncontiguous numbering."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "The claim sentence, copied verbatim from the manuscript."
+        },
+        "status": {
+          "enum": ["draft", "supported", "rejected", "gap"],
+          "description": "Editorial claim status: draft = under writing/revision; supported = evidence-backed and final; rejected = editorial removal from manuscript, not scientific contradiction; gap = unresolved evidence gap (requires gap_reason)."
+        },
+        "evidence_type": {
+          "enum": ["run_receipt", "dataset_output", "source_passage", "formal_proof", "qualitative_coding", "conceptual_mapping"],
+          "description": "Plural evidence authority backing the claim across all 7 archetypes and Type C reframing."
+        },
+        "execution_status": {
+          "enum": ["completed", "aborted", "not_applicable"],
+          "description": "Whether the underlying run/check finished cleanly, distinct from scientific_outcome and editorial status."
+        },
+        "scientific_outcome": {
+          "enum": ["supporting", "null", "falsified", "mixed", "inconclusive"],
+          "description": "Scientific polarity of the verified evidence (a well-verified null or falsified result may hold status: supported)."
+        },
+        "evidence_artifacts": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonPlaceholderString"},
+          "description": "Repo-relative paths to figures, data files, run receipts, proof files, logs, or outputs backing the claim."
+        },
+        "artifact_digests": {
+          "type": "object",
+          "propertyNames": {"type": "string", "minLength": 1, "pattern": "^(?![\\s\\S]*[\\r\\n\\x00])\\S(?:.*\\S)?$"},
+          "additionalProperties": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$"},
+          "description": "Optional mapping from evidence_artifacts path to expected lowercase SHA-256 hex digest."
+        },
+        "manuscript_anchors": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonPlaceholderString"},
+          "description": "Non-filesystem section, passage, theorem, or citation locators (e.g. 'Abstract sentence 1 of Kizilkaya 2025' or 'Section 4.2')."
+        },
+        "run_ids": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "pattern": "^(?![\\s\\S]*[\\r\\n])[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+          "description": "Stage 5 run receipt IDs (.research/runs/<run_id>.json) supporting this claim."
+        },
+        "figure_or_table": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^(?![\\s\\S]*[\\r\\n])\\S(?:.*\\S)?$"}
+        },
+        "risk": {
+          "type": "string",
+          "description": "Reviewer-facing concern. Use this for 'evidence exists but is preliminary'; do NOT use this in place of gap_reason for 'no evidence at all'."
+        },
+        "gap_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Required when status='gap'. Non-empty explanation of the unresolved evidence gap, even when pointers are present."
+        },
+        "sentence_in_manuscript": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "$comment": "Anti-leakage rule: empty or absent evidence_artifacts requires gap+gap_reason, rejected, or valid manuscript_anchors when draft or non-empirical evidence_type.",
+          "if": {
+            "anyOf": [
+              {"not": {"required": ["evidence_artifacts"]}},
+              {"properties": {"evidence_artifacts": {"maxItems": 0}}}
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {"status": {"const": "gap"}},
+                "required": ["status", "gap_reason"]
+              },
+              {
+                "properties": {"status": {"const": "rejected"}},
+                "required": ["status"]
+              },
+              {
+                "properties": {
+                  "status": {"const": "draft"},
+                  "manuscript_anchors": {"minItems": 1}
+                },
+                "required": ["status", "manuscript_anchors"]
+              },
+              {
+                "properties": {
+                  "evidence_type": {
+                    "enum": ["source_passage", "formal_proof", "qualitative_coding", "conceptual_mapping"]
+                  },
+                  "manuscript_anchors": {"minItems": 1}
+                },
+                "required": ["evidence_type", "manuscript_anchors"]
+              }
+            ]
+          }
+        },
+        {
+          "$comment": "If status is 'gap', gap_reason is mandatory.",
+          "if": {"properties": {"status": {"const": "gap"}}, "required": ["status"]},
+          "then": {"required": ["gap_reason"]}
+        }
+      ]
+    }
+  }
+}

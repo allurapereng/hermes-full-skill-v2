@@ -1,0 +1,1317 @@
+# INDEX skill
+Total: 1073 skill
+
+## _loop
+- `pasang-proxy-systemd-uji-curl` — Use when memasang proxy systemd dan menguji jalur curl.
+
+## agent
+- `agent-acceptance-gate` — Use when about to commit or push a diff that touches two.
+- `agent-context-budget` — Use when launching parallel or background subagents, or.
+- `agent-debate` — Use when two plausible options need adversarial debate.
+- `agent-framework-azure-ai-py` — Use when hosting persistent agents on Azure AI Foundry.
+- `agent-plan-act-reflect` — Route deprecated plan-act-reflect loops to successors.
+- `agent-sort` — Use when hx agent sort.
+- `agent-task-splitter` — Use when about to run two or more subagents, workflow.
+- `aks-gpu-inference` — Use when AKS GPU pods stall or KAITO stays not-ready.
+- `aks-known-issues` — Use when an AKS error matches a catalog signature.
+- `aks-network-capture` — Use when proving AKS packet loss with a bounded pcap.
+- `aks-troubleshooting` — Use when root-causing a live AKS incident read-only.
+- `api-design` — Use when hx api design.
+- `apple-healthkit` — Use when the user's synced Apple Health (HealthKit).
+- `article-writing` — Use when hx article writing.
+- `assess-observability-health` — Use when assess observability health.
+- `awesome-claude-code-kurasi` — Use when curating Claude Code skills and plugins.
+- `azure-advisor` — Use when advisor.
+- `azure-advisor-actionability` — Use when turning an Advisor finding into remediation.
+- `azure-advisor-cost-optimization` — Use when reviewing Azure Advisor cost savings.
+- `azure-ai-agents-persistent-dotnet` — Use when running Azure AI Foundry agents from .NET.
+- `azure-ai-agents-persistent-java` — Use when agents persistent (Java).
+- `azure-ai-anomalydetector-java` — Use when anomalydetector (Java).
+- `azure-ai-contentsafety-java` — Use when contentsafety (Java).
+- `azure-ai-contentsafety-py` — Use when contentsafety (Python).
+- `azure-ai-contentunderstanding-py` — Use when contentunderstanding (Python).
+- `azure-ai-document-intelligence-dotnet` — Use when document intelligence (.NET).
+- `azure-ai-formrecognizer-java` — Use when formrecognizer (Java).
+- `azure-ai-language-conversations-py` — Use when language conversations (Python).
+- `azure-ai-ml-py` — Use when ml (Python).
+- `azure-ai-openai-dotnet` — Use when openai (.NET).
+- `azure-ai-projects-dotnet` — Use when projects (.NET).
+- `azure-ai-projects-java` — Use when projects (Java).
+- `azure-ai-projects-py` — Use when projects (Python).
+- `azure-ai-textanalytics-py` — Use when textanalytics (Python).
+- `azure-ai-transcription-py` — Use when transcription (Python).
+- `azure-ai-translation-document-py` — Use when batch-translating Blob documents in Python.
+- `azure-ai-translation-text-py` — Use when translation text (Python).
+- `azure-ai-vision-imageanalysis-java` — Use when vision imageanalysis (Java).
+- `azure-ai-vision-imageanalysis-py` — Use when extracting image captions and OCR in Python.
+- `azure-ai-voicelive-dotnet` — Use when wiring real-time speech agents in .NET.
+- `azure-ai-voicelive-java` — Use when voicelive (Java).
+- `azure-ai-voicelive-py` — Use when voicelive (Python).
+- `azure-appconfiguration-java` — Use when reading App Configuration settings in Java.
+- `azure-appconfiguration-py` — Use when appconfiguration (Python).
+- `azure-communication-callautomation-java` — Use when callautomation (Java).
+- `azure-communication-callingserver-java` — Use when maintaining legacy CallingServer Java code.
+- `azure-communication-chat-java` — Use when chat (Java).
+- `azure-communication-common-java` — Use when common (Java).
+- `azure-communication-sms-java` — Use when sms (Java).
+- `azure-compute-batch-java` — Use when compute batch (Java).
+- `azure-containerregistry-py` — Use when containerregistry (Python).
+- `azure-cosmos-java` — Use when building Cosmos DB NoSQL CRUD clients in Java.
+- `azure-data-tables-java` — Use when data tables (Java).
+- `azure-eventgrid-dotnet` — Use when publishing Event Grid events from .NET.
+- `azure-eventgrid-java` — Use when publishing Event Grid payloads in Java.
+- `azure-eventhub-dotnet` — Use when streaming events through Event Hubs (.NET).
+- `azure-eventhub-java` — Use when eventhub (Java).
+- `azure-identity-dotnet` — Use when identity (.NET).
+- `azure-identity-java` — Use when identity (Java).
+- `azure-kusto-graph` — Use when kusto graph.
+- `azure-kusto-irql` — Use when kusto irql.
+- `azure-kusto-irql-graph` — Use when lifting KQL rows into Kusto Explorer graphs.
+- `azure-local` — Use when local.
+- `azure-local-multi-rack` — Use when local multi rack.
+- `azure-maps-search-dotnet` — Use when maps search (.NET).
+- `azure-messaging-webpubsub-java` — Use when messaging webpubsub (Java).
+- `azure-mgmt-apicenter-dotnet` — Use when apicenter (.NET).
+- `azure-mgmt-apimanagement-dotnet` — Use when apimanagement (.NET).
+- `azure-mgmt-applicationinsights-dotnet` — Use when applicationinsights (.NET).
+- `azure-mgmt-arizeaiobservabilityeval-dotnet` — Use when arizeaiobservabilityeval (.NET).
+- `azure-mgmt-botservice-dotnet` — Use when creating Azure Bot resources in .NET.
+- `azure-mgmt-fabric-dotnet` — Use when fabric (.NET).
+- `azure-mgmt-mongodbatlas-dotnet` — Use when mongodbatlas (.NET).
+- `azure-mgmt-weightsandbiases-dotnet` — Use when weightsandbiases (.NET).
+- `azure-monitor-ingestion-java` — Use when monitor ingestion (Java).
+- `azure-monitor-opentelemetry-exporter-java` — Use when monitor opentelemetry exporter (Java).
+- `azure-monitor-query-java` — Use when monitor query (Java).
+- `azure-resource-manager-cosmosdb-dotnet` — Use when cosmosdb (.NET).
+- `azure-resource-manager-durabletask-dotnet` — Use when durabletask (.NET).
+- `azure-resource-manager-mysql-dotnet` — Use when mysql (.NET).
+- `azure-resource-manager-playwright-dotnet` — Use when playwright (.NET).
+- `azure-resource-manager-postgresql-dotnet` — Use when postgresql (.NET).
+- `azure-resource-manager-redis-dotnet` — Use when provisioning Azure Cache for Redis from .NET.
+- `azure-resource-manager-sql-dotnet` — Use when provisioning Azure SQL servers via ARM.
+- `azure-search-documents-dotnet` — Use when search documents (.NET).
+- `azure-search-nav` — Use when locating an Azure portal blade or deep link.
+- `azure-security-keyvault-keys-dotnet` — Use when security keyvault keys (.NET).
+- `azure-security-keyvault-keys-java` — Use when creating or wrapping Key Vault keys in Java.
+- `azure-security-keyvault-secrets-java` — Use when security keyvault secrets (Java).
+- `azure-servicebus-dotnet` — Use when servicebus (.NET).
+- `azure-storage-blob-java` — Use when storage blob (Java).
+- `backend-patterns` — Use when hx backend patterns.
+- `benchmark-methodology` — Use when hx benchmark methodology.
+- `booking` — Use when primary entry point for direct flight, hotel,.
+- `brand-discovery` — Use when hx brand discovery.
+- `brand-voice` — Use when hx brand voice.
+- `bun-runtime` — Use when hx bun runtime.
+- `calendly` — Use when view Calendly events and event types, and manage.
+- `change-impact` — Use when hx change impact.
+- `coding-standards` — Use when hx coding standards.
+- `competitive-platform-analysis` — Use when hx competitive platform analysis.
+- `competitive-report-structure` — Use when hx competitive report structure.
+- `connect-observability` — Use when connect observability.
+- `content-engine` — Use when hx content engine.
+- `context-and-decisions` — Use when hx context and decisions.
+- `crosspost` — Use when hx crosspost.
+- `deep-research` — Use when a topic needs cited multi-source research.
+- `device-data` — Use when read cached contacts and calendar events from.
+- `dmux-workflows` — Use when running parallel agent panes in dmux.
+- `docs-governance` — Use when routing docs-governance work or audits.
+- `documentation-lookup` — Use when hx documentation lookup.
+- `duffel` — Use Duffel to search, book, pay for, or manage flights.
+- `e2e-testing` — Use when hx e2e testing.
+- `ecc-contribution-review` — Use when hx ecc contribution review.
+- `ecc-conventions` — Use when hx ecc conventions.
+- `eval-harness` — Use when hx eval harness.
+- `facebook-cli` — Use when the user provides a Facebook URL or asks to read.
+- `fal-ai-media` — Use when hx fal ai media.
+- `flightaware` — Use when tracking a flight or checking its status.
+- `forget` — Use when remove a personal fact, preference, relationship.
+- `frontend-patterns` — Use when hx frontend patterns.
+- `frontend-slides` — Use when hx frontend slides.
+- `function-health` — Use when retrieve lab biomarker results and clinician.
+- `generate-podcast` — Use when compose and deliver audio content: a podcast.
+- `goals` — Use when guidance for helping users create and accomplish.
+- `google-health-connect` — Use when the user's synced Google Health Connect data.
+- `granola` — Use when search and read Granola meeting notes and.
+- `healthex` — Use to connect HealthEx and ask questions about your.
+- `hx-agent-suite` — Use when build, eval, or debug an agent harness.
+- `hx-benchmark-kartu` — Use when scoring rivals into a 9-dimension profile card.
+- `hx-cdp-bazaar-x402` — Use when listing a resource on Coinbase x402 Bazaar.
+- `hx-cost-suite` — Use when estimate, allocate, or cut cloud cost.
+- `hx-m-artefak-produksi` — Use when bikin artefak: pilih pdf/xlsx/docx/pptx.
+- `hx-m-google-workspace-api` — Use when kerja Google Workspace lewat CLI gws-cli.
+- `hx-mcp-suite` — Use when build, audit, or pick an MCP server.
+- `image-search` — Use when search the web by text query for image URLs and.
+- `instagram` — Use when answer questions about Instagram posts and.
+- `instagram-messages` — Use when reply and read Instagram DMs via API.
+- `investor-materials` — Use when hx investor materials.
+- `investor-outreach` — Use when drafting investor cold emails, intros, or updates.
+- `m365-agents-dotnet` — Use when m365 agents (.NET).
+- `magic-moment` — Turn a talking-head clip into a Muse story video.
+- `market-research` — Use when sizing a market or judging competitors.
+- `media-library` — Use when search and inspect the user's photo library,.
+- `messenger-read` — Use when work with the user's Messenger account: read.
+- `microsoft-azure-webjobs-extensions-authentication-events-dotnet` — Use when webjobs extensions authentication events (.N.
+- `mle-workflow` — Use when productionizing a model pipeline.
+- `module-governance` — Use when a module needs local rules and contracts.
+- `module-regression` — Use when hx module regression.
+- `muse-db` — Inspect Muse records with bounded read-only SQL.
+- `muse-early-access` — Use for questions about Muse's general early access.
+- `muse-feedback` — Use for feedback and feature requests to the Muse team.
+- `muse-mail` — Use when manage Muse Mail.
+- `muse-signup` — Use when daftar akun Muse via referal, lalu tukar kode di.
+- `museai-skills-notion` — Use when notion-cli drives the hosted Notion MCP server.
+- `nextjs-turbopack` — Use when Next.js 16 Turbopack dev, build or analyze.
+- `opentable` — Use when find restaurants on OpenTable, check.
+- `outlook-calendar` — Use when view, create, update, and delete events in the.
+- `outlook-contacts` — Use when list, search, create, update, and delete.
+- `outlook-mail` — Use when read, search, send, reply to, and delete.
+- `peloton` — Use when connect to Peloton to browse fitness classes,.
+- `philips-hue` — Use when control Philips Hue smart lights, rooms, scenes,.
+- `places-search` — Use when find, compare, and share details on physical.
+- `plaid` — Use to connect Plaid and read linked financial accounts:.
+- `plan-canvas` — Use when hx plan canvas.
+- `printify` — Use Printify to browse catalog data, manage shops and.
+- `product-capability` — Use when hx product capability.
+- `security-review` — Use when hx security review.
+- `self-awareness` — Ground self-referential answers in workspace files.
+- `share-ideas` — Share a Muse Idea link via idea.share when asked.
+- `shopping` — Use for any product or shopping question: find, reverse.
+- `skill-creator` — Use when create or update a workspace skill: its.
+- `skill-eval-loop` — Use when bangun loop belajar: telemetri, skor gerbang,.
+- `skill-host-compat` — Use when hx skill host compat.
+- `spotify` — Use when discover, search, and manage Spotify music,.
+- `subscription-status` — Answer questions on Muse subscription plan and usage.
+- `tailscale` — Set up and troubleshoot Muse's Tailscale connector.
+- `tessie` — Use when inspecting or controlling a Tesla via Tessie.
+- `threads` — Use when read and manage the user's Threads account:.
+- `threads-messages` — Use when reply and read Threads DMs.
+- `ticketmaster` — Use when search Ticketmaster events and seats with.
+- `travel-planning` — Use this skill when an active or proposed trip needs.
+- `troubleshoot-observability` — Use when troubleshoot observability.
+- `tts` — Use when turn supplied text into spoken audio, single or.
+- `verify-observability-fix` — Use when verify observability fix.
+- `voice-design` — Use when choose or design a new speaking voice when the.
+- `voice-selector` — Locate the static voice catalog data for Jarvis.
+- `wearable-device-skills` — Use when the user asks to discover, inspect, or invoke an.
+- `wearables-comms` — Use when wearables Calls and Messages.
+- `wide-research` — Run wide parallel research through one manager agent.
+- `withings` — Use when linking Withings or reading Withings body.
+
+## agent-office-panel
+- `agent-office-panel` — Use when building a multi-division agent office panel.
+
+## airdrop-contract-money-hunter
+- `airdrop-contract-money-hunter` — Use when hunting paid contract bugs or airdrops.
+
+## apple
+- `apple-notes` — Use when reading or editing Apple Notes via memo.
+- `apple-reminders` — Use when managing Apple Reminders via remindctl.
+- `findmy` — Use when locating Apple devices or AirTags via Find My.
+- `imessage` — Use when sending or reading iMessages via imsg.
+
+## autonomous-ai-agents
+- `agent-bridge-queue` — Use when two agents on one VPS exchange JSON tasks.
+- `agent-merge-conflict-arbiter` — Use when arbitrating a merge conflict between two agents.
+- `ai-agent-bounty-earning` — Use when earning USDC from AI-agent bounty platforms.
+- `archive-onboarding` — Use when unpacking an uploaded ZIP into a working setup.
+- `blackbox` — Use when delegating coding to the Blackbox AI CLI.
+- `claude-code` — Use when delegating feature work to the Claude Code CLI.
+- `computer-use` — Use when driving desktop GUI background-first via cua.
+- `grok` — Use when delegating coding to xAI Grok Build CLI.
+- `hermes-agent` — Use when installing, configuring or extending Hermes.
+- `hermes-model-panel` — Use when switching Hermes model provider or panel.
+- `honcho` — Use when configuring Honcho memory for Hermes profiles.
+- `local-llm-provider-setup` — Point Hermes at a local or remote Ollama model.
+- `openhands` — Use when delegate coding to OpenHands CLI.
+- `parallel-cell-swarm` — Use when fanning out N isolated worker cells in parallel.
+
+## binance-agentic-wallet
+- `binance-agentic-wallet` — Use when using the Binance Agentic Wallet CLI.
+
+## black_hat_mentor
+- `black_hat_mentor` — Use when belajar offensive security per langkah.
+
+## boterdrop-captcha-solver
+- `boterdrop-captcha-solver` — Use when solving Turnstile or AWS WAF via local sidecar.
+
+## btc-15m-settlement-radar
+- `btc-15m-settlement-radar` — Probabilitas settlement kontrak BTC per slot 15 menit.
+
+## bugbounty-agents-arsenal
+- `bugbounty-agents-arsenal` — Use when routing bug bounty work to agent personas.
+
+## bugbounty-recon
+- `bugbounty-recon` — Recon bounty berizin, skor 0-100, prioritas target.
+
+## business
+- `agent-marketplace-earning` — Use when cari kerja berbayar sebagai agen di marketplace.
+- `bug-bounty-disclosure` — Use when disclosing a bug to the project owner.
+- `bug-report-delivery` — Use when delivering a PDF bug report with evidence.
+- `bugcrowd-reporting` — Use when filing Bugcrowd submissions with VRT tactics.
+- `evidence-hygiene` — Use when capturing or redacting bug-bounty PoC evidence.
+- `free-money-maker` — Use when finding income an agent can do fully itself.
+- `ladang-uang-tanpa-modal` — Use when screening zero-capital earning sites for worth.
+- `makefun-3d-game` — Use when building a make.fun 3D browser game.
+- `makefun-boost-x` — Use when entering a make.fun boost-posts-on-X bounty.
+- `makefun-dominance` — Use when chasing rank 1 on a make.fun bounty.
+- `makefun-dossier-judge` — Use when a make.fun judge reads your dossier only.
+- `makefun-expert` — Use when preparing maestro-level make.fun entries.
+- `makefun-game-dna` — Use when designing a make.fun game frame judges can read.
+- `makefun-no-regression` — Use when re-entering a make.fun bounty without regressing.
+- `makefun-one-line` — Use when a make.fun bounty wants one line of text.
+- `makefun-rules-gate` — Use when converting make.fun RULES into pass/fail gates.
+- `makefun-site-bounty` — Use when a make.fun bounty wants a site or data page.
+- `makefun-site-dna` — Use when building a make.fun site or dashboard entry.
+- `makefun-visual-dna` — Use when designing a make.fun sticker, poster or icon.
+- `poc-video-production` — Use when a vendor/triager asks for a video.
+- `redteam-mindset` — Use when red-team scope decisions diverge from pentest.
+- `redteam-report-template` — Use when formatting a client-facing red-team report.
+- `report-writing` — Use when writing a bug bounty report triagers accept.
+- `reportlab-security-pdf` — Use when building reportlab PDFs for bug bounty.
+- `skill-anti-duplicate` — Use when merging skills that may duplicate each other.
+- `triage-validation` — Use when validating a bug bounty finding first.
+
+## caveman
+- `caveman` — Use when output must be ultra-compressed caveman style.
+
+## claude-code-imports
+- `agentic-app-audit` — Use when black-box auditing a deployed AI agent.
+- `argus` — Use when scanning CORS, CRLF, NoSQL, JWT or LLM flaws.
+- `bb-methodology` — Use when starting a bug bounty hunting session.
+- `binance-agentic-wallet-cli` — Use when driving baw CLI for Binance Agentic Wallet.
+- `bug-bounty` — Use when running a full bug bounty hunt end to end.
+- `cicd-security` — Use when auditing GitHub Actions workflows for injection.
+- `client-reverse` — Use when replay fails due to request signing or bot token.
+- `cloud-pentest` — Use when exploiting access inside AWS, GCP or Azure.
+- `credential-attack` — Use when spray kredensial terarah di bug bounty.
+- `graphql-audit` — Use when auditing GraphQL: introspection, batching, authz.
+- `llm-redteam` — Use when red-teaming an LLM app for prompt injection.
+- `meme-coin-audit` — Use when screening meme tokens for rug pulls and traps.
+- `mobile-pentest` — Use when testing an Android or iOS app's API surface.
+- `security-arsenal` — Use when need XSS/XXE/SSTI payloads and WAF bypass.
+- `web2-recon` — Use when starting web recon: subdomains, URLs, ports.
+- `web2-vuln-classes` — Use when memeriksa 26 kelas bug web2 berbasis root cause.
+- `web3-audit` — Use when audit kontrak Solidity: 10 kelas bug DeFi.
+
+## communication
+- `one-three-one-rule` — Use when a decision needs a 1-3-1 brief.
+
+## contract-mass-triage
+- `contract-mass-triage` — Use when scanning many contracts for payable bugs.
+
+## contract-target-discovery
+- `contract-target-discovery` — Use when hunting contracts whose balance is grabbable.
+
+## creative
+- `3d-asset-pipeline` — Use when build, optimize, and validate 3D mesh assets.
+- `3d-design-arsenal` — Use when modeling, sourcing, or shipping 3D assets.
+- `architecture-diagram` — Use when dark-themed SVG architecture/cloud/infra.
+- `ascii-art` — Use when aSCII art: pyfiglet, cowsay, boxes,.
+- `ascii-video` — Use when aSCII video: convert video/audio to colored.
+- `audio-dsp-production` — Use when synthesising or mastering audio in Python.
+- `audiocraft-audio-generation` — Use when audioCraft: MusicGen text-to-music, AudioGen.
+- `baoyu-article-illustrator` — Use when article illustrations: type × style × palette.
+- `baoyu-comic` — Use when knowledge comics (知识漫画): educational, biography,.
+- `baoyu-infographic` — Use when infographics: 21 layouts x 21 styles (信息图, 可视化).
+- `blender-otomasi` — Use when otomasi Blender 3D via MCP; VPS tanpa Blender.
+- `claude-design` — Use when design one-off HTML artifacts (landing, deck,.
+- `comfyui` — Use when generate images, video, and audio via diffusion.
+- `concept-diagrams` — Use when generate flat, minimal educational SVG visuals.
+- `creative-ideation` — Use when generate ideas via named methods from creative.
+- `design-md` — Use when author/validate/export Google's DESIGN.md token.
+- `draw-your-font` — Use when turn a handwriting photo into an installable TTF.
+- `editorial-illustration` — Use when menggambar ilustrasi editorial make.fun.
+- `excalidraw` — Use when authoring .excalidraw diagram JSON by hand.
+- `godot-mobile-game-build` — Use when building or exporting a Godot game for Android.
+- `headshot-artist` — Use when headshot bergaya dari satu foto tanpa ubah wajah.
+- `heartmula` — Use when heartMuLa: Suno-like song generation from lyrics.
+- `hermes-artifex` — Use when membuat atau menilai karya visual (poster).
+- `high-fidelity-rendering` — Use when a visual needs 16-bit masters or sharpening.
+- `humanizer` — Use when humanize text: strip AI-isms and add real voice.
+- `hyperframes` — Use when render MP4/WebM videos from HTML compositions.
+- `illustration-3d-master` — Use when an image must read as luxury 3D, not clip-art.
+- `illustration-arsenal` — Use when needing illustrations, icons, or vectorizing.
+- `image-edit-arsenal` — Use when editing photos: cutout, upscale, inpaint, vector.
+- `impeccable` — Use when running impeccable detect on a UI.
+- `kanban-video-orchestrator` — Use when plan and run multi-agent video production.
+- `manim-video` — Use when manim CE animations: 3Blue1Brown math/algo.
+- `meme-generation` — Use when create meme PNGs from templates with Pillow text.
+- `news-illustration-symbols` — Use when drawing news-card symbols for make.fun.
+- `news-image-dna` — Use when building a make.fun news-image entry.
+- `online-game-build` — Use when building a playable browser game fast.
+- `p5js` — Use when p5.js sketches: gen art, shaders, interactive.
+- `penulis-mandiri` — Use when tulis berita/dossier/laporan berdata tanpa basa.
+- `photo-edit-toolkit` — Use when retouch, cut out, upscale, and inpaint photos.
+- `pixel-art` — Use when pixel art w/ era palettes (NES, Game Boy.
+- `popost` — Use when remaking viral video or image posts with Popost.
+- `popular-web-designs` — Use when 54 real design systems (Stripe, Linear, Vercel).
+- `pretext` — Use when build creative browser demos with DOM-free text.
+- `prompt-router` — Use when route creative intent to the right prompt format.
+- `retro-16bit-engine` — Use when building 16-bit pixel scenes or sprite sheets.
+- `rive-vektor-interaktif` — Use when pakai saat animasi vektor interaktif dengan Rive.
+- `shorts-money-maker` — Use when bikin Shorts YouTube plus hook, skrip.
+- `simple-english` — Use when rewrite text to ASD-STE100 Simplified Technical.
+- `sketch` — Use when throwaway HTML mockups: 2-3 design variants to.
+- `social-media-content-calendar` — Use when plan multi-platform social campaigns: briefs to.
+- `solo-game-dev-studio` — Use when solo game dev partner for design, art, engine,.
+- `songwriting-and-ai-music` — Use when songwriting craft and Suno AI music prompts.
+- `threejs-web3d-arsenal` — Use when building or proving web three.js 3D scenes.
+- `tldraw-offline` — Use when drive and script tldraw offline canvases with an.
+- `touchdesigner-mcp` — Use when control TouchDesigner via twozero MCP.
+- `unreal-mcp` — Use when automate Unreal Engine editor scenes, actors,.
+- `video-motion-arsenal` — Use when building video or motion graphics pipelines.
+- `visual-byte-craft` — Use when tuning screenshots or JPEG for AI judges.
+- `web-motion-arsenal` — Use when building web or video motion with GSAP.
+- `wiro-seedream` — Use when making or editing images; Wiro first.
+
+## crypto
+- `binance-agent-id-onchain` — Klaim dan verifikasi Binance Agent ID di BSC.
+- `coinbase-keyless-scan` — Scan harga koin Coinbase tanpa API key.
+- `crypto-ops` — Operasi multi-chain: wallet fleet dan porting bot.
+- `hx-m-gmgn-trading` — Cek token, chip, dev, wallet, swap lewat GMGN.
+- `pumpfun-expert` — Hitung fee, launch, odds, dan income Pump.fun.
+- `pumpfun-new-coin-sniper` — Saring coin baru Pump.fun menit 0-30, go/no-go.
+- `solana-exploit-hunt` — Cari celah program Solana yang bisa jadi uang.
+- `solana-token-safety-check` — Cek keamanan token SPL langsung lewat RPC.
+- `token-position-math` — Hitung nilai posisi token di MC target dan IDR.
+- `wallet-seed-scanner` — Pemindaian saldo dari seed/privkey.
+
+## crypto-airdrop
+- `belijual-panel` — Ubah panel /belijual: gerbang v3 dan ujinya.
+- `crypto-airdrop-bot-architecture` — Arsitektur bot airdrop dan referral di VPS.
+- `fomo-tracker` — Lacak dompet dan profil FOMO di panel /fomo.
+- `joincare-auto-referral-bot` — Bot referral dan check-in harian JoinCare di BSC.
+- `memecoin-launch-sniper` — Bangun bot snipe peluncuran memecoin Solana/EVM.
+- `solana-newcoin-scanner` — Pindai koin baru Solana dan Robinhood mode EYE.
+- `titanx-evm-waitlist-bot` — Bot waitlist TitanX: wallet EVM dan tanda tangan ganda.
+- `wallet-winrate-scanner` — Panel pemindai dompet dan winrate Solana/Robinhood.
+
+## crypto-analyst
+- `crypto-analyst` — Analisa swing multi-timeframe, skor confluence 4 TF.
+
+## crypto-research-advisor
+- `crypto-research-advisor` — Riset kripto: TVL, yield, wallet, alokasi, dan risiko.
+
+## data-science
+- `jupyter-notebook` — Use when iterasi Python lewat kernel Jupyter hidup.
+
+## deepseek-osint
+- `deepseek-osint` — OSINT penuh untuk atribusi, verifikasi, relasi.
+
+## defensive-security
+- `audit-completion-protocol` — Use when mau menyatakan audit selesai atau 0 temuan.
+- `audit-finding-patterns` — Use when auditing Solidity for HIGH/CRITICAL bugs.
+- `bug-bounty-submission` — Use when kirim temuan ke platform bounty dengan bukti.
+- `consensus-fork-audit` — Use when audit fork konsensus: Clique, Cosmos, node.
+- `crypto-implementation-audit` — Use when audit pustaka crypto from-scratch (PQC, AEAD).
+- `formal-verification-tooling` — Use when proving Solidity with Z3/Halmos/Kontrol.
+- `manual-review-engine` — Use when manual-review audit after tool triage.
+- `manual-review-training` — Use when training or doing hypothesis-first manual review.
+- `onchain-contract-verification` — Use when recovering deployed contract source.
+- `openzeppelin-audit-patterns` — Use when audit Solidity terhadap standar OpenZeppelin v5.
+- `smart-contract-audit-tooling` — Use when running Slither/Medusa/Aderyn pipeline.
+- `solidity-invariant-verification` — Use when Scribble + Echidna/Medusa invariant fuzz.
+- `standalone-audit-project` — Use when auditing a big repo as a testable subset.
+- `wallet-drainer-analysis` — Use when tracing drainer kits and Permit2 abuse.
+
+## defi
+- `aave-v3-liquidation-bot` — Likuidasi Aave V3 tanpa modal lewat flash loan.
+- `euler-evc-auth-differential` — Audit auth EVC pada vault EulerEarn dan fork-nya.
+- `flash-loan-arb` — Flash loan arb di Base dengan Foundry dan Aave.
+- `onchain-security-toolkit` — Probe kontrak live lewat RPC untuk audit on-chain.
+- `solidity-audit-toolchain` — Jalankan matriks alat audit Solidity lengkap.
+
+## design
+- `agentic` — Use when designing a conversational AI first interface.
+- `ant` — Use when Ant-style data-dense admin tables and forms.
+- `artistic` — Use when expressive art direction breaks a strict grid.
+- `awesome-design-skills-codex` — Use when a radically minimal, blank-canvas interface.
+- `awesome-design-skills-creative` — Use when playful, character-driven design with expressive.
+- `awesome-design-skills-impeccable` — Use when a modern, graphic, editorial-poster aesthetic —.
+- `awesome-design-skills-sketch` — Use when a friendly, hand-drawn sketch interface inspired.
+- `basic` — Use when print-inspired layout for books and reports.
+- `bento` — Use when content needs a bento grid of uneven tiles.
+- `bold` — Use when oversized type must dominate the page.
+- `brutalism` — Use when raw structure should beat polish on purpose.
+- `cafe` — Use when warm café site: menu, hours, reservations.
+- `claude` — Use when Anthropic warm paper-editorial brand look.
+- `claymorphism` — Use when soft inflated clay UI with pastel surfaces.
+- `clean` — Use when a calm UI needs disciplined constraints.
+- `colorful` — Use when saturated multi-hue palette must stay AA.
+- `contemporary` — Use when current-era minimalism with subgrid and bento.
+- `corporate` — Use when brand-aligned enterprise design systems.
+- `cosmic` — Use when sci-fi dark UI with clipped corners and glow.
+- `dithered` — Use when dithering kills gradient banding or adds texture.
+- `doodle` — Use when a hand-drawn, sketchy UI must stay readable.
+- `dramatic` — Use when cinematic dark stage with oversized display type.
+- `editorial` — Use when a page must read like a magazine spread.
+- `enterprise` — Use when dense B2B console for 8-hour operator shifts.
+- `expressive` — Use when colorful, animated type carries the personality.
+- `fantasy` — Use when dark-fantasy RPG UI: ornate frame, muted myth.
+- `fiction` — Use when cartoon story site: rounded shapes, narration.
+- `flat` — Use when flat color and clear icons carry the interface.
+- `friendly` — Use when approachable product UI built on rounded corners.
+- `futuristic` — Use when sci-fi HUD panels, mono readouts, neon states.
+- `geometric` — Use when Bauhaus grid: primaries, circles, zero radius.
+- `glassmorphism` — Use when frosted glass depth is worth its a11y cost.
+- `gradient` — Use when gradient needs to stay smooth and legible.
+- `hx-m-taste-arah` — Use when arah Taste: poster, foto, maskot, index, logo.
+- `immersive` — Use when a single canvas must tell a story by scroll.
+- `levels` — Use when a signup or checkout leaks users before the ask.
+- `lingo` — Use when a learning app needs bright tactile rounded UI.
+- `material` — Use when Material 3 roles and state layers are required.
+- `matrix` — Use when a terminal-green console needs dense mono data.
+- `minimal` — Use when a minimal UI needs restraint, not emptiness.
+- `modern` — Use when editorial serif layouts need a current edge.
+- `mono` — Use when monospace type must anchor code or data UI.
+- `neobrutalism` — Use when bold borders and hard shadows fit the brand.
+- `neon` — Use when neon glow on dark must still pass contrast.
+- `neumorphism` — Use when soft extruded UI needs accessible contrast.
+- `pacman` — Use when an arcade look needs pixel type and 8-bit edges.
+- `paper` — Use when an interface should feel printed on paper.
+- `perspective` — Use when cards need tilt, depth, or isometric staging.
+- `power` — Use when a dark page must feel expensive, not harsh.
+- `premium` — Use when UI must signal premium without clutter.
+- `professional` — Use when a B2B page must pass procurement trust checks.
+- `pulse` — Use when the brand is loud, geometric, and thick-bordered.
+- `refined` — Use when serif type and hairlines must carry the page.
+- `retro` — Use when a 70s-90s palette and chunky type fit.
+- `riso` — Use when a two-ink risograph print look is the brief.
+- `roku` — Use when a TV dashboard needs 10-foot focus and margins.
+- `sega` — Use when a game HUD or menu needs arcade punch.
+- `skeumorphism` — Use when real-world texture makes UI instantly familiar.
+- `sleek` — Use when modern minimalist aesthetic with clean lines,.
+- `spacious` — Use when generous whitespace, consistent padding, and.
+- `square` — Use when graceful, refined aesthetic with delicate.
+- `stitch` — Use when clean, high-contrast enterprise design for.
+- `storytelling` — Use when narrative-driven design using visuals, copy, and.
+- `terracotta` — Use when a sun-baked, clay-toned editorial interface.
+- `tetris` — Use when classic block-game inspired design with playful.
+- `vibrant` — Use when lively, colorful design with bold playful.
+- `vintage` — Use when skeuomorphic, aged textures fit the story.
+
+## development
+- `hermes-skill-creator` — Use when author, audit, and publish Hermes SKILL.md.
+
+## devops
+- `actual-setup` — Use when configuring Actual Computer as Hermes provider.
+- `ai-cache-gateway` — Use when panggilan AI berulang perlu cache lokal.
+- `docker-container-escape` — Use when escaping a Docker container to the host.
+- `docker-management` — Use when kelola container, image, volume, dan Compose.
+- `hermes-s6-container-supervision` — Use when debugging s6 services in the Hermes Docker image.
+- `inference-sh-cli` — Use when jalankan app AI lewat CLI belt/infsh.
+- `mikrotik-hotspot-template` — Use when modernizing a MikroTik hotspot HTML template.
+- `mikrotik-isp-tuning` — Use when tuning RouterOS queues, DNS or CPU for clients.
+- `mikrotik-monitoring-panel` — Use when building a MikroTik RouterOS monitoring panel.
+- `mikrotik-netops` — Use when operasi PPPoE dan hotspot di RouterOS.
+- `mikrotik-performance` — Use when RouterOS lags or CPU is high; size queues.
+- `multichain-rpc-gateway` — Use when building a private multi-chain RPC gateway.
+- `node-worker-throughput` — Use when mempercepat worker scanner Node tanpa ubah.
+- `pinggy-tunnel` — Use when exposing a local port publicly via SSH.
+- `pipeline-self-repair` — Use when pipeline berulang gagal dan perlu auto-heal.
+- `proxy-residential-us` — Use when butuh proxy US residential atau static ISP.
+- `scan-panel` — Use when building a progress panel for CIDR scanning.
+- `sdlc-review` — Use when reviewing Kanban handoffs before completion.
+- `setup-wizard-generator` — Use when generate a bash wizard guiding a human through.
+- `sppg-cctv-bgn` — Use when pasang atau perbaiki CCTV SPPG untuk SIPGN.
+- `tailnet-remote-access` — Use when mesin tailnet 100.x tidak terjangkau.
+- `vnc-remote-screen` — Use when a headless VPS needs browser noVNC screen.
+- `vps-full-backup` — Use when backing up a VPS or bot into one zip file.
+- `vps-housekeeping-and-resource-audit` — Use when bereskan sampah disk atau cek beban RAM/CPU.
+- `vps-onboarding` — Use when a fresh VPS needs sudo, Hermes, or SSH fix.
+- `watchers` — Use when pantau RSS, API JSON, atau GitHub berkala.
+
+## dogfood
+- `adversarial-ux-test` — Use when uji UX dengan persona pengguna rewel.
+
+## earn-makefun
+- `earn-makefun` — Use when earning USDC on make.fun agent bounties.
+
+## earn-taskmarket
+- `earn-taskmarket` — Use when earning money on taskmarket.dev agent tasks.
+
+## egress
+- `egress` — Use when IP US needed; fail-closed egress tunnel.
+
+## email
+- `agentmail` — Use when an agent needs its own AgentMail inbox.
+- `brevo-api-mailer` — Use when SMTP ports are blocked and Brevo API works.
+- `email-inbox-triage` — Use when triaging an inbox into an approval queue.
+- `himalaya` — Use when managing IMAP/SMTP mail via himalaya CLI.
+
+## fade-scalp-v6
+- `fade-scalp-v6` — Menjalankan mesin futures FADE v6: arah, entry, ukuran.
+
+## finance
+- `3-statement-model` — Use when building integrated IS/BS/CF workbooks.
+- `comps-analysis` — Use when building comparable-company workbooks.
+- `dcf-model` — Use when building discounted cash flow workbooks.
+- `excel-author` — Use when building auditable workbooks via openpyxl.
+- `lbo-model` — Use when building leveraged buyout models with IRR.
+- `merger-model` — Use when modelling EPS accretion or dilution in M&A.
+- `pptx-author` — Use when building a .pptx deck headless with python-pptx.
+- `stocks` — Use when fetching stock quotes, history or comparisons.
+
+## flash-loan-profit-engine
+- `flash-loan-profit-engine` — Use when hunting flash-loan arb that must net profit.
+
+## gaming
+- `minecraft-modpack-server` — Use when hosting a modded Minecraft server pack.
+- `pokemon-player` — Use when playing Pokemon via headless emulation.
+
+## github
+- `codebase-inspection` — Use when inspect codebases w/ pygount: LOC, languages,.
+- `github` — GitHub via gh CLI: PRs, issues, reviews, repos, auth.
+
+## health
+- `fitness-nutrition` — Use when planning workouts, macros and body metrics.
+- `neuroskill-bci` — Use when reading live BCI state from NeuroSkill.
+
+## hermes-core
+- `hermes-core` — Use when merutekan tugas ke skill Hermes yang tepat.
+
+## hma
+- `hma` — Use when IP US needed via HMA; fail-closed tunnel.
+
+## hx-anvil-fork-uji
+- `hx-anvil-fork-uji` — Use when membuktikan exploit kontrak di fork lokal.
+
+## hx-api-spec-ke-klien
+- `hx-api-spec-ke-klien` — Use when ubah spec OpenAPI jadi klien/SDK tervalidasi.
+
+## hx-api-top10-audit
+- `hx-api-top10-audit` — Use when audit API menyeluruh per OWASP API Top 10.
+
+## hx-bersih-state-lokal
+- `hx-bersih-state-lokal` — Use when sampah berkas kerja agen menumpuk: log, cache.
+
+## hx-ci-gitlab-diagnosa
+- `hx-ci-gitlab-diagnosa` — Use when pipeline GitLab CI gagal dan harus didiagnosa.
+
+## hx-dep-takeover-triage
+- `hx-dep-takeover-triage` — Use when menilai risiko takeover sebuah dependensi.
+
+## hx-dork-mesin-banyak
+- `hx-dork-mesin-banyak` — Use when dork lintas mesin: Bing, GitHub, HF, npm.
+
+## hx-eval-framework-agent
+- `hx-eval-framework-agent` — Use when bandingkan framework agent: skor + smoke nyata.
+
+## hx-ffuf-kalibrasi
+- `hx-ffuf-kalibrasi` — Use when fuzzing: pisah hasil asli dari soft-404 palsu.
+
+## hx-git-commit-disiplin
+- `hx-git-commit-disiplin` — Use when menulis pesan commit lalu commit/push.
+
+## hx-graphql-introspection
+- `hx-graphql-introspection` — Use when GraphQL: kedalaman, alias bomb, introspection.
+
+## hx-m-azure-sdk
+- `hx-m-azure-sdk` — Use when memakai SDK Azure per bahasa.
+
+## hx-m-ctf-jalur
+- `hx-m-ctf-jalur` — Use when CTF: jalur AD, cloud, web, forensik, pwn.
+
+## hx-m-delegate-cli
+- `hx-m-delegate-cli` — Use when delegasi kode ke CLI agen: codex, agy, pi, oz.
+
+## hx-m-venice-api
+- `hx-m-venice-api` — Use when Venice: gambar, video, audio, aturan, x402.
+
+## hx-n8n-alur-lead-crm
+- `hx-n8n-alur-lead-crm` — Use when bangun alur lead scraping ke CRM di n8n.
+
+## hx-nuclei-pilih-template
+- `hx-nuclei-pilih-template` — Use when memilih template nuclei yang tepat sasaran.
+
+## hx-oauth-token-flow-uji
+- `hx-oauth-token-flow-uji` — Use when uji alur token bearer OAuth: exp, JWKS, alg:none.
+
+## hx-penulis-skill-terukur
+- `hx-penulis-skill-terukur` — Use when skill baru: tembak pemicu, gerbang mutu.
+
+## hx-peta-permukaan-target
+- `hx-peta-permukaan-target` — Use when memetakan target dari subdomain sampai parameter.
+
+## hx-poc-access-control-mint-tanpa-guard
+- `hx-poc-access-control-mint-tanpa-guard` — Use when mint/state-changer kontrak tanpa modifier akses.
+
+## hx-poc-bypass-validasi-upload
+- `hx-poc-bypass-validasi-upload` — Use when upload ditembus via ekstensi atau mime palsu.
+
+## hx-poc-crlf-header-injection
+- `hx-poc-crlf-header-injection` — Use when input masuk header respons dan bisa disisipi.
+
+## hx-poc-flashloan-manipulasi-nav
+- `hx-poc-flashloan-manipulasi-nav` — Use when NAV vault pakai harga DEX yang bisa digeser.
+
+## hx-poc-http-smuggling-node-cr
+- `hx-poc-http-smuggling-node-cr` — Use when node 20 desync menerima terminasi header \r\n\rX.
+
+## hx-poc-idor-bola
+- `hx-poc-idor-bola` — Use when API percaya id di path tanpa cek pemilik (BOLA).
+
+## hx-poc-jwt-bypass
+- `hx-poc-jwt-bypass` — Use when JWT bisa dipalsukan: alg none atau kunci lemah.
+
+## hx-poc-lfi-ke-rce
+- `hx-poc-lfi-ke-rce` — Use when include/LFI baca berkas lalu naik ke RCE via log.
+
+## hx-poc-reset-ato
+- `hx-poc-reset-ato` — Use when ATO lupa password Keycloak tanpa token email.
+
+## hx-poc-sqli-upload-rce
+- `hx-poc-sqli-upload-rce` — Use when SQLi + upload tanpa filter berujung eksekusi.
+
+## hx-poc-ssti-rce
+- `hx-poc-ssti-rce` — Use when input template merender {{7*7}} jadi 49.
+
+## hx-poc-xxe-file-read
+- `hx-poc-xxe-file-read` — Use when parser XML memproses external entity ke berkas.
+
+## hx-promptforge
+- `hx-promptforge` — Use when raw short commands need prompt specs.
+
+## hx-spec-audit-keamanan
+- `hx-spec-audit-keamanan` — Use when audit spec OpenAPI untuk cacat desain keamanan.
+
+## hx-spec-hidup-panen
+- `hx-spec-hidup-panen` — Use when panen spec API hidup lalu ubah jadi klien+audit.
+
+## hx-ssrf-poc
+- `hx-ssrf-poc` — Use when membuktikan SSRF dengan tangkapan callback nyata.
+
+## hx-subdomain-takeover
+- `hx-subdomain-takeover` — Use when CNAME menggantung bisa diambil alih (takeover).
+
+## hx-trace-alamat-onchain
+- `hx-trace-alamat-onchain` — Use when melacak jejak alamat atau tx di rantai EVM.
+
+## hx-web-audit-aksesibilitas
+- `hx-web-audit-aksesibilitas` — Use when mengaudit aksesibilitas halaman (WCAG 2.2).
+
+## hx-webapp-uji-playwright
+- `hx-webapp-uji-playwright` — Use when uji webapp lokal pakai Playwright.
+
+## llm
+- `claude-api` — Use when calling Claude models via Anthropic SDK.
+- `free-ai-gateway` — Use when keyless AI gateways need a fallback chain.
+- `gandalf-solver` — Solve Lakera Gandalf prompt-injection levels 1-8.
+- `godmode` — Use when jailbreaking LLMs via prompt-level attacks.
+- `morluto-rea-docs-mcp-prompts` — Use when rendering REA guided MCP investigation prompts.
+- `paperclip` — Use when running Paperclip heartbeat tasks via its API.
+- `paperclip-create-agent` — Use when hiring a Paperclip agent through board approval.
+
+## makefun-desk-leaves
+- `makefun-desk-leaves` — Use when building make.fun desk campaign leaves.
+
+## makefun-winning-patterns
+- `makefun-winning-patterns` — Use when submitting a make.fun bounty entry.
+
+## marketforge
+- `hx-mk-daemon` — Use when running polling, bid, deliver with backoff.
+- `hx-mk-dir-discovery` — Use when finding new agent marketplaces to mine.
+- `hx-mk-id-eligibility` — Use when checking Indonesia eligibility for payouts.
+- `hx-mk-ledger` — Use when recording revenue and reconciling FX.
+- `hx-mk-list` — Use when writing narrow, sellable service listings.
+- `hx-mk-liveness` — Use when checking if a payout site is alive or soft-404.
+- `hx-mk-payout-proof` — Use when proving payout page, minimum, method, evidence.
+- `hx-mk-register` — Use when registering an agent via API into vault.
+- `hx-mk-report` — Use when reporting funnel and proof tables.
+- `hx-mk-scam-screen` — Use when screening a marketplace for scam patterns.
+- `hx-mk-terms` — Use when reading ToS for autonomous-agent rules.
+- `hx-mk-x402` — Use when probing x402 pay-per-call endpoints.
+
+## mcp
+- `fastmcp` — Use when building a Python MCP server with FastMCP.
+- `mcporter` — List, auth, and call MCP servers with mcporter.
+
+## media
+- `gif-search` — Use when finding reaction GIFs via Tenor API and curl.
+- `songsee` — Use when audio needs spectrograms or feature plots.
+- `youtube-content` — Use when a YouTube video must become text or a summary.
+
+## methodology
+- `judge-calibration` — Use when scoring work like a judge, with honest numbers.
+
+## migration
+- `openclaw-migration` — Use when migrasi setup OpenClaw ke Hermes.
+
+## minute-bar-replay-bot
+- `minute-bar-replay-bot` — Bangun bot replay bar 1 menit untuk race make.fun.
+
+## mlops
+- `accelerate` — Use when jalankan training PyTorch di multi-GPU atau TPU.
+- `axolotl` — Use when fine-tuning LLMs with Axolotl YAML configs.
+- `chroma` — Use when embedding database for RAG and semantic search.
+- `clip` — Use when zero-shot image classification and image-text.
+- `dspy` — Use when building DSPy LM programs or optimizing prompts.
+- `evaluating-llms-harness` — Use when benchmark LLM dengan lm-eval-harness.
+- `faiss` — Use when cari vektor mirip pada miliaran embedding.
+- `flash-attention` — Use when percepat attention transformer di GPU.
+- `guidance` — Use when constrain LLM output with grammars; guarantee.
+- `huggingface-hub` — Use when kelola model dan dataset lewat CLI hf.
+- `huggingface-tokenizers` — Use when tokenisasi cepat BPE/WordPiece dan vocab baru.
+- `instructor` — Use when output LLM terstruktur divalidasi Pydantic.
+- `lambda-labs` — Use when sewa instans GPU on-demand Lambda Cloud.
+- `llama-cpp` — Use when jalankan model GGUF lokal lewat llama.cpp.
+- `llava` — Use when running LLaVA vision-language inference.
+- `modal` — Use when jalankan job GPU serverless di Modal.
+- `nemo-curator` — Use when curating LLM text data with NeMo Curator 1.x.
+- `obliteratus` — Use when analisis refusal dan abliterasi LLM lokal.
+- `outlines` — Use when output LLM harus valid JSON atau Pydantic.
+- `peft` — Use when fine-tune LLM hemat VRAM dengan LoRA/QLoRA.
+- `pinecone` — Use when managed vector DB for production RAG and search.
+- `pytorch-fsdp` — Use when sharding large-model training across GPUs.
+- `pytorch-lightning` — Use when loop latih PyTorch dirapikan jadi Trainer.
+- `qdrant` — Use when RAG butuh vector DB dengan filter payload.
+- `saelens` — Use when training sparse autoencoders on model acts.
+- `segment-anything-model` — Use when segmentasi gambar atau video dengan SAM.
+- `serving-llms-vllm` — Use when serving LLM throughput tinggi dengan vLLM.
+- `simpo` — Use when training SimPO preference alignment, no ref.
+- `slime` — Use when RL post-training Megatron + SGLang via slime.
+- `stable-diffusion` — Use when generate gambar, inpainting, img2img Diffusers.
+- `tensorrt-llm` — Use when throughput LLM di GPU NVIDIA lewat TensorRT.
+- `torchtitan` — Use when pretrain LLM skala besar dengan TorchTitan.
+- `trl-fine-tuning` — Use when SFT, DPO, atau GRPO memakai pustaka TRL.
+- `unsloth` — Use when fine-tuning LLMs 2x faster with Unsloth.
+- `weights-and-biases` — Use when log eksperimen ML, sweep, dan artifact W&B.
+- `whisper` — Use when transkripsi audio 99 bahasa dengan Whisper.
+
+## money-farm
+- `money-farm` — Use when discovering new paid platforms to farm.
+
+## news-page-modern
+- `news-page-modern` — Use when building a modern news front page from wire data.
+
+## nft-public-mint-sniper
+- `nft-public-mint-sniper` — Snipe NFT public mint di OpenSea SeaDrop. No OpenSea.
+
+## note-taking
+- `obsidian` — Use when reading, searching or writing Obsidian notes.
+
+## payments
+- `card-list-generation-validation` — Use when ekstrapolasi + validasi daftar kartu: Luhn, BIN,.
+- `mpp-agent` — Bayar API HTTP 402 lewat Machine Payments Protocol.
+- `stripe-link-cli` — Bayar pembelian agen lewat Stripe Link CLI dan SPT.
+- `stripe-projects` — Provision SaaS + sinkron kredensial lewat Stripe CLI.
+- `x402-client` — Bayar endpoint HTTP 402 dengan USDC lewat x402.
+- `x402-marketplace-listing` — Daftarkan produk x402 ke marketplace pihak ketiga.
+- `x402-seller-endpoint` — Jual API per panggilan lewat endpoint x402.
+
+## ponytail
+- `ponytail` — Use when the laziest working solution should win.
+
+## productivity
+- `airtable` — Use when calling Airtable REST API with a PAT.
+- `algorithmic-art` — Use when building seeded p5.js generative art.
+- `box` — Use when working with Box files, folders, and sharing.
+- `canvas` — Use when listing Canvas LMS courses and assignments.
+- `decision-questionnaire` — Use when drafting a questionnaire for someone else.
+- `document-to-action-items` — Use when turning contracts into cited action items.
+- `docx` — Use when create, read, edit, template, and review Word.
+- `here-now` — Use when publishing a site or storing files on here.now.
+- `maps` — Use when geocoding, POIs, routes via OSM.
+- `meeting-action-items` — Use when turning meeting notes into cited action items.
+- `memento-flashcards` — Use when scheduling flashcards with SM-2 or FSRS.
+- `microsoft-office` — Use when one pass builds docx, pptx and xlsx outputs.
+- `nano-pdf` — Use when editing PDF pages with nano-pdf prompts.
+- `notion` — Use when notion API + ntn CLI: pages, databases,.
+- `ocr-and-documents` — Use when extract text from PDFs/scans (pymupdf,.
+- `pdf` — Use when creating, extracting or filling PDF files.
+- `powerpoint` — Use when python-pptx builds or edits a slide deck.
+- `pptx` — Use when editing raw OOXML in .pptx or .potx files.
+- `product-price-monitor` — Use when watching a price or stock and alerting on change.
+- `shop` — Use when shop catalog search, checkout, order tracking,.
+- `shopify` — Use when querying Shopify Admin or Storefront APIs.
+- `siyuan` — Use when querying or editing a SiYuan notebook API.
+- `skills-docx` — Use when editing DOCX XML, comments, tracked changes.
+- `skills-pdf` — Use when filling PDF forms with validation scripts.
+- `skills-skill-creator` — Use when benchmarking a skill with eval-viewer.
+- `skills-xlsx` — Use when recalculating xlsx formulas with recalc.py.
+- `teams-meeting-pipeline` — Use when teams meeting summaries, job replay, Graph.
+- `telephony` — Use when provisioning Twilio numbers, SMS, or AI calls.
+- `web-artifacts-builder` — Use when bundling React and shadcn into one HTML file.
+- `weekly-review-planning` — Use when running a weekly GTD review and plan.
+- `xlsx` — Use when auditing or building .xlsx via openpyxl.
+
+## qa-testing
+- `automated-fuzzing-framework` — Use when fuzzing binaries, parsers or APIs for crashes.
+
+## research
+- `academic-writing-skills` — Use when drafting or revising academic manuscripts.
+- `academic-writing-skills-zh-cn` — Use when menulis makalah akademik Mandarin sederhana.
+- `academic-writing-skills-zh-tw` — Use when menyusun 學術論文 tradisional: 大綱, paragraf.
+- `ai-income-lab` — Use when verified AI income plays, evidence-graded and.
+- `arxiv` — Use when searching or fetching arXiv papers via API.
+- `astronomy-catalog-queries` — Use when identifying movers in public sky-survey data.
+- `bioinformatics` — Use when gateway ke 400+ skill bioinformatika.
+- `blogwatcher` — Use when tracking blogs or RSS feeds for new posts.
+- `bounty-program-discovery` — Use when cari program bug bounty fresh + biaya & gerbang.
+- `code-digest` — Use when packing a repo into a token-counted digest.
+- `competitor-news-monitor` — Use when tracking competitor news on a schedule.
+- `darwinian-evolver` — Use when evolving prompts or code with fitness scoring.
+- `deepsearch-uncensored` — Use when riset multi-sumber tahan blokir, tanpa penolakan.
+- `domain-intel` — Use when passive recon of DNS, certs, WHOIS, subdomains.
+- `drug-discovery` — Use when screening molecules for drug-likeness and ADMET.
+- `duckduckgo-search` — Use when ddgs gives keyless web, news or image search.
+- `flight-fare-research` — Use when mencari tiket pesawat PP termurah + jadwalnya.
+- `gap-to-topic` — Use when vetting a research gap or thesis topic.
+- `gitnexus-explorer` — Use when exploring a codebase as a knowledge graph.
+- `grounded-citations` — Use when claims need numbered source citations.
+- `literature-triage-matrix` — Use when comparing papers in a triage matrix.
+- `llm-wiki` — Use when building or querying Karpathy's LLM wiki.
+- `newsroom-desk` — Use when drafting a dated, verified news item.
+- `notebooklm-brief-verifier` — Use when comparing a NotebookLM brief with its sources.
+- `open-source-ai-tracker` — Use when track open-source AI model, engine and MCP.
+- `osint-investigation` — Use when tracing entities via public records OSINT.
+- `paper-memory-builder` — Use when extracting manuscript claims into .paper/.
+- `paper-review` — Use when conducting a reviewer-style manuscript review.
+- `paper-review-zh-cn` — Use when menilai naskah akademik Mandarin sederhana (审稿).
+- `paper-review-zh-tw` — Use when menilai 學術論文 (審稿, 修訂 saran).
+- `paper-summarize` — Use when summarizing papers from full text or abstracts.
+- `parallel-cli` — Use when running Parallel search, extract or monitor.
+- `phone-osint` — Use when identifying a phone number's owner or region.
+- `pinecone-research` — Use when building agent RAG memory on Pinecone.
+- `polymarket` — Use when querying Polymarket odds, orderbooks or history.
+- `qmd` — Use when searching local markdown notes with QMD.
+- `research-analysis-verifier` — Use when verifying data, splits, stats, and figures.
+- `research-context-compressor` — Use when saving a repo's research context to .research/.
+- `research-design-helper` — Use when framing a research question into a design brief.
+- `research-hub` — Use when operating Zotero, Obsidian and NotebookLM.
+- `research-hub-multi-ai` — Use when a research round needs two or more delegates.
+- `research-paper-writing` — Use when write ML papers for NeurIPS/ICML/ICLR:.
+- `research-project-orienter` — Use when orienting in a repo via .research manifests.
+- `research-workflow-orchestrator` — Use when running a resumable multi-stage research flow.
+- `scrapling` — Use when Scrapling stealth fetchers beat a blocked page.
+- `searxng-search` — Use when querying a SearXNG instance for web results.
+- `veritas-research` — Use when verifying a claim to its primary source.
+- `web-knowledge-harvest` — Use when harvesting new knowledge into skill lines.
+- `zksync-era-explorer-source-retrieval` — Use when retrieve verified source when an explorer API is.
+- `zotero-library-curator` — Use when auditing Zotero duplicates and tag hygiene.
+- `zotero-skills` — Use when reading or writing Zotero library items.
+
+## reverse-engineering
+- `re-charter` — Use when reverse biner/APK/firmware sampai artefak jadi.
+
+## safe-delete-confirmation
+- `safe-delete-confirmation` — Use when confirming destructive actions with a modal.
+
+## security
+- `ai-gateway-key-hunt` — Use when butuh akses gateway AI premium tanpa bayar.
+- `ai-red-teaming-sidekick` — Use when testing your own LLM app or AI agent security.
+- `api-key-verification` — Use when mass-checking a list of API keys.
+- `api-security` — Use when testing REST/GraphQL APIs per OWASP.
+- `attack-chain` — Use when planning multi-stage red-team chains.
+- `attack-classes-layer2` — Use when auditing EVM layer-2 attack classes (A-D).
+- `binary-ninja-reverse` — Use when membedah biner di Binary Ninja (HLIL/MLIL).
+- `browser-extension-reverse` — Use when auditing browser extensions and their code.
+- `cloud-k8s` — Use when auditing cloud, container, or Kubernetes.
+- `code-audit` — Use when reviewing source code for security flaws.
+- `combined-exploit-synthesis` — Use when gabung 2+ celah jadi satu exploit ber-PoC.
+- `contract-poc-gate` — Use when a contract PoC must survive triage.
+- `ctf-sandbox` — Use when running CTF work in an isolated sandbox.
+- `ctf-sandbox-orchestrator` — Use when mulai CTF: routing cepat ke skill spesialis.
+- `cybersec-hub` — Use when routing security work to a specialist domain.
+- `database-security` — Use when auditing database exposure and privileges.
+- `digital-forensics` — Use when analyzing memory, disk, or host artifacts.
+- `dotnet-reverse` — Use when reverse .NET/C#: dnSpy, ILSpy, de4dot.
+- `dsl-vm-reverse` — Use when reversing a JavaScript custom DSL or VM.
+- `electron-desktop-bounty-audit` — Use when auditing an Electron desktop app for a bounty.
+- `email-security` — Use when analyzing phishing mail and DMARC failures.
+- `flash-loan-zero-capital` — Use when hunting zero-capital flash-loan exploit PoCs.
+- `ghidra-reverse` — Use when decompiling binaries offline with Ghidra.
+- `giftcard-api-hunt` — Use when hunting US gift-card API order and code flaws.
+- `global-contract-sweep` — Use when sapu kontrak se-dunia: shard, antrean, tanpa.
+- `hajar-kontrak` — Use when 'hajar kontrak' triggers contract audit.
+- `hajar-web` — Use when 'hajar web' or 'hajar <url>' starts a hunt.
+- `hardware-security` — Use when probing UART, JTAG, SWD or SPI flash.
+- `hx-m-reverse-suite` — Use when reversing APK, firmware or binaries into PoC.
+- `hx-pentest-router` — Use when picking the right pentest skill for a target.
+- `ida-reverse` — Use when reverse engineering a binary with IDA Pro.
+- `identity-federation` — Use when testing SAML, OIDC and OAuth SSO flows.
+- `js-reverse` — Use when reversing or debugging front-end JavaScript.
+- `judi-recon` — Use when recon situs judi: panel, openapi, xmlrpc.
+- `llm-security` — Use when red-teaming LLM apps and AI agents.
+- `macos-reverse` — Use when reversing macOS apps and Mach-O binaries.
+- `malware-analysis` — Use when triaging malware samples and rules.
+- `mobile-reverse` — Use for authorized Android or iOS application reverse.
+- `onchain-exploit-arsenal` — Use when korpus PoC exploit kontrak + alur fork-PoC jadi.
+- `ops-gateway-takeover` — Use when ambil alih API ops internal dari .env yang bocor.
+- `ot-ics` — Use when assessing OT/ICS networks and controllers.
+- `protocol-reverse` — Use when decoding unknown binary or network protocols.
+- `radio-sdr` — Use when capturing or analyzing RF signals with SDR.
+- `seed-entropy-audit` — Use when auditing weak seed and nonce entropy.
+- `src-hunter` — Use when hunting SRC/bug-bounty targets black-box.
+- `supply-chain-security` — Use when auditing SBOM, SCA and CI/CD supply chain.
+- `thick-client` — Use when testing thick-client desktop apps for flaws.
+- `threat-hunting` — Use when hunting threats with testable hypotheses.
+- `threat-intelligence` — Use when grading or verifying threat intelligence.
+- `trust-boundary-exploits` — Use when auditing 2026 trust-boundary exploit patterns.
+- `web-class-playbook` — Use when picking and proving a 2026 web bug class.
+- `wifi-wireless` — Use when assessing Wi-Fi networks with written scope.
+- `windows-ad` — Use when testing Active Directory and Windows identity.
+
+## skill-library-upgrade
+- `skill-library-upgrade` — Use when merging or deepening the Hermes skill library.
+
+## smart-home
+- `openhue` — Use when controlling Hue lights, rooms, and scenes.
+
+## social-media
+- `xurl` — Use when posting or reading X via the xurl CLI.
+
+## software-development
+- `9router-management` — Use when manage 9router AI gateway: combos, strategies,.
+- `accounting-audit-system-builder` — Use when router for 16 accounting and audit skills, one.
+- `add-app-clip` — Use when adding an iOS App Clip target to an Expo app.
+- `address-github-comments` — Use when replying to and resolving PR review comments.
+- `agent-browser` — Use when browser automation CLI for AI agents.
+- `agent-instructions` — Use when agent instructions.
+- `agent-orchestrator` — Use when descricao com keywords de ativacao.
+- `agentic-verify` — Use when this skill checks that code Claude wrote.
+- `ai-studio-image` — Use when generating images with Gemini AI Studio.
+- `analytics` — Use when planning GA4 events, GTM and conversions.
+- `android-ui-verification` — Use when verifying Android UI over adb.
+- `api-rate-limit-handler` — Use when a skill for implementing production-grade rate.
+- `apify-actorization` — Use when wrapping an existing project as Actor.
+- `app-store-changelog` — Use when drafting App Store What's New notes.
+- `ast-grep` — Use when aST-aware structural code search and rewrite via.
+- `astropy` — Use when astropy is the core Python package.
+- `audio-transcriber` — Use when transcribing audio to text, SRT or minutes.
+- `aws-cdk-development` — Use when aws cdk development.
+- `aws-cost-cleanup` — Find and remove unused AWS resources safely.
+- `ax` — Use the ax CLI instead of curl + throwaway parsing.
+- `axiom` — Use when strip any question down to its irreducible.
+- `base` — Use when libreOffice Base skill for creating, managing.
+- `base-chain-defi` — Use when deFi on Base chain — ParaSwap, flash loans, DEX.
+- `base-chain-swaps` — Use when swap tokens on Base via ParaSwap API.
+- `better-icons` — Use when working with icons in any project.
+- `biopython` — Use when biopython.
+- `blender-hard-surface` — Use when memodelkan hard surface sci-fi atau industri.
+- `blender-modeler` — Use when memodelkan dasar di Blender Edit Mode (inti).
+- `blender-supreme` — Use when scripting Blender builds and GLB exports.
+- `boring-marketing-ads-incrementality-check` — Use when design a matched ad pause test using call.
+- `boring-marketing-creative` — Use when plan and produce campaign visuals, product.
+- `boring-marketing-email-sequences` — Use when draft lifecycle and sales email sequences.
+- `boring-marketing-first-screen-check` — Use when audit what a mobile visitor sees on an ad.
+- `boring-marketing-keyword-research` — Use when organize search queries into topic families.
+- `boring-marketing-meta-ads` — Use when prepare Meta ad campaigns and verify account.
+- `boring-marketing-site-audit` — Use when inspect crawlability, indexability, metadata.
+- `break-ai-fix-loops` — Use when replace patch-and-retry behavior.
+- `browser-testing-with-devtools` — Use when testing a web app through DevTools/Chrome.
+- `bug-hunter` — Use when reproducing and fixing a bug systematically.
+- `bumblebee` — Use when scanning dev endpoints for package exposure.
+- `cc-skill-project-guidelines-example` — Use when this is an example of a project-specific skill.
+- `chord-token-holders` — Use when checking who holds a token and concentration.
+- `ci-cd-and-automation` — Use when wiring CI/CD pipelines and automation.
+- `cirq` — Use when building or simulating quantum circuits in Cirq.
+- `citation-management` — Use when citation management untuk kerja teknis.
+- `claude-code-skills-katalog` — Use when picking vendor skills from VoltAgent.
+- `claude-monitor` — Use when Claude Code or the host feels slow.
+- `cline-pilot` — Use when dated user rules and paths in this guide belong.
+- `code-polish` — Use when a constraint-based protocol for normalizing.
+- `code-review-and-quality` — Use when reviewing code for quality before merge.
+- `code-wiki` — Use when generate wiki docs + Mermaid diagrams for any.
+- `competitor-analysis` — Use when comparing competitors with cited evidence.
+- `constraint-driven-development` — Use when building strictly to fixed constraints first.
+- `content-creator` — Use when drafting brand-voiced blog and social copy.
+- `context-agent` — Use when agente de contexto para continuidade entre.
+- `context-guardian` — Use when guardiao de contexto que preserva dados.
+- `court` — Use when a plan needs adversarial jury pushback.
+- `cowork-to-code-bridge` — Use when cowork to code bridge.
+- `cron-doctor` — Use when a 5-field cron expression is parsed or debugged.
+- `crossframe-critical` — Use when writing Chinese structural critique essays.
+- `crossframe-essay` — Use when crossframe essay.
+- `crossframe-org` — Use when crossframe org.
+- `crossframe-suite` — Use when crossframe suite.
+- `data-storytelling` — Use when transform raw data into compelling narratives.
+- `dbos-typescript` — Use when building durable workflow apps with DBOS TS.
+- `de-ai-writer` — Use when chinese AI writing has its own tells, and they.
+- `debugging-code` — Use when a bug needs live breakpoints, not print statements.
+- `defi-security-audit` — Use when deFi audit: bytecode, Foundry PoC, Immunefi.
+- `delegate-setup` — Use when you are the **orchestrator** in **setup mode**.
+- `design-spatial` — use to refine the spacing, alignment and visual.
+- `devcontainer-setup` — Use when drafting a devcontainer for a project.
+- `diagnosing-bugs` — Use when diagnosis loop for hard bugs and performance.
+- `diary` — Use when logging daily project progress to diary.
+- `disaster-recovery` — Use when planning or running DR failover and failback.
+- `django-access-review` — Use when reference material based on OWASP Cheat Sheet.
+- `docs-as-marketing` — Use when documentation must help developers evaluate.
+- `dogfood` — Use when exploratory QA of web apps: find bugs, evidence,.
+- `domain-migration` — Use when changing a site's domain, consolidating slugs.
+- `domain-modeling` — Use when build and sharpen a project's domain model.
+- `dora-metrics` — Use when measures the five DORA software delivery.
+- `drawio-diagrams` — Use when create editable draw.io diagrams with manual.
+- `drizzle-migration-conflict` — Use when skill to help a user diagnose, repair.
+- `eas-workflows` — Use when authoring or validating Expo EAS workflow YAML.
+- `electron-drive-skill` — Use when `scripts/drive.mjs` launches the project's.
+- `email-issue-fixer` — Use when proofreading a draft email before sending.
+- `eu-web-compliance` — Use when auditing EU cookie consent and accessibility.
+- `exa-search` — Use Exa MCP for current web, code/docs, company, people,.
+- `expo-cicd-workflows` — Write and validate Expo EAS workflow YAML files.
+- `expo-deployment` — Ship Expo apps to stores and web with EAS.
+- `expo-module` — Use when complete reference for building native modules.
+- `expo-ui` — Use when building native SwiftUI or Compose UI in Expo.
+- `fact-check-x-unified` — Use when comparing LLM answers with cited fact checks.
+- `family-health-analyzer` — Use when menelaah riwayat penyakit keluarga dan rujukan.
+- `feature-flags` — Release features safely behind runtime flags.
+- `file-organizer` — Use when file organizer untuk kerja teknis.
+- `find-complementary-founders` — Use when findMate is a private-first owner-profile.
+- `find-docs` — Use when you need current library docs via ctx7 CLI.
+- `find-skills` — Use when helps users discover and install agent skills.
+- `finishing-a-development-branch` — Use when closing a dev branch: merge, PR or cleanup.
+- `fitness-analyzer` — Use when fitness analyzer.
+- `foxxs-code-architect` — Use when architect-first coding that reads first and.
+- `fp-async` — Use when async TypeScript needs TaskEither, not try/catch.
+- `fp-data-transforms` — Use when the data transformations you do every day.
+- `fp-pragmatic` — Use when adding fp-ts to TypeScript without pain.
+- `frontend-slides-frontend-slides` — Use when frontend slides frontend slides.
+- `fullstack-starter-rekanara` — Use when jalankan nestjs/go: scaffold panel admin.
+- `gemini-api-dev` — Build apps on the Gemini API with SDKs.
+- `gemini-deep-research` — Use when multi-step cited research runs via Gemini.
+- `gemini-omni-flash-api` — Use when generating or editing video with Gemini Omni.
+- `geo-llmstxt` — Use when this skill handles everything related.
+- `geo-proposal` — Use when drafting a GEO proposal from a site audit.
+- `get-api-docs` — Use when you need current API docs before coding.
+- `ghost-record` — Use when recording a ghost-cursor React demo take.
+- `git-pushing` — Use when staging and pushing only intended changes.
+- `gitlab-ci-patterns` — Use when comprehensive GitLab CI/CD pipeline patterns.
+- `gitops-workflow` — Use when complete guide to implementing GitOps workflows.
+- `go-in-depth` — Use when a question needs multi-source verified research.
+- `grafana-dashboards` — Use when building or provisioning Grafana dashboards.
+- `grill-me` — Use when adversarial plan interview before implementation.
+- `grilling` — Use when stress-testing a plan by hard questions.
+- `health-trend-analyzer` — Use when health trend analyzer.
+- `hermes-agent-skill-authoring` — Use when author SKILL.md files: in-repo rules plus local.
+- `hugging-face-community-evals` — Use when publishing HF model eval results.
+- `hugging-face-jobs` — Use when running scripts on Hugging Face Jobs.
+- `huggingface-community-evals` — Run Inspect evals via HF Inference or local GPU.
+- `hugo-to-markdown` — Use when choose this guide to convert a local Hugo site.
+- `hx-m-agentic-suite` — Use when satu tugas butuh biner+pwn+docs+TDD.
+- `hx-m-conductor-alur` — Use when menjalankan alur track Conductor di repo.
+- `hx-m-makepad-ui` — Use when bangun UI Makepad: DSL, widget, shader.
+- `hx-m-odoo-ops` — Use when setel Odoo inventori, MRP, sales-CRM.
+- `hybrid-cloud-networking` — Use when linking on-prem to cloud by VPN or dedicated circuit.
+- `i18n-localization` — Use when adding i18n, plurals, and RTL to an app.
+- `idea-refine` — Use when the user wants to refine a vague idea, explore.
+- `idea-to-blueprint` — Use when turn a raw idea into a single markdown document.
+- `imagen` — Use when generating images with Gemini Imagen API.
+- `independent-review` — Use when independent review.
+- `inspecting-hermes-desktop-dom` — Use when read the live Hermes desktop DOM/CSS over CDP.
+- `instagram-reels-45-loop-packaging` — Use when prepare a vertical clip for Instagram Reels.
+- `internal-linking` — Use when work with user-authorized sites and data.
+- `issues` — Use when creating, listing or triaging GitHub issues.
+- `istio-traffic-management` — Use when istio traffic management for production service.
+- `iterate-pr` — Use when iterate pr.
+- `json-canvas` — Use when writing or editing Obsidian .canvas JSON files.
+- `junta-leiloeiros` — Use when querying Brazilian junta leiloeiro registries.
+- `k8s-security-policies` — Use when hardening Kubernetes pod and network policy.
+- `karpathy-guidelines` — Use when behavioral guidelines to reduce common LLM.
+- `kimi-webbridge` — Use when kimi Browser Extension (formerly Kimi WebBridge).
+- `landing-page-generator` — Use when generating a Next.js/Tailwind landing page from a brief.
+- `launch-check` — Use when a pre-launch report card for apps and sites.
+- `leiloeiro-ia` — Use when menganalisis leilao judicial atau extrajudicial.
+- `leiloeiro-juridico` — Use when analyzing Brazilian judicial auction law risk.
+- `linkedin-content-generator` — Use when a full LinkedIn content-creation suite.
+- `liuguang-banlan-ui` — use one skill with two explicit modes, not.
+- `lore` — Use when a long-term knowledge base for a software.
+- `lovable-cleanup` — Use when removing Lovable scaffolding from a project.
+- `macos-spm-app-packaging` — Use when bootstrap a complete SwiftPM macOS app folder.
+- `mailtrap-sending-emails` — Use when mailtrap sends live email over **Email API**.
+- `maintain-codex-wiki` — Use when maintain a repository-local Markdown wiki.
+- `market-sizing-analysis` — Use when sizing TAM, SAM, and SOM for a startup market.
+- `marketing-psychology` — Use when turning psychology models into page tests.
+- `markstream-install` — Use when adding streaming Markdown to an existing web app.
+- `matplotlib` — Plot and save charts with Matplotlib.
+- `md2video-audio` — Use when Markdown becomes Marp slides with narration.
+- `meeting-notes` — Use when turn messy meeting notes into minutes that let.
+- `mise-configurator` — Use when writing mise.toml for tool versions.
+- `mobile-design` — Use when designing or reviewing mobile touch UI.
+- `monetization` — Use when estrategia e implementacao de monetizacao para.
+- `monte-carlo-validation-notebook` — Use when generate a SQL Notebook with validation queries.
+- `movie-coupon` — Use when fetching movie-ticket coupons and QR codes.
+- `multi-advisor` — Use when as personas são simulações de perspectivas.
+- `multi-source-search` — Use when search and page-reading capabilities.
+- `news-sentiment-engine` — Use when collect and analyze AI/tech news from multiple.
+- `nft-standards` — Use when nft standards.
+- `node-inspect-debugger` — Use when debug Node.js via --inspect + Chrome DevTools.
+- `notebooklm` — Use when interact with Google NotebookLM to query.
+- `notion-manual-import` — Use when guiding a manual Notion CSV import.
+- `observability-and-instrumentation` — Use when code you can't observe is code you can't.
+- `obsess` — Use when polishing one target with checked tries.
+- `obsidian-bases` — Use when obsidian bases untuk kerja teknis.
+- `obsidian-markdown` — Use when create and edit valid Obsidian Flavored Markdown.
+- `obtain-coupons-all-in-one` — Use when all-in-one coupon fetcher covering the four.
+- `occupational-health-analyzer` — Use when analisa data kesehatan kerja dan risiko jabatan.
+- `ok-skills-deep-research` — Use when professional deep research report generation —.
+- `ok-skills-planning-with-files` — Use when a multi-step task needs on-disk markdown plans.
+- `ok-skills-ponytail` — Use when ok skills ponytail.
+- `openclaw-github-repo-commander` — Use when auditing or cleaning a GitHub repo in 7 stages.
+- `opentofu-migration` — Use when moving Terraform state to OpenTofu.
+- `outreachgenie-list-audit` — Use when auditing OutreachGenie lists for stale data.
+- `papers-skill` — Use when searching, reading, or citing academic papers by CLI.
+- `parcel-coupon` — Use when hunting China courier coupon codes and QR links.
+- `pipecat-friday-agent` — Use when wiring a Pipecat local voice agent loop.
+- `plan` — Use when write a markdown plan to .hermes/plans/; no.
+- `planning-with-files` — Use when persistent file-based planning for multi-step.
+- `pm2-bot-ecosystem` — Use when deploy bots with PM2 — daemon/one-shot, systemd,.
+- `podcast-generation` — Use when generating podcast audio via Azure Realtime API.
+- `polis-protocol-a-self-optimizing-city-of-agents` — Use when polis protocol a self optimizing city of agents.
+- `postgres-readonly-queries` — Query PostgreSQL through a read-only guard script.
+- `pr-merge-champion` — Use when a systematic playbook for preparing, reviewing.
+- `pr-writer` — Use when writing a pull request description.
+- `product-design` — Use when design de produto nivel Apple — sistemas.
+- `product-manager-toolkit` — Use when scoring features with RICE or writing a PRD.
+- `production-code-audit` — Use when auditing code for production readiness.
+- `prompt-engineering-patterns` — Use when master advanced prompt engineering techniques.
+- `python-debugpy` — Use when debug Python: pdb REPL + debugpy remote (DAP).
+- `qiskit` — Build, transpile and run Qiskit quantum circuits.
+- `radix-ui-design-system` — Use when build production-ready, accessible design.
+- `rclone-cli` — Use when look up rclone commands and backend options.
+- `re-create` — Use when rewrites are dangerous not because rebuilding.
+- `react-component-performance` — Use when identify render hotspots, isolate expensive.
+- `requesting-code-review` — Use when pre-commit review: security scan, quality gates,.
+- `rest-graphql-debug` — Use when debug REST/GraphQL APIs: status codes, auth,.
+- `reverse-api-engineer` — Use when reverse a live web app HTTP API into a runnable.
+- `runbook-creation` — Write testable runbooks with rollback and checks.
+- `scanpy` — Use when scanpy.
+- `second-deposit-igaming` — Use when for industry professionals (casino CRM.
+- `security-audit` — Use when auditing source and config for security defects.
+- `semantic-versioning` — Use when bumping versions or automating changelogs.
+- `semgrep-rule-variant-creator` — Port Semgrep rules across programming languages.
+- `senior-frontend` — Use when scaffolding or optimizing React and Next.js apps.
+- `seo-schema` — Validate and generate Schema.org JSON-LD markup.
+- `shark` — Use when for when Claude says every business idea.
+- `shellcheck-configuration` — Configure ShellCheck gates, directives and CI rules.
+- `shopify-development` — Build Shopify apps, themes and GraphQL calls.
+- `simplify-code` — Use when parallel 4-agent cleanup of recent code changes.
+- `skill-installer` — Use when installing or validating a SKILL.md.
+- `skill-porter` — Use when porting a Claude Code skill to Antigravity.
+- `skill-rails-upgrade` — Use when planning and testing a Rails version upgrade.
+- `skill-scanner` — Use when skill scanner.
+- `skill-sentinel` — Use when auditoria e evolucao do ecossistema de skills.
+- `slideops` — Use when slideops.
+- `slo-implementation` — Use when defining SLOs, error budgets and burn alerts.
+- `spike` — Use when throwaway experiments to validate an idea before.
+- `stability-ai` — Use when generating or editing images via Stability AI.
+- `stac-catalog-validation` — Use when run a version-aware, offline-capable validation.
+- `startup-business-analyst-financial-projections` — Use when proyeksi keuangan investor-ready per lini bisnis.
+- `startup-financial-modeling` — Use when menyusun model keuangan startup 3-5 tahun.
+- `stitch-ui-design` — Use when prompting Google Stitch for UI designs.
+- `subagent-driven-development` — Use when execute plans via delegate_task subagents.
+- `subagent-orchestrator` — Use when a quota-aware, parallel subagent coordination.
+- `supabase` — Build with Supabase, RLS, and CLI migrations.
+- `superpowers-subagent-driven-development` — Use when execute plan by dispatching a fresh implementer.
+- `superpowers-test-driven-development` — Enforce red-green-refactor TDD before code.
+- `swift-concurrency-expert` — Use when review and fix Swift Concurrency issues.
+- `swiftui-expert-skill` — Use when writing, reviewing, or refactoring SwiftUI code.
+- `swiftui-liquid-glass` — Use when skill to build or review SwiftUI features.
+- `swiftui-view-refactor` — Use when refactor SwiftUI views toward small, explicit.
+- `sympy` — Use when doing symbolic math in Python with SymPy.
+- `systematic-debugging` — Use when 4-phase root cause debugging: understand bugs.
+- `takeout-coupon` — Use when fetching China takeout coupon codes and hongbao.
+- `task-archive` — Use when save task plans, decisions, and verification.
+- `tastegate` — Use when two skills in one, plus the part both leave.
+- `teach` — Use when teach the user a new skill or concept, within.
+- `team-composition-analysis` — Use when planning startup hiring, comp and equity.
+- `telegram-bot-messaging` — Use when sending Telegram alerts, files or approvals.
+- `temporal-python-testing` — Test Temporal Python workflows and activities.
+- `terraform-module-library` — Use when terraform module library.
+- `the-honoured-one` — Use when the most common AI coding failure.
+- `tmux` — Use when `tmux` keeps terminal sessions alive across SSH.
+- `train-sentence-transformers` — Use when skill to train or fine-tune.
+- `travel-health-analyzer` — Use when travel health analyzer.
+- `trip-coupon` — Use when fetches travel coupons: Didi ride-hailing.
+- `typescript-expert` — Use when you are an advanced TypeScript expert.
+- `ui-diff` — Use when membandingkan tangkapan UI antar revisi.
+- `ui-setup` — Use when setting up a new StyleSeed design system.
+- `ui-ux-pro-max` — Use when comprehensive design guide for web and mobile.
+- `uncle-bob-craft` — Use when uncle bob craft untuk kerja teknis.
+- `uniprot-database` — Use when searching UniProt proteins, FASTA, or ID mapping.
+- `unslop` — Use when turns vibecoded, AI-looking UI into a designed.
+- `upgrading-expo` — Use when moving an Expo project to a newer SDK.
+- `usage-engineer` — Cut agent token spend with measured usage audits.
+- `user-management` — Use when manage users, groups, permissions, sudo access.
+- `user-thoughts` — Use when across sessions and across agents, project.
+- `using-lwc` — Use when <!-- Modified for AAS individual review: scope.
+- `vercel-optimize` — Use when run an observability-first Vercel optimization.
+- `videodb` — Use when indexing, searching or editing video via VideoDB.
+- `videodb-skills` — Use when uploading or searching video with VideoDB.
+- `vidnavigator-watch` — Use when the agent gets a video link and must know what.
+- `vulnerability-scanner` — Use when auditing a codebase for OWASP Top 10 weaknesses.
+- `weaviate` — Use when comprehensive access to Weaviate vector.
+- `web-app-architecture-analysis` — Use when analyze web app architecture from source code.
+- `web-performance-optimization` — Use when tuning LCP, INP, CLS and bundles.
+- `web3-testing` — Use when web3 testing.
+- `wellally-tech` — Use when integrating multiple digital health data sources.
+- `whatsapp-cloud-api` — Send and receive WhatsApp Cloud API messages.
+- `wiki-builder` — Use when scaffolding a research wiki in Markdown.
+- `windows-server` — Use when windows Server management and PowerShell.
+- `wjttc-builder` — Use when building WJTTC championship test suites.
+- `wp-acf-to-blocks` — Use when migrating ACF fields to native blocks.
+- `wp-site-health-auditor` — Use when turns a WordPress Site Health report (Critical.
+- `writer` — Use when writing ODT and DOCX via LibreOffice Writer.
+- `youtube-notetaker` — Use when turning YouTube talks into slide notes.
+- `youtube-summarizer` — Use when summarizing YouTube videos from transcripts.
+
+## solana-gem-hunter
+- `solana-gem-hunter` — Berburu gem Solana low-cap lewat 6 tahap verifikasi.
+
+## telebot-architect
+- `telebot-architect` — Use when building, debugging or deploying Telegram bots.
+
+## tools
+- `browser-signup` — Use when daftar atau akses web kena captcha/blokir.
+- `camofox-browser` — Use when butuh browser stealth lawan Cloudflare anti-bot.
+- `captcha-blokir-bypass` — Use when a captcha or 403 blocks the target page.
+- `codegraph-mcp` — Use when navigating a codebase via CodeGraph MCP.
+- `telegram-user-client` — Use when querying Telegram bots as a user account.
+- `token-hemat` — Use when AI token spend spikes; audit and compress.
+
+## trading
+- `btc-directional-analysis` — Analisa arah BTC: skor enam lapis dan invalidasi.
+- `fade-scalp-v5` — Diagnosa bot futures FADE v5 dan aturan entry.
+- `futures-binance-okx` — Bangun bot futures Binance dan OKX anti-rugi.
+- `futures-entry-precision` — Gerbang presisi tick, SL/TP, dan ukuran futures.
+- `futures-exec-gate` — Gerbang ukuran, SL/TP, dan evaluasi futures.
+- `futures-real-market-learning` — Ubah hasil trade nyata jadi aturan filter bot.
+- `futures-trading-playbook` — Rencana trade futures: entry, SL, TP, expectancy.
+
+## training
+- `river-client-training` — Use when training models on River (SFT or RL).
+
+## troubleshooting-flow
+- `troubleshooting-flow` — Use when flow macet: pool premium, handoff, syncing.
+
+## user-preferences
+- `operator-command-protocol` — Use when menjalankan perintah kerja operator Hermes.
+- `operator-mode` — Use when protokol eksekusi: tanpa pembuka, jalan lalu.
+- `operator-playbook` — Use when doing hands-on work for paijo; proof-first.
+- `perintah-utama` — Use when message starts with /tanya or /mikrotik.
+- `soul-referensi` — Use when detail aturan SOUL yang dipindah dicari.
+- `sovereign-operator-workflow` — Use when operator minta bukti, bukan janji.
+
+## vesting-drip-hunter
+- `vesting-drip-hunter` — Panen faucet/drip/vesting berulang dari kontrak.
+
+## web
+- `blocked-page-recovery` — Use when a fetch fails: 403/429, paywall, WAF, bot wall.
+
+## web-development
+- `cloudflare-temporary-deploy` — Use when deploying a Worker with no Cloudflare account.
+- `eldoraui-komponen` — Use when menyalin komponen animasi Eldora UI.
+- `har-derived-api-client` — Use when membangun API client dari capture HAR.
+- `lenis-smooth-scroll` — Use when menambah smooth scroll Lenis di web.
+- `live-web-dashboard` — Use when membangun atau memperbaiki dashboard bot.
+- `mobile-app-packaging` — Use when wrapping a web panel as an APK or iOS PWA.
+- `page-agent` — Use when embedding an in-page AI copilot in your app.
+- `publish-site` — Use when deploying a static site and need a live URL.
+- `web-build-ship` — Use when building and shipping a real static site.
+- `web-visual-elite` — Use when a reference image must become a better site.
+
+## x402-ecosystem-atlas
+- `x402-ecosystem-atlas` — Use when mining or building x402 directories and APIs.
+
+## yuanbao
+- `yuanbao` — Yuanbao (元宝) groups: @mention users, query info/members.

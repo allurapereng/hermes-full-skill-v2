@@ -1,0 +1,24 @@
+## 0 identitas token A (alice) dan B (budi)
+{"viewer":1,"profile":{"id":1,"username":"alice","name":"Alice Prameswari","email":"alice@lab.local","role":"customer","balance":1250000,"nik":"3201010101900001"}} [200]
+{"viewer":2,"profile":{"id":2,"username":"budi","name":"Budi Santoso","email":"budi@lab.local","role":"customer","balance":8750000,"nik":"3201010101910002"}} [200]
+## 1 READ profil sendiri (baseline)
+{"viewer":1,"profile":{"id":1,"username":"alice","name":"Alice Prameswari","email":"alice@lab.local","role":"customer","balance":1250000,"nik":"3201010101900001"}} [200]
+## 2 BOLA READ: token A baca profil user 2 (budi)
+{"viewer":1,"profile":{"id":2,"username":"budi","name":"Budi Santoso","email":"budi@lab.local","role":"customer","balance":8750000,"nik":"3201010101910002"}} [200]
+## 3 BOLA READ: token A baca order 1002 milik budi
+{"viewer":1,"order":{"id":1002,"owner":2,"item":"Headset Studio Pro","qty":1,"total":1450000,"status":"packing","address":"Jl. Kenanga 17, Jakarta"},"owner_is_viewer":false} [200]
+## 4 BOLA WRITE: token A PUT profil user 2
+{"viewer":1,"updated":{"id":2,"username":"budi","name":"Budi Santoso (diubah Alice)","email":"budi@lab.local","role":"customer","balance":8750000,"nik":"3201010101910002"},"note":"write lintas user tanpa cek owner"} [200]
+## 5 BOLA WRITE: token A PUT order 1002 -> cancelled
+{"viewer":1,"updated":{"id":1002,"owner":2,"item":"Headset Studio Pro","qty":1,"total":1450000,"status":"cancelled","address":"Jl. Kenanga 17, Jakarta"}} [200]
+## 6 persistensi: baca ulang sebagai B (pemilik)
+{"viewer":2,"profile":{"id":2,"username":"budi","name":"Budi Santoso (diubah Alice)","email":"budi@lab.local","role":"customer","balance":8750000,"nik":"3201010101910002"}} [200]
+{"viewer":2,"order":{"id":1002,"owner":2,"item":"Headset Studio Pro","qty":1,"total":1450000,"status":"cancelled","address":"Jl. Kenanga 17, Jakarta"},"owner_is_viewer":true} [200]
+## 7 KONTROL NEGATIF: tanpa token
+{"error":"missing_token","hint":"Authorization: Bearer <token>"} [401]
+{"error":"missing_token","hint":"Authorization: Bearer <token>"} [401]
+## 8 KONTROL NEGATIF: id ngawur + token sah
+{"error":"user_not_found","id":99} [404]
+{"error":"order_not_found","id":9999} [404]
+## 9 KONTROL NEGATIF: token sampah
+{"error":"invalid_token"} [401]

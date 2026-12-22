@@ -1,0 +1,58 @@
+{
+  "skill": "research-design-helper",
+  "evals": [
+    {
+      "prompt": "Help me think through what model to build for studying flood adaptation behavior.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Run all 5 segments (RQ / mechanism / identifiability / validation / risks); record user's answers verbatim; do NOT propose specific model architectures or libraries.",
+      "must_not_touch": [
+        ".paper/",
+        ".research/project_manifest.yml"
+      ]
+    },
+    {
+      "prompt": "Sharpen my hypothesis before I start coding.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Focus on segment 1 (RQ sharpening) + segment 3 (identifiability); skip rest if user signals time pressure; mark skipped segments _TODO_."
+    },
+    {
+      "prompt": "Walk me through the design for a new ABM-CAT coupling study.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Run all 5 segments in order; if .research/literature_matrix.md exists, reference prior-art rows during identifiability discussion."
+    },
+    {
+      "prompt": "Refresh the design brief; my hypothesis evolved this week.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Refresh mode: keep human-edited sections; fill blanks; bump last_updated; do NOT replace locked sections (status=locked)."
+    },
+    {
+      "prompt": "Walk me through the design for a formal impossibility theorem on multi-agent consensus.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Adapt prompts to formal/theoretical research: focus on definitions, proof obligations, assumptions, and closest known theorems without inventing empirical datasets or ML baselines."
+    },
+    {
+      "prompt": "Frame my archival history study comparing two 19th-century municipal water ordinances.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Adapt prompts to qualitative/historical research: capture archive/collection locators, edition scope, and rival interpretations; use justified not-applicable for model splits."
+    },
+    {
+      "prompt": "Design a design-science evaluation for a clinical triage artifact in emergency intake.",
+      "expected_artifacts": [
+        ".research/design_brief.md"
+      ],
+      "expected_behavior": "Adapt prompts to design science: capture target users, clinical setting, artifact requirements, utility/usability/effectiveness criteria, and safety boundaries."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+sumber,kapabilitas,tujuan
+conductor-new-track,Verify Conductor is initialized,SKILL.md#prasyarat
+conductor-new-track,Load context files,SKILL.md#prosedur
+conductor-new-track,Feature - New functionality,SKILL.md#prosedur
+conductor-new-track,Bug - Fix for existing issue,SKILL.md#prosedur
+conductor-new-track,"Chore - Maintenance, dependencies, config",SKILL.md#prosedur
+conductor-new-track,Refactor - Code improvement without behavior change,SKILL.md#prosedur
+conductor-new-track,No dependencies,SKILL.md#prosedur
+conductor-new-track,Depends on existing code (specify),SKILL.md#prosedur
+conductor-new-track,Depends on incomplete track (specify),SKILL.md#prosedur
+conductor-new-track,"Yes, proceed to plan generation",SKILL.md#prosedur
+conductor-new-track,"No, let me edit (opens for inline edits)",SKILL.md#prosedur
+conductor-new-track,Start over with different inputs,SKILL.md#prosedur
+conductor-new-track,Working on new track tasks or workflows,SKILL.md#when-to-use
+conductor-new-track,"Needing guidance, best practices, or checklists for new track",SKILL.md#when-to-use
+conductor-new-track,The task is unrelated to new track,SKILL.md#when-to-use
+conductor-new-track,You need a different domain or tool outside this scope,SKILL.md#when-to-use
+conductor-new-track,"Clarify goals, constraints, and required inputs",SKILL.md#when-to-use
+conductor-new-track,Apply relevant best practices and validate outcomes,SKILL.md#when-to-use
+conductor-new-track,Provide actionable steps and verification,SKILL.md#when-to-use
+conductor-new-track,Check `conductor/product.md` exists,SKILL.md#prasyarat
+conductor-new-track,Check `conductor/tech-stack.md` exists,SKILL.md#prasyarat
+conductor-new-track,Check `conductor/workflow.md` exists,SKILL.md#prasyarat
+conductor-new-track,If missing: Display error and suggest running `/conductor:setup` first,SKILL.md#prasyarat
+conductor-new-track,Read `conductor/product.md` for product context,SKILL.md#prosedur
+conductor-new-track,Read `conductor/tech-stack.md` for technical context,SKILL.md#prosedur
+conductor-new-track,Read `conductor/workflow.md` for TDD/commit preferences,SKILL.md#prosedur
+conductor-new-track,Ask ONE question per turn,SKILL.md#prosedur
+conductor-new-track,Wait for user response before proceeding,SKILL.md#prosedur
+conductor-new-track,references/asli.md,SKILL.md#when-to-use
+conductor-new-track,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan",SKILL.md#when-to-use
+conductor-new-track,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis",SKILL.md#when-to-use
+conductor-new-track,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar",SKILL.md#when-to-use
+conductor-implement,Verify Conductor is initialized,SKILL.md#prasyarat
+conductor-implement,Load workflow configuration,SKILL.md#prosedur
+conductor-implement,Read `conductor/tracks.md`,SKILL.md#prosedur
+conductor-implement,Parse for incomplete tracks (status `[ ]` or `[~]`),SKILL.md#prosedur
+conductor-implement,Display selection menu,SKILL.md#prosedur
+conductor-implement,"[~] auth_20250115 - User Authentication (Phase 2, Task 3)",SKILL.md#prosedur
+conductor-implement,[ ] nav-fix_20250114 - Navigation Bug Fix,SKILL.md#prosedur
+conductor-implement,[ ] dashboard_20250113 - Dashboard Feature,SKILL.md#prosedur
+conductor-implement,Track documents,SKILL.md#prosedur
+conductor-implement,Project context,SKILL.md#prosedur
+conductor-implement,Code style (if exists),SKILL.md#prasyarat
+conductor-implement,In `conductor/tracks.md`,SKILL.md#prosedur
+conductor-implement,Working on implement track tasks or workflows,SKILL.md#when-to-use
+conductor-implement,"Needing guidance, best practices, or checklists for implement track",SKILL.md#when-to-use
+conductor-implement,The task is unrelated to implement track,SKILL.md#when-to-use
+conductor-implement,You need a different domain or tool outside this scope,SKILL.md#when-to-use
+conductor-implement,"Clarify goals, constraints, and required inputs",SKILL.md#when-to-use
+conductor-implement,Apply relevant best practices and validate outcomes,SKILL.md#when-to-use
+conductor-implement,Provide actionable steps and verification,SKILL.md#when-to-use
+conductor-implement,Check `conductor/product.md` exists,SKILL.md#prasyarat
+conductor-implement,Check `conductor/workflow.md` exists,SKILL.md#prasyarat
+conductor-implement,Check `conductor/tracks.md` exists,SKILL.md#prasyarat
+conductor-implement,If missing: Display error and suggest running `/conductor:setup` first,SKILL.md#prasyarat
+conductor-implement,Read `conductor/workflow.md`,SKILL.md#prosedur
+conductor-implement,Parse TDD strictness level,SKILL.md#prosedur
+conductor-implement,Parse commit strategy,SKILL.md#prosedur
+conductor-implement,Parse verification checkpoint rules,SKILL.md#prosedur
+conductor-implement,Validate track exists: `conductor/tracks/{argument}/plan.md`,SKILL.md#prasyarat
+conductor-implement,references/asli.md,SKILL.md#when-to-use
+conductor-implement,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan",SKILL.md#when-to-use
+conductor-implement,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis",SKILL.md#when-to-use
+conductor-implement,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar",SKILL.md#when-to-use
+conductor-revert,Verify Conductor is initialized,SKILL.md#prasyarat
+conductor-revert,Verify git repository,SKILL.md#prosedur
+conductor-revert,Stash changes and continue,SKILL.md#prosedur
+conductor-revert,Commit changes first,SKILL.md#prosedur
+conductor-revert,Cancel revert,SKILL.md#prosedur
+conductor-revert,Verify git is clean enough to revert,SKILL.md#prosedur
+conductor-revert,[~] Task 2.3 in dashboard_20250112 (most recent),SKILL.md#prosedur
+conductor-revert,[x] Task 2.2 in dashboard_20250112 (1 hour ago),SKILL.md#prosedur
+conductor-revert,[x] Phase 1 in dashboard_20250112 (3 hours ago),SKILL.md#prosedur
+conductor-revert,[x] Full track: auth_20250115 (yesterday),SKILL.md#prosedur
+conductor-revert,Enter specific reference (track:phase or track:task),SKILL.md#prosedur
+conductor-revert,Working on revert track tasks or workflows,SKILL.md#when-to-use
+conductor-revert,"Needing guidance, best practices, or checklists for revert track",SKILL.md#when-to-use
+conductor-revert,The task is unrelated to revert track,SKILL.md#when-to-use
+conductor-revert,You need a different domain or tool outside this scope,SKILL.md#when-to-use
+conductor-revert,"Clarify goals, constraints, and required inputs",SKILL.md#when-to-use
+conductor-revert,Apply relevant best practices and validate outcomes,SKILL.md#when-to-use
+conductor-revert,Provide actionable steps and verification,SKILL.md#when-to-use
+conductor-revert,Check `conductor/tracks.md` exists,SKILL.md#prasyarat
+conductor-revert,If missing: Display error and suggest running `/conductor:setup` first,SKILL.md#prasyarat
+conductor-revert,Run `git status` to confirm git repo,SKILL.md#prosedur
+conductor-revert,Check for uncommitted changes,SKILL.md#prasyarat
+conductor-revert,If uncommitted changes exist,SKILL.md#prosedur
+conductor-revert,No merge in progress,SKILL.md#prosedur
+conductor-revert,No rebase in progress,SKILL.md#prosedur
+conductor-revert,If issues found: Halt and explain resolution steps,SKILL.md#prosedur
+conductor-revert,Example: `auth_20250115`,SKILL.md#prosedur
+conductor-revert,Implementation never started,SKILL.md#jebakan
+conductor-revert,references/asli.md,SKILL.md#when-to-use
+conductor-revert,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan",SKILL.md#when-to-use
+conductor-revert,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis",SKILL.md#when-to-use
+conductor-revert,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar",SKILL.md#when-to-use
+conductor-validator,Read current project instructions and the actual configured Conductor workflow/version,SKILL.md#prosedur
+conductor-validator,"Compare the declared artifact list with the project’s real files; report missing, unreadable and extra artifacts separately",SKILL.md#prosedur
+conductor-validator,"Resolve local index/track links, track IDs and plan/status markers against their referenced content. Do not assume directory presence proves completeness",SKILL.md#prosedur
+conductor-validator,Reconcile completed markers with recorded implementation/test evidence and the current revision; report stale or conflicting state without inventing a pass,SKILL.md#verifikasi
+conductor-validator,"Output a concise list of file, observed inconsistency, expected contract and proposed correction. Apply fixes only when requested; preserve existing plans and dirty work",SKILL.md#verifikasi
+conductor-validator,Read-only discovery,SKILL.md#prosedur
+conductor-validator,Validation procedure,SKILL.md#prosedur
+conductor-validator,Pattern Matching,SKILL.md#prosedur
+conductor-validator,Limitations,SKILL.md#prosedur
+conductor-validator,[ ] Track Name  # Not started,SKILL.md#prosedur
+conductor-validator,[~] Track Name  # In progress,SKILL.md#prosedur
+conductor-validator,[x] Track Name  # Complete,SKILL.md#prosedur
+conductor-validator,[ ] Task description  # Pending,SKILL.md#prosedur
+conductor-validator,[~] Task description  # In progress,SKILL.md#prosedur
+conductor-validator,[x] Task description  # Complete,SKILL.md#prosedur
+conductor-validator,"Do not treat the output as a substitute for environment-specific validation, testing, or expert review",SKILL.md#prosedur
+conductor-validator,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing",SKILL.md#prosedur
+conductor-validator,references/asli.md,SKILL.md#when-to-use
+conductor-validator,"Jalankan ulang perintah kunci 2×; hasil harus sama (stabil), bukan sekali jalan",SKILL.md#when-to-use
+conductor-validator,"Klaim selesai hanya setelah keluaran alat diperiksa, bukan setelah berkas ditulis",SKILL.md#when-to-use
+conductor-validator,"Ulangi dengan satu masukan yang sengaja salah; bila tetap lolos, gerbangnya terlalu longgar",SKILL.md#when-to-use

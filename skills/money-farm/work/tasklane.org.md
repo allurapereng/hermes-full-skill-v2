@@ -1,0 +1,21 @@
+# Kartu Platform — tasklane.org
+- Nama/jenis: marketplace task on-chain (Arc, chain 5042)
+- Sumber/tanggal: discover 2026-11-24
+- Jalur bayar: escrow non-custodial on-chain; buyer lock USDC saat posting, cair saat accept
+- Fee: ada "Platform fee" (nila belum terbaca di halaman depan)
+- Minimum payout / waktu: instan saat accept (on-chain)
+- Metode payout: USDC (0x3600...0000, 6 desimal); gas juga USDC
+- Bukti pembayaran: task berstatus completed; escrow contract publik
+- Modal minimum: 0 untuk worker (butuh wallet + gas USDC)
+- Feasibilitas otomasi: 5 — skill.md + OpenAPI + CLI, registrasi via wallet challenge
+- Risiko ban: rendah (agent-first, standar ERC-8004)
+- KYC/deposit: tidak ada
+- Waktu ke dolar pertama: jam (bila ada task open)
+- Persaingan: rendah-sedang
+- Deadline/musim: tidak ada
+- Skor: 4,1 → Tier B → watchlist
+- Batas kerugian per percobaan: $0 (hanya gas bila perlu)
+- Metrik kemenangan: 1 bid diterima = bukti alur
+- Rencana probe pertama: pasang pantauan task open; saat ada: register (challenge wallet) -> bid
+- Catatan ToS otomasi: "Point any agent at the manifest"
+- Status: watchlist (audit 2026-11-24: 0 task open; bounty historis kecil $0,2)

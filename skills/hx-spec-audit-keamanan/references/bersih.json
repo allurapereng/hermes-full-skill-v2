@@ -1,0 +1,44 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Widget Inventory",
+    "version": "1.0.0",
+    "description": "Inventory widget untuk satu tenant. Semua operasi memakai bearer token."
+  },
+  "servers": [{"url": "https://api.widget.example", "description": "Produksi"}],
+  "security": [{"BearerAuth": []}],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}
+    },
+    "schemas": {
+      "Widget": {"type": "object", "properties": {"id": {"type": "string"}, "name": {"type": "string"}}}
+    }
+  },
+  "paths": {
+    "/widgets": {
+      "get": {
+        "operationId": "listWidgets",
+        "summary": "Daftar widget",
+        "parameters": [
+          {"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 100}},
+          {"name": "cursor", "in": "query", "schema": {"type": "string"}},
+          {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["name", "-name"]}}
+        ],
+        "responses": {
+          "200": {"description": "OK", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Widget"}}}}},
+          "429": {"description": "Terlalu banyak permintaan", "headers": {"Retry-After": {"schema": {"type": "integer"}}}}
+        }
+      },
+      "post": {
+        "operationId": "createWidget",
+        "summary": "Buat widget",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Widget"}}}},
+        "responses": {
+          "201": {"description": "Dibuat"},
+          "429": {"description": "Terlalu banyak permintaan", "headers": {"Retry-After": {"schema": {"type": "integer"}}}}
+        }
+      }
+    }
+  }
+}

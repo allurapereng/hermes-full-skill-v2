@@ -1,0 +1,12 @@
+# Profil operator — isi sebelum riset apa pun
+level:              # beginner | semi-technical | technical
+startup_budget:     # sekali, dalam mata uang terkonfigurasi
+hours_per_week:
+customer_facing:    # none | some | high
+deal_breakers: []
+country:
+payout_rails:       # stripe | paypal | bank | local
+existing_assets:    # audiens, ceruk, portofolio, domain pekerjaan harian
+runway_weeks:
+currency:
+notes:

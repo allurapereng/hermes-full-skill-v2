@@ -1,0 +1,39 @@
+sumber,kapabilitas,tujuan
+odoo-inventory-optimizer,Odoo Inventory Optimizer,inventori.md#inventori
+odoo-inventory-optimizer+odoo-manufacturing-advisor+odoo-sales-crm-expert,Overview,inventori.md#inventori
+odoo-inventory-optimizer+odoo-manufacturing-advisor+odoo-sales-crm-expert,When to Use This Skill,inventori.md#inventori
+odoo-inventory-optimizer+odoo-manufacturing-advisor+odoo-sales-crm-expert,How It Works,inventori.md#inventori
+odoo-inventory-optimizer+odoo-manufacturing-advisor+odoo-sales-crm-expert,Examples,inventori.md#inventori
+odoo-inventory-optimizer,Example 1: Enable FIFO Stock Valuation,inventori.md#inventori
+odoo-inventory-optimizer,Example 2: Set Up a Min/Max Reordering Rule,inventori.md#inventori
+odoo-inventory-optimizer,Example 3: Configure Putaway Rules,inventori.md#inventori
+odoo-inventory-optimizer,Example 4: Configure 3-Step Warehouse Delivery,inventori.md#inventori
+odoo-inventory-optimizer+odoo-manufacturing-advisor+odoo-sales-crm-expert,Best Practices,inventori.md#inventori
+odoo-inventory-optimizer,✅ **Do:** Run a **physical inventory adjustmen,inventori.md#inventori
+odoo-inventory-optimizer,✅ **Do:** Enable **Putaway Rules** on warehous,inventori.md#inventori
+odoo-inventory-optimizer,❌ **Don't:** Switch stock valuation method (FI,inventori.md#inventori
+odoo-inventory-optimizer,❌ **Don't:** Mix product categories with diffe,inventori.md#inventori
+odoo-inventory-optimizer+odoo-manufacturing-advisor+odoo-sales-crm-expert,Limitations,inventori.md#inventori
+odoo-inventory-optimizer,**Serial number tracking** at the individual u,inventori.md#inventori
+odoo-inventory-optimizer,Does not cover **landed costs** (import duties,inventori.md#inventori
+odoo-inventory-optimizer,Automated inventory valuation requires the **A,inventori.md#inventori
+odoo-manufacturing-advisor,Odoo Manufacturing Advisor,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,Example 1: Create a Bill of Materials,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,Example 2: Configure a Work Center,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,Example 3: Run the MRP Scheduler,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,✅ **Do:** Use **BoM with variants** (via produ,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,This skill targets **Odoo Manufacturing (mrp)*,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,**Subcontracting** workflows (sending componen,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,**Lot/serial number traceability** in producti,manufaktur.md#manufaktur
+odoo-manufacturing-advisor,MRP calculations assume demand comes from **Sa,manufaktur.md#manufaktur
+odoo-sales-crm-expert,Odoo Sales & CRM Expert,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Version and write scope,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Example 1: Configure CRM Pipeline Stages,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Example 2: Create a Quotation Template,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Example 3: Customer Tier Pricelist (VIP Discou,sales-crm.md#sales-crm
+odoo-sales-crm-expert,✅ **Do:** Use **Lost Reasons** (CRM → Configur,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Review predictive scoring variables and histor,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Odoo 19 documents a **Commissions** feature in,sales-crm.md#sales-crm
+odoo-sales-crm-expert,The **Quotation Template** optional product fe,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Rule-based assignment can use team/member doma,sales-crm.md#sales-crm
+odoo-sales-crm-expert,Odoo CRM does not have native **email sequence,sales-crm.md#sales-crm

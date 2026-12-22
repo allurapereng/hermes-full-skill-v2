@@ -1,0 +1,89 @@
+---
+name: automated-fuzzing-framework
+description: Build and deploy fuzzing infrastructure for.
+version: 1.0.0
+author: harezadmm
+tags: [fuzzing, afl, libfuzzer, testing, vulnerability, security]
+license: private
+metadata:
+  hermes:
+    tags: []
+    related_skills: []
+---
+# Automated Fuzzing Framework
+
+## When to Use
+Setting up automated fuzzing infrastructure to discover vulnerabilities, crashes, and security bugs in applications (binaries, APIs, file parsers, protocols).
+
+## Prerequisites
+- Target application (binary, library, or service)
+- Linux system (fuzzing works best on Linux)
+- Basic understanding of compilation and instrumentation
+- Storage for corpus and crash samples
+
+## Fuzzing Tools
+
+### 1. AFL++ (American Fuzzy Lop)
+Coverage-guided binary fuzzing, excellent for CLI tools.
+
+### 2. libFuzzer
+LLVM-based in-process fuzzer, good for libraries.
+
+### 3. Honggfuzz
+Multi-threaded fuzzer with hardware-assisted feedback.
+
+### 4. Radamsa
+Mutation-based fuzzer for file formats.
+
+### 5. Boofuzz
+Network protocol fuzzer (Sulley successor).
+
+### 6. ffuf/wfuzz
+Web application fuzzing.
+
+## Pitfalls
+
+**Corpus quality**: Garbage inputs = garbage coverage. Start with valid samples.
+
+**Timeout tuning**: Too long wastes time, too short misses slow bugs.
+
+**Memory limits**: ASAN/MSAN increases memory usage significantly.
+
+**Determinism**: Non-deterministic bugs are harder to reproduce.
+
+**False positives**: Not all crashes are exploitable. Triage carefully.
+
+## Verification
+
+```bash
+# Check if crashes are reproducible
+./target_binary crash_file.pdf
+echo $?  # Should crash consistently
+
+# Verify with ASAN
+export ASAN_OPTIONS=symbolize=1
+./target_asan crash_file.pdf
+
+# Check coverage
+afl-showmap -o /dev/null -- ./target crash_file.pdf
+# Higher edge count = better coverage
+```
+
+## OPSEC
+
+- Fuzz in isolated VMs/containers
+- Monitor resource usage (CPU/disk)
+- Backup interesting crashes immediately
+- Don't fuzz production systems
+- Rate-limit API fuzzing
+
+## References
+
+- AFL++ documentation
+- libFuzzer tutorial (LLVM)
+- Google OSS-Fuzz project
+- Fuzzing Book (fuzzingbook.org)
+- Awesome Fuzzing (GitHub)
+
+## Detail references
+- `references/procedure.md` — Procedure

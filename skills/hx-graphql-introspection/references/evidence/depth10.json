@@ -1,0 +1,1 @@
+{"query": "{pastes(public:true){id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name pastes{id title owner{name}}}}}}}}}}}}}}}}}}}}}"}

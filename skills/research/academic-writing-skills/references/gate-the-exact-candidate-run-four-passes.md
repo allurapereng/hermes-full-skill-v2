@@ -1,0 +1,6 @@
+## Gate the Exact Candidate & Run Four Passes
+
+Freeze the exact post-edit candidate (never review stale drafts or unrelated project history), check against writing contract, locked meaning, adjacent paragraphs, citations/references, terminology, forbidden variants, repetition, and stock phrasing (using [prose-and-citation-editing.md](references/prose-and-citation-editing.md) for flow/dash/two-way reference reconciliation and [banned_words.md](references/banned_words.md) for substantial drafts/rebuttals/audits, treating hits as contextual diagnostics), resolve or record explicit retention reasons, and record the checked hash. Record located reader, caption, layout, venue, and identity checks in [execution-and-acceptance.md](references/execution-and-acceptance.md) before first handoff; any post-gate edit invalidates verification. Never report `academic-writing-skills` passed on uninspected or stale text.
+
+For whole-paper or package review (or unit + dependencies on substantial sections), run four distinct passes—(1) **Argument and structure**, (2) **Evidence and scope**, (3) **Scholarly writing** (never infer AI authorship from style), and (4) **Delivery integrity** (including spoken-reading test)—fixing material issues and re-checking affected upstream and downstream passes.
+

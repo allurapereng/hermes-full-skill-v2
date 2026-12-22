@@ -1,0 +1,34 @@
+{
+  "fuzzing": {
+    "workers": 4,
+    "workerResetLimit": 50,
+    "timeout": 0,
+    "testLimit": 50000,
+    "callSequenceLength": 50,
+    "corpusDirectory": "medusa-corpus",
+    "coverageEnabled": true,
+    "targetContracts": ["REPLACE_WITH_CONTRACT_NAME"],
+    "constructorArgs": {},
+    "deployerAddress": "0x3000000000000000000000000000000000000000",
+    "senderAddresses": ["0x3000000000000000000000000000000000000001"],
+    "testing": {
+      "stopOnFailedTest": false,
+      "stopOnFailedContractMatching": false,
+      "stopOnNoTests": true,
+      "testAllContracts": false,
+      "traceAll": false,
+      "assertionTesting": {"enabled": false},
+      "propertyTesting": {"enabled": true, "testPrefixes": ["echidna_"]},
+      "optimizationTesting": {"enabled": false}
+    },
+    "chainConfig": {
+      "codeSizeCheckDisabled": true,
+      "cheatCodes": {"cheatCodesEnabled": true, "enableFFI": false}
+    }
+  },
+  "compilation": {
+    "platform": "crytic-compile",
+    "platformConfig": {"target": ".", "solcVersion": "", "exportDirectory": "", "args": []}
+  },
+  "logging": {"level": "info", "logDirectory": ""}
+}

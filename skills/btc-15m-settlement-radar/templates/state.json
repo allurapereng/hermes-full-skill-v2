@@ -1,0 +1,20 @@
+{
+  "window": null,
+  "strike": null,
+  "strike_source": null,
+  "strike_locked_at": null,
+  "checkpoints": {
+    "T+15": null,
+    "T+30": null,
+    "T+45": null,
+    "T+55": null
+  },
+  "session_log": [],
+  "scoreboard": {
+    "hits": 0,
+    "n": 0,
+    "hit_rate": null,
+    "brier": null
+  },
+  "_catatan": "Mulai KOSONG. Jangan menyalin contoh dari SKILL.md ke sini: scoreboard harus hitung panggilan nyata, bukan contoh. Field checkpoints diisi satu per slot; session_log diisi saat window ditutup (butuh cetakan settlement + strike terkunci)."
+}

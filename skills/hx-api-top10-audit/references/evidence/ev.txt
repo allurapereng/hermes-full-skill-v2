@@ -1,0 +1,76 @@
+## E1 API1 BOLA — customer(UserId 26,basket 6) GET /rest/basket/1 (owner UserId 1)
+HTTP 200 size=1994
+basket.id=1 owner.UserId=1 products=3
+## E1c control — same token GET /rest/basket/6 (own)
+HTTP 200 size=154
+basket.id=6 owner.UserId=26
+## E2 API3 mass assignment — POST /api/Users role=admin
+HTTP 201 size=309
+created id=28 role=admin profileImage=/assets/public/images/uploads/defaultAdmin.png
+## E2c control — POST same tanpa role
+HTTP 201
+created id=29 role=customer
+## E3 API5 BFLA — customer PUT /api/Products/1 price 0.01
+HTTP 200 size=481
+id=1 price=0.01 (seed 1.99)
+## E4 API4 — 20 login salah berturut, hitung status
+     20 401
+## E4c header 429/ratelimit
+0
+HTTP/1.1 401 Unauthorized
+## E5 API6 — checkout basket kosong (basket 6 baru dibuat tanpa item)
+HTTP 500 size=1012
+<html>
+  <head>
+    <meta charset='utf-8'> 
+    <title>Error: Basket with id=9 does not exist.</title>
+    <style>* {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+}
+
+body {
+  padding: 80px 100px;
+  font: 13px "Helvetica Neue", "Lucida Grande", "Arial";
+  background: #ECE9E9 -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#ECE9E9));
+  background: #ECE9E9 -moz-linear-gradient(top, #fff, #ECE9E9);
+  background-repeat: no-repeat;
+  color: #555;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2 {
+  font-size: 22px;
+  color: #343434;
+}
+h1 em, h2 em {
+  padding: 0 5px;
+  font-weight: normal;
+}
+h1 {
+  font-size: 60px;
+}
+h2 {
+  margin-top: 10px;
+}
+ul li {
+  list-style: none;
+}
+#stacktrace {
+  margin-left: 60px;
+}
+</style>
+  </head>
+  <body>
+    <div id="wrapper">
+      <h1>OWASP Juice Shop (Express ^4.22.1)</h1>
+      <h2><em>500</em> Error: Basket with id=9 does not exist.</h2>
+      <ul id="stacktrace"><li> &nbsp; &nbsp;at /juice-shop/build/routes/order.js:209:22</li></ul>
+    </div>
+  </body>
+</html>
+
+## E6 API8 — CORS wildcard + error verbose
+Access-Control-Allow-Origin: *
+GET /api/Users tanpa auth -> HTTP 401
+UnauthorizedError: No Authorization header was found

@@ -1,0 +1,42 @@
+# Detail references
+
+## Detail references
+- `references/sumber-data-per-jaringan.md` — Sumber data per jaringan
+- `references/bot-tembak-uang-asli-root-tembak-pm2-tembak-.md` — BOT TEMBAK UANG ASLI (`/root/tembak`, PM2 `tembak`, panel :8099 → /tembak)
+- `references/jawaban-mana-yang-lebih-cepat-terukur-di-vps.md` — Jawaban "mana yang lebih cepat" (terukur di VPS ini)
+- `references/bot-uji-tembak-uang-test-jalur-prioritas-seb.md` — Bot uji tembak (uang test) — jalur prioritas SEBELUM notif grup
+- `references/jebakan-yang-wajib-diingat.md` — Jebakan yang WAJIB diingat
+- `references/audit-gaya-tokenscan-versi-terbaru.md` — Audit gaya @tokenscan (versi terbaru)
+- `references/panel-bonding-bonding-port-8103.md` — Panel BONDING (`/bonding`, port 8103)
+- `references/panel-web-analisa-anazmedia-bot-sniper.md` — Panel web analisa (ANAZMEDIA BOT SNIPER)
+- `references/panel-web-dua-daftar-utama-saklar-telegram.md` — Panel web: dua daftar utama + saklar Telegram
+- `references/panel-cuma-koin-ber-holder-yang-tampil-uruta.md` — Panel "cuma koin ber-holder yang tampil" — urutan diagnosa
+- `references/bukti-kepemilikan-akun-x-bio-berubah-cache-l.md` — Bukti kepemilikan akun X: BIO berubah, cache lama = tuduhan palsu
+- `references/panel-analisa-analisa-root-analisa-port-8112.md` — Panel ANALISA (`/analisa`, /root/analisa, port 8112)
+- `references/panel-admin-tembak-harus-punya-awalan-url-se.md` — Panel admin tembak: harus punya awalan URL sendiri
+- `references/akun-x-baca-bio-twit-tanpa-login-guest-token.md` — Akun X: baca bio + twit TANPA login (guest token) — jalur yang TERBUKTI
+- `references/bentuk-grafik-sumber-data-belijual-v2.md` — Bentuk grafik & sumber data (belijual v2)
+- `references/skor-ml-dari-hasil-nyata-backtest-chip-panel.md` — Skor ML dari hasil nyata (backtest → chip panel)
+- `references/audit-9-baris-aturan-akun-x-cepat-versi-terb.md` — Audit 9 baris + aturan Akun X cepat (versi terbaru)
+- `references/panel-harga-detik-ini-jebakan-urutan-kolom-s.md` — Panel: harga "detik ini" + jebakan urutan kolom SQLite
+- `references/tembak-jadi-pemindai-belijual-aturan-baru.md` — TEMBAK jadi pemindai /belijual (aturan baru)
+- `references/scand-analisa-satu-ca-manual-scand-permintaa.md` — SCAND — analisa satu CA manual (`/scand`, permintaan bos ku)
+- `references/baca-twit-x-jalur-tamu-bisa-buta-pakai-brows.md` — Baca twit X: jalur tamu bisa BUTA — pakai browser sungguhan
+- `references/harga-mcap-awal-rilis-belijual.md` — Harga/mcap awal rilis (belijual)
+- `references/token-scan-pribadi-solana-padanan-hood-py-rp.md` — Token scan pribadi Solana (padanan `hood.py`) + RPC pribadi
+- `references/agen-riwayat-3-hari-root-riwayat-pm2-riwayat.md` — Agen RIWAYAT 3 hari (`/root/riwayat`, PM2 `riwayat`)
+- `references/juru-kirim-telegram-satu-pintu-tahan-hukuman.md` — JURU KIRIM Telegram — satu pintu, tahan hukuman (WAJIB)
+- `references/audit-14-baris-dan-bundler.md` — berkas pendukung skill ini
+- `references/belijual-v4-arahan.md` — berkas pendukung skill ini
+- `references/corong-audit7.md` — berkas pendukung skill ini
+- `references/corong-pipeline.md` — berkas pendukung skill ini
+- `references/jendela-rilis-dan-setelan-jual.md` — berkas pendukung skill ini
+- `references/panel-analisa-dexpaid-v2.md` — berkas pendukung skill ini
+- `references/panel-koin-tidak-muncul.md` — berkas pendukung skill ini
+- `references/panel-setingan-dan-status.md` — berkas pendukung skill ini
+- `references/panel-tembak-akun-pantau.md` — berkas pendukung skill ini
+- `references/quicknode-hulu-berlangganan.md` — berkas pendukung skill ini
+- `references/realtime-dan-gerbang.md` — berkas pendukung skill ini
+- `references/rpc-cepat-dan-gerbang-sumber.md` — berkas pendukung skill ini
+- `references/sumber-data.md` — berkas pendukung skill ini
+- `references/tembak-evm-harga.md` — berkas pendukung skill ini

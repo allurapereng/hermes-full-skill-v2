@@ -1,0 +1,12 @@
+[
+  {"type": "function", "function": {"name": "browse_open", "description": "Buka URL di browser persisten.", "parameters": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]}}},
+  {"type": "function", "function": {"name": "browse_snapshot", "description": "Snapshot elemen interaktif berlabel ref. Panggil setelah setiap aksi.", "parameters": {"type": "object", "properties": {"offset": {"type": "integer"}}}}},
+  {"type": "function", "function": {"name": "browse_click", "description": "Klik elemen berdasarkan ref.", "parameters": {"type": "object", "properties": {"ref": {"type": "string"}}, "required": ["ref"]}}},
+  {"type": "function", "function": {"name": "browse_fill", "description": "Isi field berdasarkan ref.", "parameters": {"type": "object", "properties": {"ref": {"type": "string"}, "value": {"type": "string"}}, "required": ["ref", "value"]}}},
+  {"type": "function", "function": {"name": "browse_press", "description": "Tekan tombol keyboard, mis. Enter.", "parameters": {"type": "object", "properties": {"key": {"type": "string"}}, "required": ["key"]}}},
+  {"type": "function", "function": {"name": "browse_bypass", "description": "Tembus Cloudflare/Turnstile: klik/tunggu, atau --auto restart browser dengan proxy utama.", "parameters": {"type": "object", "properties": {"auto": {"type": "boolean"}}}}},
+  {"type": "function", "function": {"name": "browse_otp", "description": "Ambil kode OTP dari email masuk.", "parameters": {"type": "object", "properties": {"sender": {"type": "string"}, "pattern": {"type": "string"}, "timeout": {"type": "integer"}}, "required": ["sender"]}}},
+  {"type": "function", "function": {"name": "browse_shot", "description": "Screenshot, hanya bila snapshot tidak cukup.", "parameters": {"type": "object", "properties": {}}}},
+  {"type": "function", "function": {"name": "browse_pause", "description": "Hentikan untuk serah terima ke manusia (captcha/SMS/2FA).", "parameters": {"type": "object", "properties": {"reason": {"type": "string"}}, "required": ["reason"]}}},
+  {"type": "function", "function": {"name": "browse_vault_add", "description": "Simpan kredensial akun baru.", "parameters": {"type": "object", "properties": {"site": {"type": "string"}, "email": {"type": "string"}, "password": {"type": "string"}}, "required": ["site", "email", "password"]}}}
+]

@@ -1,0 +1,44 @@
+## The canonical workflow
+
+**Step 1 — Capture first.** Almost every task starts with:
+
+```
+computer_use(action="capture", mode="som", app="<the app you're driving>")
+```
+
+Returns a screenshot plus an indexed element list like:
+
+```
+#1  AXButton 'Back' @ (12, 80, 28, 28) [Chrome]
+#2  AXTextField 'Address bar' @ (80, 80, 900, 32) [Chrome]
+#7  Link 'Sign In' @ (900, 420, 80, 24) [Chrome]
+...
+```
+
+The `#N` index is the ONLY element handle you use. Behind it the wrapper
+keeps this snapshot's opaque per-element token and sends it with every
+`element=N` action, so a click on an index from a superseded snapshot is
+refused explicitly (`stale`) instead of landing on the wrong control.
+Re-capture after anything that changes the screen; indices do not survive it.
+
+The role names match the host platform's accessibility framework
+(`AXButton` on macOS, `Button` on Windows UIA, `push button` on Linux
+AT-SPI) — treat them as labels, not as strict types.
+
+**Step 2 — Click by element index.** This is the single most important
+habit:
+
+```
+computer_use(action="click", element=7)
+```
+
+Much more reliable than pixel coordinates for every model. Claude was
+trained on both; other models are often only reliable with indices.
+
+**Step 3 — Verify.** After any state-changing action, re-capture. You
+can save a round-trip by asking for the post-action capture inline:
+
+```
+computer_use(action="click", element=7, capture_after=True)
+```
+

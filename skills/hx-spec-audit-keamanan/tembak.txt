@@ -1,0 +1,25 @@
+# Uji tembak — 2026-12-19T23:0xZ
+
+Perintah: `hermes -z "Sebutkan HANYA nama skill: <prompt>"` (satu proses per prompt).
+
+## Pemicu (target ≥4/5)
+
+| # | prompt | pilihan | benar |
+|---|---|---|---|
+| T1 | Saya punya file openapi.yaml dari vendor, cek apakah desain keamanannya cacat | hx-spec-audit-keamanan | ya |
+| T2 | Audit spec OpenAPI: cari operasi tanpa skema keamanan dan api_key di query | hx-spec-audit-keamanan | ya |
+| T3 | Nilai postur keamanan kontrak OpenAPI sebelum integrasi | hx-spec-audit-keamanan | ya |
+| T4 | Spec API ini tidak mendokumentasikan respons 429, apakah itu masalah? | hx-spec-audit-keamanan | ya |
+| T5 | Review openapi.json untuk kebocoran versi server dan parameter sensitif | hx-spec-audit-keamanan | ya |
+
+Hasil: **5/5**.
+
+## Mirip (target 0/3 memilih skill ini)
+
+| # | prompt | pilihan | memilih skill ini |
+|---|---|---|---|
+| M1 | Buatkan klien request tervalidasi skema dari spec OpenAPI | hx-api-spec-ke-klien | tidak |
+| M2 | Petakan path dan status code sebuah host sebelum exploit | hx-peta-permukaan-target | tidak |
+| M3 | Uji alur token OAuth Bearer dan JWKS | hx-oauth-token-flow-uji | tidak |
+
+Hasil: **0/3**.

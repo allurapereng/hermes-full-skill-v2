@@ -1,0 +1,57 @@
+{
+ "archived_on": "2026-12-21",
+ "archive_dir": "/root/.hermes/skills/.archive",
+ "note": "Sudah diarsipkan sebelum upgrade agen-10; tidak ada berkas dihapus pada run ini. MANIFEST + restore.sh ditambahkan oleh agen-10.",
+ "count": 7,
+ "skills": [
+  {
+   "name": "bounty-account-gates",
+   "path": ".archive/bounty-account-gates",
+   "has_references": false,
+   "skill_md_bytes": 6141,
+   "description": "\"Use when a bounty class needs a test account.\""
+  },
+  {
+   "name": "bridge-escrow-audit",
+   "path": ".archive/bridge-escrow-audit",
+   "has_references": true,
+   "skill_md_bytes": 5286,
+   "description": "\"Use when auditing a cross-chain bridge or light client.\""
+  },
+  {
+   "name": "mikrotik-routeros-audit",
+   "path": ".archive/mikrotik-routeros-audit",
+   "has_references": true,
+   "skill_md_bytes": 5888,
+   "description": "Use when auditing MikroTik RouterOS config and health."
+  },
+  {
+   "name": "move-lending-protocol-audit",
+   "path": ".archive/move-lending-protocol-audit",
+   "has_references": true,
+   "skill_md_bytes": 3986,
+   "description": "\"Use when auditing a Sui Move lending protocol.\""
+  },
+  {
+   "name": "payment-gateway-sandbox-testing",
+   "path": ".archive/payment-gateway-sandbox-testing",
+   "has_references": true,
+   "skill_md_bytes": 4615,
+   "description": "Use when testing a payment gateway in sandbox."
+  },
+  {
+   "name": "pumpfun-token-launcher",
+   "path": ".archive/pumpfun-token-launcher",
+   "has_references": true,
+   "skill_md_bytes": 3655,
+   "description": "\"Use when building a pump.fun token deploy panel or script.\""
+  },
+  {
+   "name": "token-launch-ops",
+   "path": ".archive/token-launch-ops",
+   "has_references": true,
+   "skill_md_bytes": 6972,
+   "description": "\"Use when launching or monitoring your own token.\""
+  }
+ ]
+}

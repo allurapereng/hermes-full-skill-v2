@@ -1,0 +1,27 @@
+## Detail references
+- `references/mcp-tool-quick-reference.md` — MCP Tool Quick Reference
+- `references/audio-reactive-glsl-proven-recipe.md` — Audio-Reactive GLSL (Proven Recipe)
+- `references/workflow.md` — Workflow
+- `references/references.md` — References
+- `references/3d-scene.md` — berkas pendukung skill ini
+- `references/animation.md` — berkas pendukung skill ini
+- `references/audio-reactive.md` — berkas pendukung skill ini
+- `references/dat-scripting.md` — berkas pendukung skill ini
+- `references/external-data.md` — berkas pendukung skill ini
+- `references/geometry-comp.md` — berkas pendukung skill ini
+- `references/glsl.md` — berkas pendukung skill ini
+- `references/layout-compositor.md` — berkas pendukung skill ini
+- `references/mcp-tools.md` — berkas pendukung skill ini
+- `references/midi-osc.md` — berkas pendukung skill ini
+- `references/network-patterns.md` — berkas pendukung skill ini
+- `references/operator-tips.md` — berkas pendukung skill ini
+- `references/operators.md` — berkas pendukung skill ini
+- `references/panel-ui.md` — berkas pendukung skill ini
+- `references/particles.md` — berkas pendukung skill ini
+- `references/pitfalls.md` — berkas pendukung skill ini
+- `references/postfx.md` — berkas pendukung skill ini
+- `references/projection-mapping.md` — berkas pendukung skill ini
+- `references/python-api.md` — berkas pendukung skill ini
+- `references/replicator.md` — berkas pendukung skill ini
+- `references/troubleshooting.md` — berkas pendukung skill ini
+

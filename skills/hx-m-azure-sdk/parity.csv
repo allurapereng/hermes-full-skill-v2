@@ -1,0 +1,445 @@
+sumber,kapabilitas,tujuan
+azure-ai-contentsafety-java,**Blocklist Delay**: Changes take ~5 minutes to take effect,references/ai-contentsafety.md#blocklist
+azure-ai-contentsafety-java,**Category Selection**: Only request needed categories to reduce latency,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-java,**Severity Thresholds**: Typically block severity >= 4 for strict moderation,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-java,**Batch Processing**: Process multiple items in parallel for throughput,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,**Caching**: Cache blocklist results where appropriate,references/ai-contentsafety.md#blocklist
+azure-ai-contentsafety-java,Installation,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,Client Creation,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,With API Key,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,With DefaultAzureCredential,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,Key Concepts,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,Harm Categories,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-java,Severity Levels,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-java,"Text: 0-7 scale (default outputs 0, 2, 4, 6)",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,"Image: 0, 2, 4, 6 (trimmed scale)",references/ai-contentsafety.md#analisa-gambar
+azure-ai-contentsafety-java,"""content safety Java""",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,"""content moderation Azure""",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,"""analyze text safety""",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,"""image moderation Java""",references/ai-contentsafety.md#analisa-gambar
+azure-ai-contentsafety-java,"""blocklist management""",references/ai-contentsafety.md#blocklist
+azure-ai-contentsafety-java,"""hate speech detection""",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,"""harmful content filter""",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-java,references/asli.md,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,**Use blocklists** for domain-specific terms,references/ai-contentsafety.md#blocklist
+azure-ai-contentsafety-py,**Set severity thresholds** appropriate for your use case,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-py,**Handle multiple categories** — content can be harmful in multiple ways,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-py,**Use halt_on_blocklist_hit** for immediate rejection,references/ai-contentsafety.md#blocklist
+azure-ai-contentsafety-py,**Log analysis results** for audit and improvement,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,**Consider 8-severity mode** for finer-grained control,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-py,**Pre-moderate AI outputs** before showing to users,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,Installation,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,Environment Variables,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,Authentication,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,API Key,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,Entra ID,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-py,references/asli.md,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,**Always use isUnexpected()** - Type guard for error handling,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,**Set appropriate thresholds** - Different categories may need different severity thresholds,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-ts,**Use blocklists for domain-specific terms** - Supplement AI detection with custom rules,references/ai-contentsafety.md#blocklist
+azure-ai-contentsafety-ts,**Log moderation decisions** - Keep audit trail for compliance,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,"**Handle edge cases** - Empty text, very long text, unsupported image formats",references/ai-contentsafety.md#analisa-gambar
+azure-ai-contentsafety-ts,Installation,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,Environment Variables,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,Authentication,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,API Key,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,DefaultAzureCredential,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,Analyze Text,references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,Analyze Image,references/ai-contentsafety.md#analisa-gambar
+azure-ai-contentsafety-ts,"`FourSeverityLevels` (default): Returns 0, 2, 4, 6",references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-ts,`EightSeverityLevels`: Returns 0-7,references/ai-contentsafety.md#analisa-teks
+azure-ai-contentsafety-ts,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-contentsafety.md#pasang--klien
+azure-ai-contentsafety-ts,references/asli.md,references/ai-contentsafety.md#pasang--klien
+azure-ai-projects-py,"Establish the exact tenant/project, installed versions, requested resources and data classification.",references/ai-foundry.md#batas-versi--env
+azure-ai-projects-py,Read deployment/connection metadata before selecting a model; do not auto-select the first vaguely matching deployment.,references/ai-foundry.md#batas-versi--env
+azure-ai-projects-py,Setup and version boundary,references/ai-foundry.md#batas-versi--env
+azure-ai-projects-py,Example: create one explicitly requested versioned agent,references/ai-foundry.md#batas-versi--env
+azure-ai-projects-py,Safe workflow,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,Batch evaluation helper,references/ai-foundry.md#evaluasi-batch
+azure-ai-projects-py,Limitations,references/ai-foundry.md#batasan
+azure-ai-projects-py,[Agent operations](references/agents.md) and [tool boundaries](references/tools.md),references/ai-foundry.md#alur-aman
+azure-ai-projects-py,"[Evaluation](references/evaluation.md), [built-ins](references/built-in-evaluators.md), [custom evaluators](references/custom-evaluators.md)",references/ai-foundry.md#evaluasi-batch
+azure-ai-projects-py,"[Connections](references/connections.md), [deployments](references/deployments.md), [datasets/indexes](references/datasets-indexes.md)",references/ai-foundry.md#batas-versi--env
+azure-ai-projects-py,"[Async patterns](references/async-patterns.md), [checked API snapshot](references/api-reference.md)",references/ai-foundry.md#alur-aman
+azure-ai-projects-py,references/agents.md,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,references/api-reference.md,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,references/asli.md,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,references/async-patterns.md,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,references/built-in-evaluators.md,references/ai-foundry.md#evaluasi-batch
+azure-ai-projects-py,references/connections.md,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,references/custom-evaluators.md,references/ai-foundry.md#evaluasi-batch
+azure-ai-projects-py,references/datasets-indexes.md,references/ai-foundry.md#alur-aman
+azure-ai-projects-py,scripts/run_batch_evaluation.py,references/ai-foundry.md#evaluasi-batch
+azure-ai-translation-document-py,**Use SAS tokens** with minimal required permissions,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,**Monitor long-running operations** with `poller.status()`,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,**Handle document-level errors** by iterating document statuses,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,**Use glossaries** for domain-specific terminology,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,**Separate target containers** for each language,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,**Use async client** for multiple concurrent jobs,references/ai-translation.md#teks
+azure-ai-translation-document-py,**Check supported formats** before submitting documents,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,Installation,references/ai-translation.md
+azure-ai-translation-document-py,Environment Variables,references/ai-translation.md
+azure-ai-translation-document-py,Authentication,references/ai-translation.md#teks
+azure-ai-translation-document-py,API Key,references/ai-translation.md#teks
+azure-ai-translation-document-py,Entra ID (Recommended),references/ai-translation.md#teks
+azure-ai-translation-document-py,Source and target containers must be Azure Blob Storage,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,Use SAS tokens with appropriate permissions:,references/ai-translation.md#dokumen-batch-format-terjaga
+azure-ai-translation-document-py,"Source: Read, List",references/ai-translation.md#teks
+azure-ai-translation-document-py,"Target: Write, List",references/ai-translation.md#teks
+azure-ai-translation-document-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-translation.md#teks
+azure-ai-translation-document-py,references/asli.md,references/ai-translation.md#teks
+azure-ai-translation-text-py,**Batch translations** — Send multiple texts in one request (up to 100),references/ai-translation.md#teks
+azure-ai-translation-text-py,**Specify source language** when known to improve accuracy,references/ai-translation.md#teks
+azure-ai-translation-text-py,**Use async client** for high-throughput scenarios,references/ai-translation.md#teks
+azure-ai-translation-text-py,**Cache language list** — Supported languages don't change frequently,references/ai-translation.md#teks
+azure-ai-translation-text-py,**Handle profanity** appropriately for your application,references/ai-translation.md#teks
+azure-ai-translation-text-py,**Use html text_type** when translating HTML content,references/ai-translation.md#teks
+azure-ai-translation-text-py,**Include alignment** for applications needing word mapping,references/ai-translation.md#teks
+azure-ai-translation-text-py,Installation,references/ai-translation.md
+azure-ai-translation-text-py,Environment Variables,references/ai-translation.md
+azure-ai-translation-text-py,Authentication,references/ai-translation.md#teks
+azure-ai-translation-text-py,API Key with Region,references/ai-translation.md#teks
+azure-ai-translation-text-py,API Key with Custom Endpoint,references/ai-translation.md#teks
+azure-ai-translation-text-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-translation.md#teks
+azure-ai-translation-text-py,references/asli.md,references/ai-translation.md#teks
+azure-ai-vision-imageanalysis-java,Installation,references/ai-vision-voice.md
+azure-ai-vision-imageanalysis-java,Client Creation,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,With API Key,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Async Client,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,With DefaultAzureCredential,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Visual Features,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Core Patterns,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Generate Caption,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Generate Caption from URL,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Extract Text (OCR),references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Detect Objects,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Get Tags,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"Formats: JPEG, PNG, GIF, BMP, WEBP, ICO, TIFF, MPO",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Size: < 20 MB,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,Dimensions: 50x50 to 16000x16000 pixels,references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""image analysis Java""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""Azure Vision SDK""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""image captioning""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""OCR image text extraction""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""object detection image""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""smart crop thumbnail""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"""detect people image""",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-vision-voice.md#image-analysis
+azure-ai-vision-imageanalysis-java,references/asli.md,references/ai-vision-voice.md#image-analysis
+azure-ai-voicelive-java,**Use async client** — VoiceLive requires reactive patterns,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Configure turn detection** for natural conversation flow,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Enable noise reduction** for better speech recognition,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Handle interruptions** gracefully with `setInterruptResponse(true)`,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Use Whisper transcription** for input audio transcription,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Close sessions** properly when conversation ends,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,Installation,references/ai-vision-voice.md
+azure-ai-voicelive-java,Environment Variables,references/ai-vision-voice.md
+azure-ai-voicelive-java,Authentication,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,API Key,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,DefaultAzureCredential (Recommended),references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,Key Concepts,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Sample Rate**: 24kHz (24000 Hz),references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Bit Depth**: 16-bit PCM,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,**Channels**: Mono (1 channel),references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,"**Format**: Signed PCM, little-endian",references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-ai-voicelive-java,references/asli.md,references/ai-vision-voice.md#voice-live-real-time-bidirectional
+azure-communication-callingserver-java,Migration to Call Automation,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Class Name Changes,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Legacy Client Creation,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Legacy Recording,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,For New Development,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Trigger Phrases,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Limitations,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Making outbound calls,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Answering incoming calls,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Call recording,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,DTMF recognition,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Text-to-speech / speech-to-text,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Adding/removing participants,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,Call transfer,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,"""callingserver legacy"", ""deprecated calling SDK""",references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,"""migrate callingserver to callautomation""",references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/comms.md#call-automation-pengganti-calling-server
+azure-communication-callingserver-java,references/asli.md,references/comms.md#call-automation-pengganti-calling-server
+azure-communication-sms-java,**Phone Number Format** - Use E.164 format: `+[country code][number]`,references/comms.md#sms
+azure-communication-sms-java,"**Delivery Reports** - Enable for critical messages (OTP, alerts)",references/comms.md#sms
+azure-communication-sms-java,**Tagging** - Use tags to correlate messages with business context,references/comms.md#sms
+azure-communication-sms-java,**Error Handling** - Check `isSuccessful()` for each recipient individually,references/comms.md#sms
+azure-communication-sms-java,**Rate Limiting** - Implement retry with backoff for 429 responses,references/comms.md#sms
+azure-communication-sms-java,**Bulk Sending** - Use batch send for multiple recipients (more efficient),references/comms.md#sms
+azure-communication-sms-java,Installation,references/comms.md
+azure-communication-sms-java,Client Creation,references/comms.md#sms
+azure-communication-sms-java,Send SMS to Single Recipient,references/comms.md#sms
+azure-communication-sms-java,Send SMS to Multiple Recipients,references/comms.md#sms
+azure-communication-sms-java,Send Options,references/comms.md#sms
+azure-communication-sms-java,Response Handling,references/comms.md#sms
+azure-communication-sms-java,"""send SMS Java"", ""text message Java""",references/comms.md#sms
+azure-communication-sms-java,"""SMS notification"", ""OTP SMS"", ""bulk SMS""",references/comms.md#sms
+azure-communication-sms-java,"""delivery report SMS"", ""Azure Communication Services SMS""",references/comms.md#sms
+azure-communication-sms-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/comms.md#sms
+azure-communication-sms-java,references/asli.md,references/comms.md#sms
+azure-compute-batch-java,**Use Entra ID** — Preferred over shared key for authentication,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,**Use management SDK for pools** — `azure-resourcemanager-batch` supports managed identities,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,**Batch task creation** — Use `createTaskCollection` or `createTasks` for multiple tasks,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,"**Handle LRO properly** — Pool resize, delete operations are long-running",references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,**Monitor task counts** — Use `getJobTaskCounts` to track progress,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,**Set constraints** — Configure `maxWallClockTime` and `maxTaskRetryCount`,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,**Use low-priority nodes** — Cost savings for fault-tolerant workloads,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,**Enable autoscale** — Dynamically adjust pool size based on workload,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,Installation,references/ops-observability.md
+azure-compute-batch-java,Prerequisites,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,Environment Variables,references/ops-observability.md
+azure-compute-batch-java,Client Creation,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,Azure Batch account,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,Pool configured with compute nodes,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,Azure subscription,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-compute-batch-java,references/asli.md,references/ops-observability.md#batch-java--kerja-paralel-besar
+azure-containerregistry-py,**Use Entra ID** for authentication in production,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,**Delete by digest** not tag to avoid orphaned images,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,**Lock production images** with can_delete=False,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,**Clean up untagged manifests** regularly,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,**Use async client** for high-throughput operations,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,**Order by last_updated** to find recent/old images,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,**Check manifest.tags** before deleting to avoid removing tagged images,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,Installation,references/ops-observability.md
+azure-containerregistry-py,Environment Variables,references/ops-observability.md
+azure-containerregistry-py,Authentication,references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,Entra ID (Recommended),references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,Anonymous Access (Public Registry),references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ops-observability.md#container-registry-py--artefak-oci
+azure-containerregistry-py,references/asli.md,references/ops-observability.md#container-registry-py--artefak-oci
+azure-cosmos-db-py,**RBAC Authentication**: Use `DefaultAzureCredential` in Azure — never store keys in code,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,**Emulator-Only Keys**: Hardcode the well-known emulator key only for local development,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,**Parameterized Queries**: Always use `@parameter` syntax — never string concatenation,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,**Partition Key Validation**: Validate partition key access matches user authorization,references/cosmos.md#partition-key
+azure-cosmos-db-py,**Single Responsibility**: Client module handles connection; services handle business logic,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,**Graceful Degradation**: Services return `None`/`[]` when Cosmos unavailable,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,"**Consistent Naming**: `_doc_to_model()`, `_model_to_doc()`, `_use_cosmos()`",references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,**Type Hints**: Full typing on all public methods,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,"**CamelCase Aliases**: Use `Field(alias=""camelCase"")` for JSON serialization",references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Bundled upstream support,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Restored helper safety,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Installation,references/cosmos.md
+azure-cosmos-db-py,Graceful degradation when Cosmos unavailable,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Retry logic with exponential backoff for transient failures,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Connection pooling via singleton pattern,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Zero secrets in code (RBAC via DefaultAzureCredential),references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,Parameterized queries prevent injection,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Partition routing does not authorize tenants; enforce membership/roles before accepting workspace IDs,references/cosmos.md#partition-key
+azure-cosmos-db-py,Five-tier model pattern enables schema evolution,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Service layer decouples business logic from storage,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,Consistent patterns across all entity services,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,Dependency injection via `get_container()`,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Easy mocking with module-level globals,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Clear separation enables unit testing without Cosmos,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Async wrapping prevents blocking FastAPI event loop,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Minimal document conversion overhead,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,Partition key queries avoid cross-partition scans,references/cosmos.md#partition-key
+azure-cosmos-db-py,references/asli.md,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,references/client-setup.md,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,references/error-handling.md,references/cosmos.md#python--klien--crud
+azure-cosmos-db-py,references/partitioning.md,references/cosmos.md#partition-key
+azure-cosmos-db-py,references/service-layer.md,references/cosmos.md#pola-service-layer-produksi-py-dari-cosmos-db-py
+azure-cosmos-db-py,references/testing.md,references/cosmos.md#python--klien--crud
+azure-cosmos-java,"**Reuse CosmosClient** — Create once, reuse throughout application",references/cosmos.md#java
+azure-cosmos-java,**Use async client** for high-throughput scenarios,references/cosmos.md#python--klien--crud
+azure-cosmos-java,**Choose partition key carefully** — Affects performance and scalability,references/cosmos.md#partition-key
+azure-cosmos-java,**Enable content response on write** for immediate access to created items,references/cosmos.md#java
+azure-cosmos-java,**Configure preferred regions** for geo-distributed applications,references/cosmos.md#java
+azure-cosmos-java,**Handle 429 errors** with retry policies (built-in by default),references/cosmos.md#java
+azure-cosmos-java,**Use direct mode** for lowest latency in production,references/cosmos.md#java
+azure-cosmos-java,Installation,references/cosmos.md
+azure-cosmos-java,Environment Variables,references/cosmos.md
+azure-cosmos-java,Authentication,references/cosmos.md#python--klien--crud
+azure-cosmos-java,Key-based Authentication,references/cosmos.md#python--klien--crud
+azure-cosmos-java,Async Client,references/cosmos.md#python--klien--crud
+azure-cosmos-java,High cardinality (many distinct values),references/cosmos.md#python--klien--crud
+azure-cosmos-java,Even distribution of data and requests,references/cosmos.md#python--klien--crud
+azure-cosmos-java,Frequently used in queries,references/cosmos.md#python--klien--crud
+azure-cosmos-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/cosmos.md#python--klien--crud
+azure-cosmos-java,references/asli.md,references/cosmos.md#python--klien--crud
+azure-cosmos-py,**Always specify partition key** for point reads and queries,references/cosmos.md#partition-key
+azure-cosmos-py,**Use parameterized queries** to prevent injection and improve caching,references/cosmos.md#python--klien--crud
+azure-cosmos-py,**Avoid cross-partition queries** when possible,references/cosmos.md#partition-key
+azure-cosmos-py,**Use stable IDs carefully**; upsert replaces existing contents and is not a concurrency or logical-operation deduplication guarantee,references/cosmos.md#python--klien--crud
+azure-cosmos-py,**Use async client** for high-throughput scenarios,references/cosmos.md#python--klien--crud
+azure-cosmos-py,**Design partition key** for even data distribution,references/cosmos.md#partition-key
+azure-cosmos-py,**Use `read_item`** instead of query for single document retrieval,references/cosmos.md#python--klien--crud
+azure-cosmos-py,Bundled upstream support,references/cosmos.md#python--klien--crud
+azure-cosmos-py,Supporting material availability,references/cosmos.md#python--klien--crud
+azure-cosmos-py,Installation,references/cosmos.md
+azure-cosmos-py,Environment Variables,references/cosmos.md
+azure-cosmos-py,Authentication,references/cosmos.md#python--klien--crud
+azure-cosmos-py,`<support-root>/scripts/setup_cosmos_container.py`,references/cosmos.md#python--klien--crud
+azure-cosmos-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/cosmos.md#python--klien--crud
+azure-cosmos-py,references/asli.md,references/cosmos.md#python--klien--crud
+azure-cosmos-py,references/partitioning.md,references/cosmos.md#partition-key
+azure-cosmos-py,references/query-patterns.md,references/cosmos.md#python--klien--crud
+azure-eventhub-java,"**Use EventProcessorClient**: For production, provides load balancing and checkpointing",references/messaging-eventhub.md#java
+azure-eventhub-java,**Batch Events**: Use `EventDataBatch` for efficient sending,references/messaging-eventhub.md#python
+azure-eventhub-java,**Partition Keys**: Use for ordering guarantees within a partition,references/messaging-eventhub.md#python
+azure-eventhub-java,"**Checkpointing**: Checkpoint after durable processing; replay remains possible, so consumers must be idempotent",references/messaging-eventhub.md#java
+azure-eventhub-java,**Error Handling**: Handle transient errors with retries,references/messaging-eventhub.md#python
+azure-eventhub-java,**Close Clients**: Always close producer/consumer when done,references/messaging-eventhub.md#java
+azure-eventhub-java,Installation,references/messaging-eventhub.md
+azure-eventhub-java,Client Creation,references/messaging-eventhub.md#python
+azure-eventhub-java,EventHubProducerClient,references/messaging-eventhub.md#python
+azure-eventhub-java,With DefaultAzureCredential,references/messaging-eventhub.md#python
+azure-eventhub-java,EventHubConsumerClient,references/messaging-eventhub.md#python
+azure-eventhub-java,Async Clients,references/messaging-eventhub.md#python
+azure-eventhub-java,"""Event Hubs Java""",references/messaging-eventhub.md#java
+azure-eventhub-java,"""event streaming Azure""",references/messaging-eventhub.md#java
+azure-eventhub-java,"""real-time data ingestion""",references/messaging-eventhub.md#python
+azure-eventhub-java,"""EventProcessorClient""",references/messaging-eventhub.md#java
+azure-eventhub-java,"""event hub producer consumer""",references/messaging-eventhub.md#java
+azure-eventhub-java,"""partition processing""",references/messaging-eventhub.md#python
+azure-eventhub-java,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/messaging-eventhub.md#python
+azure-eventhub-java,references/asli.md,references/messaging-eventhub.md#python
+azure-eventhub-py,**Use batches** for sending multiple events,references/messaging-eventhub.md#python
+azure-eventhub-py,**Use checkpoint store** in production for reliable processing,references/messaging-eventhub.md#java
+azure-eventhub-py,**Use async client** for high-throughput scenarios,references/messaging-eventhub.md#python
+azure-eventhub-py,**Use partition keys** for ordered delivery within a partition,references/messaging-eventhub.md#python
+azure-eventhub-py,**Handle batch size limits** — catch ValueError when batch is full,references/messaging-eventhub.md#python
+azure-eventhub-py,**Use context managers** (`with`/`async with`) for proper cleanup,references/messaging-eventhub.md#python
+azure-eventhub-py,**Set appropriate consumer groups** for different applications,references/messaging-eventhub.md#python
+azure-eventhub-py,Bundled upstream support,references/messaging-eventhub.md#python
+azure-eventhub-py,Restored helper safety,references/messaging-eventhub.md#python
+azure-eventhub-py,Installation,references/messaging-eventhub.md
+azure-eventhub-py,Environment Variables,references/messaging-eventhub.md
+azure-eventhub-py,Authentication,references/messaging-eventhub.md#python
+azure-eventhub-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/messaging-eventhub.md#python
+azure-eventhub-py,references/asli.md,references/messaging-eventhub.md#python
+azure-eventhub-py,references/checkpointing.md,references/messaging-eventhub.md#java
+azure-eventhub-py,references/partitions.md,references/messaging-eventhub.md#python
+azure-eventhub-py,scripts/setup_consumer.py,references/messaging-eventhub.md#python
+azure-mgmt-apicenter-py,**Use workspaces** to organize APIs by team or domain,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,**Define metadata schemas** for consistent governance,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,**Track deployments** to understand where APIs are running,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,**Import specifications** to enable API analysis and linting,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,**Use lifecycle stages** to track API maturity,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,**Add contacts** for API ownership and support,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,Installation,references/mgmt.md
+azure-mgmt-apicenter-py,Environment Variables,references/mgmt.md
+azure-mgmt-apicenter-py,Authentication,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,Create API Center,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,List API Centers,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,Register an API,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-apicenter-py,references/asli.md,references/mgmt.md#api-center--inventaris--tata-kelola-api
+azure-mgmt-botservice-py,**Use DefaultAzureCredential** for authentication,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,"**Start with F0 SKU** for development, upgrade to S1 for production",references/mgmt.md#bot-service
+azure-mgmt-botservice-py,**Store MSA App ID/Secret securely** — use Key Vault,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,**Enable only needed channels** — reduces attack surface,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,**Rotate Direct Line keys** periodically,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,**Use managed identity** when possible for bot connections,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,**Configure proper CORS** for Web Chat channel,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,Installation,references/mgmt.md
+azure-mgmt-botservice-py,Environment Variables,references/mgmt.md
+azure-mgmt-botservice-py,Authentication,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,Create a Bot,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,Get Bot Details,references/mgmt.md#bot-service
+azure-mgmt-botservice-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/mgmt.md#bot-service
+azure-mgmt-botservice-py,references/asli.md,references/mgmt.md#bot-service
+azure-mgmt-fabric-py,**Use DefaultAzureCredential** for authentication,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Suspend unused capacities** to reduce costs,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Start with smaller SKUs** and scale up as needed,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Use tags** for cost tracking and organization,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Check name availability** before creating capacities,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Handle LRO properly** — don't assume immediate completion,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Set up capacity admins** — specify users who can manage workspaces,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,**Monitor capacity usage** via Azure Monitor metrics,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,Installation,references/mgmt.md
+azure-mgmt-fabric-py,Environment Variables,references/mgmt.md
+azure-mgmt-fabric-py,Authentication,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,Create Fabric Capacity,references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/mgmt.md#fabric--kapasitas
+azure-mgmt-fabric-py,references/asli.md,references/mgmt.md#fabric--kapasitas
+azure-microsoft-playwright-testing-ts,**Use Entra ID auth** — More secure than access tokens,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,**Provide explicit credential** — Always pass `credential: new DefaultAzureCredential()`,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,"**Enable artifacts** — Set `trace: ""on-first-retry""`, `video: ""retain-on-failure""` in config",references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,**Scale workers** — Use `--workers=20` or higher for parallel execution,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,**Region selection** — Choose region closest to your test targets,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,"**HTML reporter first** — When using Azure reporter, list HTML reporter before Azure reporter",references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,Installation,references/ops-observability.md
+azure-microsoft-playwright-testing-ts,Environment Variables,references/ops-observability.md
+azure-microsoft-playwright-testing-ts,Authentication,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,Microsoft Entra ID (Recommended),references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,Custom Credential,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,Core Workflow,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,Playwright version 1.47+ (basic usage),references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,Playwright version 1.57+ (Azure reporter features),references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,uses: actions/checkout@v4,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,name: Azure Login,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,run: npm ci,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,name: Run Tests,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,task: AzureCLI@2,references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ops-observability.md#playwright-testing-ts
+azure-microsoft-playwright-testing-ts,references/asli.md,references/ops-observability.md#playwright-testing-ts
+azure-monitor-opentelemetry-py,**Call configure_azure_monitor() early** — Before importing instrumented libraries,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,**Use environment variables** for connection string in production,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,**Set cloud role name** for multi-service applications,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,**Enable sampling** in high-traffic applications,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,**Use structured logging** for better log analytics queries,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,**Add custom attributes** to spans for better debugging,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,**Use AAD authentication** for production workloads,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,Installation,references/ops-observability.md
+azure-monitor-opentelemetry-py,Environment Variables,references/ops-observability.md
+azure-monitor-opentelemetry-py,Quick Start,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,Explicit Configuration,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,With Flask,references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/ops-observability.md#monitor--opentelemetry-py
+azure-monitor-opentelemetry-py,references/asli.md,references/ops-observability.md#monitor--opentelemetry-py
+azure-servicebus-dotnet,"**Use singletons** — Clients, senders, receivers, and processors are thread-safe",references/messaging-servicebus.md#net
+azure-servicebus-dotnet,**Always dispose** — Use `await using` or call `DisposeAsync()`,references/messaging-servicebus.md#net
+azure-servicebus-dotnet,"**Dispose order** — Close senders/receivers/processors first, then client",references/messaging-servicebus.md#net
+azure-servicebus-dotnet,**Use DefaultAzureCredential** — Prefer over connection strings for production,references/messaging-servicebus.md#python
+azure-servicebus-dotnet,**Use processors for background work** — Handles lock renewal automatically,references/messaging-servicebus.md#net
+azure-servicebus-dotnet,**Use safe batching** — `CreateMessageBatchAsync()` and `TryAddMessage()`,references/messaging-servicebus.md#python
+azure-servicebus-dotnet,**Handle transient errors** — Use `ServiceBusException.Reason`,references/messaging-servicebus.md#python
+azure-servicebus-dotnet,**Configure transport** — Use `AmqpWebSockets` if ports 5671/5672 are blocked,references/messaging-servicebus.md#net
+azure-servicebus-dotnet,**Set appropriate lock duration** — Default is 30 seconds,references/messaging-servicebus.md#net
+azure-servicebus-dotnet,**Use sessions for ordering** — FIFO within a session,references/messaging-servicebus.md#python
+azure-servicebus-dotnet,Installation,references/messaging-servicebus.md
+azure-servicebus-dotnet,Environment Variables,references/messaging-servicebus.md
+azure-servicebus-dotnet,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/messaging-servicebus.md#python
+azure-servicebus-dotnet,references/asli.md,references/messaging-servicebus.md#python
+azure-servicebus-py,**Use async client** for production workloads,references/messaging-servicebus.md#python
+azure-servicebus-py,**Use context managers** (`async with`) for proper cleanup,references/messaging-servicebus.md#python
+azure-servicebus-py,**Complete messages** after successful processing,references/messaging-servicebus.md#python
+azure-servicebus-py,**Use dead-letter queue** for poison messages,references/messaging-servicebus.md#python
+azure-servicebus-py,"**Use sessions** for ordered, FIFO processing",references/messaging-servicebus.md#python
+azure-servicebus-py,**Use message batches** for high-throughput scenarios,references/messaging-servicebus.md#python
+azure-servicebus-py,**Set `max_wait_time`** to avoid infinite blocking,references/messaging-servicebus.md#python
+azure-servicebus-py,Bundled upstream support,references/messaging-servicebus.md#python
+azure-servicebus-py,Restored helper safety,references/messaging-servicebus.md#python
+azure-servicebus-py,Installation,references/messaging-servicebus.md
+azure-servicebus-py,Environment Variables,references/messaging-servicebus.md
+azure-servicebus-py,Example boundaries,references/messaging-servicebus.md#python
+azure-servicebus-py,"Stop and ask for clarification if required inputs, permissions, safety boundaries, or success criteria are missing.",references/messaging-servicebus.md#python
+azure-servicebus-py,references/asli.md,references/messaging-servicebus.md#python
+azure-servicebus-py,references/dead-letter.md,references/messaging-servicebus.md#python
+azure-servicebus-py,references/patterns.md,references/messaging-servicebus.md#python
+azure-servicebus-py,scripts/setup_servicebus.py,references/messaging-servicebus.md#python
+azure-storage-queue-rust,"**Use `cargo add` to manage dependencies, never edit `Cargo.toml` directly.** Add and remove Rust SDK dependencies with cargo commands instead of manual manifest edits.",references/storage-queue-rust.md
+azure-storage-queue-rust,"**Use `DeveloperToolsCredential`** for local dev, **`ManagedIdentityCredential`** for production — Rust does not provide a single `DefaultAzureCredential` type",references/storage-queue-rust.md
+azure-storage-queue-rust,**Never hardcode credentials** — use environment variables or managed identity,references/storage-queue-rust.md
+azure-storage-queue-rust,**Assign RBAC roles** — ensure appropriate queue data roles for the identity,references/storage-queue-rust.md
+azure-storage-queue-rust,**Use `QueueServiceClient` as the entry point** and derive `QueueClient` from it via `queue_client()`,references/storage-queue-rust.md
+azure-storage-queue-rust,**Delete messages after processing** — use the message ID and pop receipt from `receive_messages`,references/storage-queue-rust.md
+azure-storage-queue-rust,"**Reuse clients** — clients are thread-safe; create once, share across tasks",references/storage-queue-rust.md
+azure-storage-queue-rust,Installation,references/storage-queue-rust.md
+azure-storage-queue-rust,Environment Variables,references/storage-queue-rust.md
+azure-storage-queue-rust,Authentication,references/storage-queue-rust.md
+azure-storage-queue-rust,Client Types,references/storage-queue-rust.md
+azure-storage-queue-rust,Core Workflow,references/storage-queue-rust.md
+azure-storage-queue-rust,An app needs to send or receive messages from Azure Queue Storage in Rust,references/storage-queue-rust.md
+azure-storage-queue-rust,You need to create or manage queues,references/storage-queue-rust.md
+azure-storage-queue-rust,"You need to peek, receive, or delete queue messages",references/storage-queue-rust.md
+azure-storage-queue-rust,You need RBAC-based auth for queue operations,references/storage-queue-rust.md
+azure-storage-queue-rust,"Verify commands, generated code, dependencies, credentials, and external service behavior before applying changes.",references/storage-queue-rust.md
+azure-storage-queue-rust,references/asli.md,references/storage-queue-rust.md

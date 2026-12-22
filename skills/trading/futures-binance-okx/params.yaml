@@ -1,0 +1,54 @@
+# PARAMETER BOT FUTURES — paket "tidak rugi" (90 hari pertama)
+# Dipakai engine bot/futures_bot.py dan panel /trade.
+mode: paper            # paper | live  (live butuh API key bursa, belum dipasang)
+exchange: okx          # okx | binance  (data harga: OKX publik)
+
+risk:
+  per_trade: 0.005          # 0,5% equity per trade
+  total_open: 0.03          # total risiko terbuka ≤ 3%
+  max_positions: 3
+  daily_loss_stop: 0.02
+  weekly_loss_stop: 0.05
+  dd_throttle: 0.10
+  dd_stop: 0.15
+  margin_used_max: 0.20
+  leverage_max_swing: 5
+
+fees:                       # angka nyata akun wajib ditarik saat live
+  okx:     {maker: 0.00020, taker: 0.00050}
+  binance: {maker: 0.00018, taker: 0.00045}
+
+gates:
+  min_sl_pct: 0.012         # d_SL minimum 1,2%
+  min_rr: 2.0
+  min_winrate_margin: 0.08  # W_real ≥ W_BE + 8 poin persen
+  max_f_cost_R: 0.35        # f maksimum 0,35R
+  min_setup_score: 7        # skor kualitas setup 0–10
+  funding_max_of_risk: 0.15 # hold lewat funding hanya bila ≤ 15% risiko
+
+exec:
+  entry_mode: maker_first
+  sl_type: stop_market_mark
+  partial: [0.4, 0.3, 0.3]
+  be_at_R: 1.0
+  trailing_atr_mult: 1.5
+  max_trades_per_day: 3
+
+sessions:
+  priority: [london, new_york]
+  off_hours_size: 0.7
+  weekend_size: 0.5
+  news_blackout_min: 15
+
+strategy:
+  active: [breakout_retest, fvg_mitigation, funding_fade]
+  tf_bias: 4H
+  tf_trigger: 15m
+
+reconcile:
+  interval_s: 60
+  heartbeat_timeout_s: 90
+
+kill_switch:
+  file: /root/TRADE/futures binance okx/state/KILL
+  action: flatten_and_cancel_all

@@ -1,0 +1,6 @@
+id,bounty,reward,durasi,media,hasil,rating,catatan
+01a20e99,one-emoji-one-smile,0.00,25m,teks,kirim,menunggu,emoji 🤗 dari 17 kandidat; check 16 pass/0 fail
+01a20ec5,news-image-20261124,100.00,55m,gambar,kirim,menunggu,poster 1024x1024; v1 dibuang (3 peristiwa beda tanggal); v2 6 peristiwa terverifikasi; headline >=10 px @300 px
+01a20f0e,news-image-20261123,100.00,50m,gambar,kirim,menunggu,poster 23 Nov; 50 tempat berbayar; pipeline poster teruji
+-,office-jokes/one-word-grandma/out-of-office,0.00,3x20m,teks,kirim,menunggu,3 entri teks otomatis oleh mesin.py
+-,tiny-stack-vm-01-run-20261122,100.00,?,kode,proses,menunggu,bounty $100 10 tempat 15.907 entri; sedang dikerjakan sesi agen

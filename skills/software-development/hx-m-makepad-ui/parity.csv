@@ -1,0 +1,276 @@
+sumber,kapabilitas,tujuan
+makepad-dsl+makepad-platform+makepad-shaders+makepad-widgets,Supporting material availability,dsl.md#sintaks-dsl
+makepad-dsl,Makepad DSL Skill,dsl.md#sintaks-dsl
+makepad-dsl,**Writing code**: Generate DSL code following the pa,dsl.md#sintaks-dsl
+makepad-dsl,"**Answering questions**: Explain DSL syntax, inherit",dsl.md#sintaks-dsl
+makepad-dsl,"You need help with Makepad `live_design!` syntax, ob",dsl.md#sintaks-dsl
+makepad-dsl,"The task involves widget declarations, property over",dsl.md#sintaks-dsl
+makepad-dsl,You want Makepad DSL-specific examples rather than g,dsl.md#sintaks-dsl
+makepad-dsl,`./references/dsl-syntax.md` - Complete DSL syntax r,dsl.md#sintaks-dsl
+makepad-dsl,`./references/inheritance.md` - Inheritance patterns,warisan.md#warisan-prototype
+makepad-dsl+makepad-platform+makepad-shaders+makepad-widgets+makepad-2-0-widgets,IMPORTANT: Documentation Completeness Check,dsl.md#sintaks-dsl
+makepad-dsl,Report missing references; the sync command is not b,dsl.md#sintaks-dsl
+makepad-dsl+makepad-platform,Still answer based on SKILL.md patterns + built-in k,dsl.md#sintaks-dsl
+makepad-dsl,1. Anonymous Object,dsl.md#sintaks-dsl
+makepad-dsl,2. Named Object (Prototype),warisan.md#warisan-prototype
+makepad-dsl,3. Inheritance with Override,warisan.md#warisan-prototype
+makepad-dsl,4. Widget Instantiation,dsl.md#sintaks-dsl
+makepad-dsl,5. Linking Rust Struct to DSL,dsl.md#sintaks-dsl
+makepad-dsl,"[derive(Live, LiveHook, Widget)]",dsl.md#sintaks-dsl
+makepad-dsl,"[deref] view: View,",dsl.md#sintaks-dsl
+makepad-dsl,"[live] width: f64,",dsl.md#sintaks-dsl
+makepad-dsl,DSL Syntax Reference,dsl.md#sintaks-dsl
+makepad-dsl,Property Types,dsl.md#sintaks-dsl
+makepad-dsl,Inheritance Rules,warisan.md#warisan-prototype
+makepad-dsl+makepad-shaders+makepad-widgets,When Writing Code,dsl.md#sintaks-dsl
+makepad-dsl+makepad-platform+makepad-shaders+makepad-widgets,When Answering Questions,dsl.md#sintaks-dsl
+makepad-platform,Makepad Platform Skill,platform.md#platform
+makepad-platform,**Understanding platforms**: Explain supported platf,platform.md#platform
+makepad-platform,**Platform-specific code**: Help with conditional co,platform.md#platform
+makepad-platform,You need to understand or target specific platforms ,platform.md#platform
+makepad-platform,"The task involves platform compatibility, conditiona",platform.md#platform
+makepad-platform,You need guidance on backend differences such as Met,platform.md#platform
+makepad-platform,`./references/platform-support.md` - Platform detail,platform.md#platform
+makepad-platform,Report the missing reference; `/sync-crate-skills` i,platform.md#platform
+makepad-platform,Supported Platforms,platform.md#platform
+makepad-platform,OsType Enum,platform.md#platform
+makepad-platform,Platform Detection,platform.md#platform
+makepad-platform,Conditional Compilation,platform.md#platform
+makepad-platform,"[cfg(target_os = ""macos"")]",platform.md#platform
+makepad-platform,"[cfg(target_os = ""windows"")]",platform.md#platform
+makepad-platform,"[cfg(target_os = ""linux"")]",platform.md#platform
+makepad-platform,"[cfg(target_arch = ""wasm32"")]",platform.md#platform
+makepad-platform,"[cfg(target_os = ""android"")]",platform.md#platform
+makepad-platform,"[cfg(target_os = ""ios"")]",platform.md#platform
+makepad-platform,Platform-Specific Features,platform.md#platform
+makepad-platform,Desktop (macOS/Windows/Linux),platform.md#platform
+makepad-platform,Mobile (iOS/Android),platform.md#platform
+makepad-platform,Web (WebGL2),platform.md#platform
+makepad-platform,Entry Point,platform.md#platform
+makepad-shaders,Makepad Shaders Skill,shader-sdf.md#shader-sdf2d
+makepad-shaders,**Writing code**: Generate shader code following the,shader-sdf.md#shader-sdf2d
+makepad-shaders,"**Answering questions**: Explain shader language, Sd",shader-sdf.md#shader-sdf2d
+makepad-shaders,"You need to write or debug Makepad shader code, cust",shader-sdf.md#shader-sdf2d
+makepad-shaders,"The task involves `draw_bg`, `Sdf2d`, gradients, eff",shader-sdf.md#shader-sdf2d
+makepad-shaders,You want Makepad shader patterns and APIs rather tha,shader-sdf.md#shader-sdf2d
+makepad-shaders,`./references/shader-basics.md` - Shader language fu,shader-sdf.md#shader-sdf2d
+makepad-shaders,`./references/sdf2d-reference.md` - Complete Sdf2d A,shader-sdf.md#shader-sdf2d
+makepad-shaders,Advanced Patterns,shader-sdf.md#shader-sdf2d
+makepad-shaders,"Inform user: ""本地文档不完整，建议运行 `/sync-crate-skills makep",shader-sdf.md#shader-sdf2d
+makepad-shaders,Use the inline patterns only as version-dependent sk,shader-sdf.md#shader-sdf2d
+makepad-shaders,1. Basic Custom Shader,shader-sdf.md#shader-sdf2d
+makepad-shaders,2. Rounded Rectangle with Border,shader-sdf.md#shader-sdf2d
+makepad-shaders,3. Gradient Background,shader-sdf.md#shader-sdf2d
+makepad-shaders,4. Circle Shape,shader-sdf.md#shader-sdf2d
+makepad-shaders,Shader Structure,shader-sdf.md#shader-sdf2d
+makepad-shaders,Built-in Variables,shader-sdf.md#shader-sdf2d
+makepad-shaders,Sdf2d Quick Reference,shader-sdf.md#shader-sdf2d
+makepad-shaders,Built-in Functions (GLSL),shader-sdf.md#shader-sdf2d
+makepad-widgets,Makepad Widgets Skill,widget-inti.md#widget-inti
+makepad-widgets,**Writing code**: Generate widget code following the,widget-inti.md#widget-inti
+makepad-widgets,"**Answering questions**: Explain widget properties, ",widget-inti.md#widget-inti
+makepad-widgets,"The task involves widget selection, properties, vari",widget-inti.md#widget-inti
+makepad-widgets,"You want examples for `View`, `Button`, labels, rich",widget-inti.md#widget-inti
+makepad-widgets,"`./references/widgets-core.md` - Core widgets (View,",widget-inti.md#widget-inti
+makepad-widgets,`./references/widgets-advanced.md` - Helper and adva,widget-inti.md#widget-inti
+makepad-widgets,`./references/widgets-richtext.md` - Rich text widge,widget-inti.md#widget-inti
+makepad-widgets,Report the missing reference and the resulting cover,widget-inti.md#widget-inti
+makepad-widgets,Use independent inline patterns only after checking ,widget-inti.md#widget-inti
+makepad-widgets,1. View (Basic Container),widget-inti.md#widget-inti
+makepad-widgets,2. Button,widget-inti.md#widget-inti
+makepad-widgets,3. Label with Styling,widget-inti.md#widget-inti
+makepad-widgets,4. Image,widget-inti.md#widget-inti
+makepad-widgets,5. TextInput,widget-inti.md#widget-inti
+makepad-widgets,Widget Traits (from source),widget-inti.md#widget-inti
+makepad-widgets,All Built-in Widgets (84 files in widgets/src/),widget-inti.md#widget-inti
+makepad-widgets,Core Widgets Reference,widget-inti.md#widget-inti
+makepad-widgets,View Variants,widget-inti.md#widget-inti
+makepad-widgets,Button Variants,widget-inti.md#widget-inti
+makepad-widgets,ImageFit Values,widget-inti.md#widget-inti
+makepad-2-0-widgets,Choose Makepad widgets or diagnose widget properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Establish the exact dependency revision and DSL firs,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Makepad 2.0 Widget Catalog Skill,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`./references/widget-catalog.md` - Complete widget l,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`./references/widget-advanced.md` - Advanced pattern,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Widget Categories Quick Reference,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Containers (Layout),widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets,Text Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Buttons,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Toggles,widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets,Input Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Media,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Layout Helpers,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Lists,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Navigation,widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets,Dock System,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Critical Rules,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,1. height: Fit on Containers,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,2. new_batch for Colored Containers with Text,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,3. Named Children with :=,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,4. Label Default Color is White,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,5. MapView MUST Have Fixed Height,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,6. Label Does NOT Support Animator,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,Common Widget Patterns,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Card,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Form Input,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Scrollable List,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"Imported upstream skill; verify credentials, permiss",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"Does not replace environment-specific validation, te",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Makepad 2.0 Advanced Widget Patterns,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,PortalList Usage Pattern,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,DSL Definition (in script_mod!),widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Rust Draw Loop,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Templates in PortalList,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Named IDs using `:=` define templates stored in the ,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"Regular properties (like `flow`, `scroll_bar`) go in",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Templates are collected during `on_after_apply` via ,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Multiple template types can be used: select which te,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,PortalList Scrolling API,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Dock System Illustrative Example,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,1. Dock Definition,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Dock Sub-Types Reference,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,"`align` - `Weighted(ratio)`, `FromA(pixels)`, `FromB",shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`template` - LiveId matching a content template defi,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Custom Widget Creation,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Basic Custom Widget,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"[derive(Script, ScriptHook, Widget)]",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,[uid],widget-katalog.md#katalog-widget
+makepad-2-0-widgets,[source],widget-katalog.md#katalog-widget
+makepad-2-0-widgets,[walk],widget-katalog.md#katalog-widget
+makepad-2-0-widgets,[layout],widget-katalog.md#katalog-widget
+makepad-2-0-widgets,[redraw],widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets+makepad-2-0-widgets,[live],widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets,[rust],widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`ScriptHook` - Enables lifecycle hooks (on_before_ap,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`#[live(default_value)]` - DSL-settable with explici,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Register Widget in script_mod!,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Custom Draw Widget,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Widget with Children (Container),widget-katalog.md#katalog-widget
+makepad-2-0-widgets,MapView Critical Rules,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,"Establish a bounded, nonzero viewport",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,MUST wrap in container with new_batch,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,MapView Data Sources,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,`use_local_mbtiles: true` - Load tiles from local `.,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`use_network: true` - Fetch tiles from network (onli,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`style_light` / `style_dark` - Theme style configura,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Draw Batching (new_batch) - Detailed Rules,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,How Batching Works,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,The Text Visibility Problem,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Setting new_batch,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,When new_batch is CRITICAL,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,When new_batch is NOT needed,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,Splitter Usage Pattern,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Splitter Axis Values,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Splitter Align Values,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,`SplitterAlign.Weighted(0.5)` - Proportional split (,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,`SplitterAlign.FromB(200.0)` - Fixed pixels from rig,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,FoldHeader Usage Pattern,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Modal Usage Pattern,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Modal Control (from Rust),widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,PageFlip Usage Pattern,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Switching Pages (from Rust),widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Common Widget Access Patterns (Rust),widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Accessing Child Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Handling Widget Actions,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Makepad 2.0 Widget Catalog,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,View Containers,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Base View,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Scrollable Views,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,View Properties (from ViewBase struct),widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`width`, `height` - Size values: `Fill`, `Fit`, fixe",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`flow` - Layout direction: `Down`, `Right`, `Overlay",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`padding` - Inner padding: single value or `Inset{le,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`align` - Child alignment: `Center`, `TopLeft`, `Ali",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`clip_x`, `clip_y` - Clip overflow (default depends ",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`show_bg` - Whether to draw the background (default ,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`new_batch` - Force new GPU draw batch (CRITICAL for,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,"`cursor` - Mouse cursor: `MouseCursor.Hand`, `MouseC",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`grab_key_focus` - Whether view captures keyboard fo,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`capture_overload` - Capture pointer events even whe,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`color_2` - Secondary color for gradients (instance,",shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`border_color_2` - Secondary border gradient color (,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,"`shadow_radius` - Shadow blur radius (uniform, shado",shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,"`shadow_offset` - Shadow offset (uniform vec2, shado",shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`gradient_fill_horizontal` - Fill gradient direction,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`gradient_border_horizontal` - Border gradient direc,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,Labels and Headings,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`color` - Text color (default: `theme.color_label_ou,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`color_2` - Secondary text color for gradient (defau,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`text_style` - Font style: `theme.font_regular{font_,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`gradient_fill_horizontal` - Gradient direction (0.0,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,Editable Text,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Rich Text and Links,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Button Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets,`icon_walk` - Walk for icon sizing (default `Walk{wi,widget-katalog.md#katalog-widget
+makepad-2-0-widgets+makepad-2-0-widgets,"`color`, `color_hover`, `color_down`, `color_focus`,",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`color_2`, `color_2_hover`, `color_2_down`, `color_2",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`border_color`, `border_color_hover`, `border_color_",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`border_color_2`, `border_color_2_hover`, `border_co",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"Toggle Widgets (CheckBox, Toggle, RadioButton)",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,CheckBox Variants,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Toggle Variants,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,RadioButton Variants,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`active` - Current on/off state (not directly settab,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`mark_color`, `mark_color_hover`, `mark_color_down`,",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"Standard `color`, `border_color` variants (with `_ho",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Slider Variants,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`axis` - Drag direction: `DragAxis.Horizontal` (defa,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`val_color`, `val_color_hover`, `val_color_focus`, `",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`handle_color`, `handle_color_hover`, `handle_color_",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"Standard `color`, `border_color` variants with state",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,DropDown Variants,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Media Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Image Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`fit` - How image fits container: `ImageFit.Stretch`,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`src` - Image source: `http_resource(""url"")` or `cra",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`animation` - Animation mode: `ImageAnimation.Loop` ,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Svg Widget Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`draw_svg` - The DrawSvg shader instance (inherits f,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,"`draw_svg.svg` - SVG resource: `crate_resource(""self",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`draw_svg.color` - Tint color override. Default `vec,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`draw_svg.svg_scale` - GPU-side scale uniform `vec2`,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`draw_svg.svg_offset` - GPU-side offset uniform `vec,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,"`draw_svg.svg_time` - Animation time uniform (float,",shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`animating` - Enable per-frame time updates for SVG ,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Icon Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`draw_icon.svg` - SVG resource: `crate_resource(""sel",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,MathView Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`baseline_offset` - Vertical baseline adjustment (de,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,MapView Properties,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,"`use_network` - Enable network tile fetching (bool, ",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`use_local_mbtiles` - Use local mbtiles file (bool, ",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Establish a nonzero bounded viewport; fixed `height:,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Layout Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Splitter Properties,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,`axis` - Split direction: `SplitterAxis.Horizontal` ,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,`SplitterAlign.Weighted(ratio)` - Proportional (defa,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,"`min_horizontal`, `max_horizontal` - Horizontal drag",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,"`min_vertical`, `max_vertical` - Vertical drag limit",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,FoldHeader Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`body_walk` - Walk for body (default: `Walk{width: F,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`animator.active` - Controls open/close state (@on =,jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,ScrollBar Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,List Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,PortalList Properties,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Templates defined with `:=` syntax are stored in tem,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,FlatList Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Dock Sub-Types (DSL only),widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Dock Properties,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,"`tab_bar` - Tab bar style (e.g., `TabBarGradientY{}`",shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,`root :=` - Root dock layout node (DockSplitter or D,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Navigation Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Modal Properties,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,"`content :=` - Dialog content container (View, defau",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`bg_view :=` - Background overlay (default: semi-tra,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,SlidePanel Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`side` - Slide direction: `SlideSide.Left` (default),widget-katalog.md#katalog-widget
+makepad-2-0-widgets,PageFlip Properties,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`lazy_init` - Whether to lazily initialize pages (de,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,StackNavigation,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,`StackViewHeader` - Pre-built header with back butto,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,`StackNavigationView` - Individual stack page (defau,widget-lanjutan.md#widget-lanjutan-pola-aplikasi
+makepad-2-0-widgets,Special Widgets,widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Draw Batching (new_batch),jebakan-layout.md#jebakan-layout
+makepad-2-0-widgets,"Any View with `show_bg: true` that contains Label, H",widget-katalog.md#katalog-widget
+makepad-2-0-widgets,Views with hover effects (draw_bg instance variables,shader-sdf.md#shader-sdf2d
+makepad-2-0-widgets,Views that only contain other Views (no direct text ,widget-katalog.md#katalog-widget

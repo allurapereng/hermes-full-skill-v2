@@ -1,0 +1,31 @@
+[OK ] pemicu: buat klien moderasi konten teks pakai azure-ai-contentsafety python -> hx-m-azure-sdk
+[OK ] pemicu: analisa gambar harmful pakai SDK javascript @azure-rest/ai-content-safety -> hx-m-azure-sdk
+[OK ] pemicu: tambah blocklist moderasi di java pakai azure-ai-contentsafety -> hx-m-azure-sdk
+[OK ] pemicu: buat agent berversi di Microsoft Foundry pakai AIProjectClient python -> hx-m-azure-sdk
+[OK ] pemicu: terjemah banyak teks ke beberapa bahasa pakai azure-ai-translation-text -> hx-m-azure-sdk
+[OK ] pemicu: terjemah dokumen docx di blob storage pakai SDK document translation python -> hx-m-azure-sdk
+[OK ] pemicu: caption dan OCR gambar di java pakai azure-ai-vision-imageanalysis -> hx-m-azure-sdk
+[OK ] pemicu: sesi suara real-time gpt-4o pakai azure-ai-voicelive java -> hx-m-azure-sdk
+[OK ] pemicu: kirim SMS OTP lewat azure-communication-sms java -> hx-m-azure-sdk
+[OK ] pemicu: migrasi callingserver deprecated ke callautomation java -> hx-m-azure-sdk
+[OK ] pemicu: buat pool dan task batch paralel pakai azure-compute-batch java -> hx-m-azure-sdk
+[OK ] pemicu: hapus manifest image per digest di azure container registry python -> hx-m-azure-sdk
+[OK ] pemicu: point read satu item cosmos db python pakai read_item -> hx-m-azure-sdk
+[OK ] pemicu: query cosmos db java dengan SqlQuerySpec dan partition key -> hx-m-azure-sdk
+[OK ] pemicu: service layer cosmos db produksi dengan DefaultAzureCredential python -> hx-m-azure-sdk
+[SALAH] pemicu: kirim event ke event hub pakai batch python -> (kosong)
+[OK ] pemicu: EventProcessorClient dengan checkpoint blob di event hubs java -> hx-m-azure-sdk
+[SALAH] pemicu: receive pesan service bus async python lalu kirim ke dead letter queue -> (kosong)
+[OK ] pemicu: ServiceBusProcessor background worker di dotnet -> hx-m-azure-sdk
+[OK ] pemicu: kirim dan hapus pesan queue storage pakai rust azure_storage_queue -> hx-m-azure-sdk
+[OK ] pemicu: daftarkan API ke API Center pakai azure-mgmt-apicenter -> hx-m-azure-sdk
+[OK ] pemicu: buat bot service dan channel direct line python -> hx-m-azure-sdk
+[OK ] pemicu: suspend fabric capacity untuk hemat biaya -> hx-m-azure-sdk
+[OK ] pemicu: jalankan playwright test di cloud pakai @azure/playwright -> hx-m-azure-sdk
+[OK ] pemicu: setup Application Insights satu baris configure_azure_monitor -> hx-m-azure-sdk
+[OK ] mirip: kirim email lewat CLI himalaya dari terminal -> (kosong)
+[OK ] mirip: query postgres read-only untuk laporan penjualan -> (kosong)
+[OK ] mirip: deploy static site ke Cloudflare Worker tanpa akun -> (kosong)
+SKOR pemicu 23/25 · mirip-bersih 3/3
+[ULANG 1] kirim event ke event hub pakai batch python -> hx-m-azure-sdk
+[ULANG 1] receive pesan service bus async python lalu kirim ke dead letter queue -> hx-m-azure-sdk

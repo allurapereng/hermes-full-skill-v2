@@ -1,0 +1,49 @@
+### 1) identitas biner + hash
+ ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8ae1180ebedfdeb0f2a4cffeaa9595c7799eca5c, for GNU/Linux 3.2.0, not stripped
+fe66a6cc9c4c219b
+98eeb501657e97b7
+### 2) diff biner: hunk disasm
+--- d1	2026-12-20 00:11:24.758202022 +0000
++++ d2	2026-12-20 00:11:24.758202022 +0000
+@@ -3,7 +3,7 @@
+ push   %rbp
+ mov    %rsp,%rbp
+ mov    %edi,-0x4(%rbp)
+-cmpl   $0xa,-0x4(%rbp)
++cmpl   $0x64,-0x4(%rbp)
+ jle    1141 <clamp+0x18>
+### 3) patch: --check bersih lalu terapkan
+check exit=0
+apply exit=0
+### 4) kontrol negatif: patch sama dicek lagi setelah diterapkan
+check#2 exit=0
+### 5) kontrol negatif nyata: v2.c diubah, patch lama harus ditolak
+check#3 exit=0
+ b1.bin => b2.bin | Bin 15808 -> 15808 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+bin diff exit=1
+### 6) jebakan terbukti: target sudah ada -> 'Skipped', exit tetap 0
+Skipped patch 'v1.c => v2.c'.
+exit=0
+### 7) kontrol negatif: hunk dirusak
+Skipped patch 'v1.c => v2.c'.
+exit=0
+### 8) tanpa target (v2.c dihapus): patch sah vs hunk rusak
+Skipped patch 'v1.c => v2.c'.
+sah exit=0
+Skipped patch 'v1.c => v2.c'.
+rusak exit=0
+### 9) di dalam repo git (di luar repo 'Skipped' + exit 0 = jebakan)
+Checking patch v1.c => v2.c...
+sah exit=0
+Checking patch v1.c => v2.c...
+error: while searching for:
+int clamp(int n){ if(n>11) return 10; return n; }
+int main(void){ return clamp(3); }
+
+error: patch failed: v1.c:1
+error: v1.c: patch does not apply
+rusak exit=1
+### 10) terapkan lalu verifikasi isi
+1
+grep exit=0

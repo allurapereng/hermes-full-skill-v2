@@ -1,0 +1,11 @@
+# Base (8453) addresses
+
+- Aave V3 Pool: `0xA238Dd80C259a72e81d7e4664a9801593F98d1c5`
+- Aave Oracle: `0x2Cc0Fc26eD4563A5ce5e8bdcfe1A2878676Ae156`
+- Balancer V2 Vault: `0xBA12222222228d8Ba445958a75a0704d566BF2C8`
+- Multicall3: `0xcA11bde05977b3631167028862bE2a173976CA11`
+- Uniswap V3 factory: `0x33128a8fC17869897dcE68Ed026d694621f6FDfD`, router02 `0x2626664c2603336E57B271c5C0b26F421741e481`
+- KyberSwap MetaAggregationRouterV2: `0x6131B5fae19EA4f9D964eAc0408E4408b66337b5`
+- WETH `0x4200...0006`, USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, cbBTC `0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf`, cbETH `0x2Ae3F1Ec7F1F5012CFEab0185bfc7aa3cf0DEc22`
+
+`liquidationCall` selector `0x00a718a9`; `HealthFactorNotBelowThreshold()` `0x930bb771`; `MustNotLeaveDust()` `0xb629b0e4`; Balancer over-borrow `BAL#528`.
